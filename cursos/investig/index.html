@@ -3081,7 +3081,7 @@ const MODE=()=>ST.modo||'x',VIS=()=>T.filter(t=>(t.m.mode||'x')===MODE());
 const LVM={x:LV,n:['Planear','Desarrollar','Comunicar'],a:['Plantear','Diseñar','Analizar y comunicar']},LVX=()=>LVM[MODE()];
 const LVWM={n:[{t:'Fase 1 · Planear',p:'Hacemos una pregunta sobre algo de nuestro colegio y decimos qué creemos que va a pasar.',k:['Qué es investigar','Hacer una buena pregunta','Lo que cambia: variables']},{t:'Fase 2 · Desarrollar',p:'Buscamos lo que otros saben, observamos, contamos y preguntamos con permiso.',k:['Buscar con un adulto','Observar, contar y preguntar','Tablas de conteo y gráficos']},{t:'Fase 3 · Comunicar',p:'Decimos qué descubrimos y lo mostramos en la feria.',k:['Qué descubrimos','El cartel de la feria']}],
 a:[{t:'Plantear',p:'De la opinión a una pregunta que puedes investigar, con tus variables y tu hipótesis.',k:['Opinión y evidencia','Tu pregunta de investigación','Variables e hipótesis']},{t:'Diseñar',p:'Buscas fuentes confiables, eliges a quiénes encuestar, cuidas la ética y pruebas tu encuesta.',k:['Fuentes confiables y APA','Población, muestra y encuesta','Probar tu encuesta']},{t:'Analizar y comunicar',p:'Calculas, graficas, concluyes con sus límites y presentas tu póster.',k:['Media, mediana y gráficos','Conclusiones y póster']}]};
-const MN={x:'Investigadores (adultos que comienzan)',n:'Exploradores (8 a 12 años)',a:'Semillero (13 a 17 años)'};
+const MN={x:'Investigadores (iniciantes)',n:'Exploradores',a:'Semillero'};
 const short=x=>{const f=(x.match(/[^.!?]+[.!?]+(\s|$)/g)||[x]);let o=f[0];if(o.length<110&&f[1])o+=f[1];return o.trim()};
 const nb=(ti,d)=>{const v=VIS(),i=v.findIndex(t=>t.ti===ti);return v[i+d]};
 const tSeen=t=>t.info.length&&t.info.every(it=>ST.seen[key(t,it)]);
