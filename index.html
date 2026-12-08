@@ -80,7 +80,7 @@ programming.children=programming.links.filter(l=>!l.drive).map(l=>{
 // tutoriales-3 (Ciberseguridad), tutoriales-4 (Normas APA), cursos-0 a cursos-3, especiales-0 a especiales-4.
 function makeCard(item){
  const card=document.createElement('article');card.className='card';card.style.setProperty('--pastel',item.pastel);card.style.setProperty('--tone',item.tone);
- card.innerHTML=`<div class="cover">${imageFor(item)}</div><div class="cardbody">${item.kind?`<span class="kind">${item.kind}</span>`:''}<h3>${item.title}</h3>${item.desc?`<p>${item.desc}</p>`:''}<div class="links"><a class="resource explore" href="${item.directUrl || (['tutoriales-1','tutoriales-4'].includes(item.id)?item.links[0].url:'#'+item.id)}"${['tutoriales-1','tutoriales-4'].includes(item.id)?' target="_blank" rel="noopener noreferrer"':''}>${item.directUrl ? item.links[0].label : ['tutoriales-1','tutoriales-4'].includes(item.id)?'Ingresar':'Explorar'}</a></div></div>`;return card;
+ card.innerHTML=`<div class="cover">${imageFor(item)}</div><div class="cardbody">${item.kind?`<span class="kind">${item.kind}</span>`:''}<h3>${item.title}</h3>${item.desc?`<p>${item.desc}</p>`:''}<div class="links"><a class="resource explore" href="${item.directUrl || (['tutoriales-1','tutoriales-3','tutoriales-4'].includes(item.id)?item.links[0].url:'#'+item.id)}"${['tutoriales-1','tutoriales-3','tutoriales-4'].includes(item.id)?' target="_blank" rel="noopener noreferrer"':''}>${item.directUrl ? item.links[0].label : ['tutoriales-1','tutoriales-3','tutoriales-4'].includes(item.id)?'Ingresar':'Explorar'}</a></div></div>`;return card;
 }
 for(const [group,items] of Object.entries(groups))items.forEach((_,i)=>document.getElementById(grids[group]).append(makeCard(catalog.get(`${group}-${i}`))));
 function access(label,url,drive=false){
@@ -117,7 +117,7 @@ root.innerHTML=`<div class="detail-hero" style="--pastel:${item.pastel};--tone:$
  const resources=document.createElement('div');resources.className='resource-panel';resources.innerHTML='<h3>Recursos</h3><div class="resource-grid"></div>';info.resources.forEach(r=>resources.lastElementChild.append(access(r.label,r.url)));root.append(resources);
 }
 const pages=['inicio','tutoriales','cursos','especiales','ficha'];
-function showPage(){const hash=location.hash.slice(1);if(hash==='tutoriales-4'){location.replace('https://cgviviana.github.io/APA/');return;}const item=catalog.get(hash);const active=item?'ficha':pages.slice(0,4).includes(hash)?hash:'inicio';if(item)detail(item);for(const id of pages)document.getElementById(id).hidden=id!==active;for(const link of document.querySelectorAll('header nav a')){if(link.getAttribute('href')==='#'+(item?item.group:active))link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}window.scrollTo(0,0);}
+function showPage(){const hash=location.hash.slice(1);if(hash==='tutoriales-3'){location.replace('./cursos/Ciberseguridad/index.html');return;}if(hash==='tutoriales-4'){location.replace('https://cgviviana.github.io/APA/');return;}const item=catalog.get(hash);const active=item?'ficha':pages.slice(0,4).includes(hash)?hash:'inicio';if(item)detail(item);for(const id of pages)document.getElementById(id).hidden=id!==active;for(const link of document.querySelectorAll('header nav a')){if(link.getAttribute('href')==='#'+(item?item.group:active))link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}window.scrollTo(0,0);}
 window.addEventListener('hashchange',showPage);showPage();
 </script></body></html>
 
