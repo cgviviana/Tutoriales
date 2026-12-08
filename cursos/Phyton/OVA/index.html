@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Python de cero a avanzado | LaProfeVivy</title>
+<style>:root{font-family:"Segoe UI",system-ui,sans-serif;color:#202843;background:#f3f5fb;--line:#dce3ef;--primary:#4836ad;--muted:#526078;--ink:#131b36;--mint:#bdf5d7}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}a{color:#4836ad}.skip{position:absolute;left:12px;top:-80px;background:white;padding:10px;z-index:2}.skip:focus{top:12px}.top{background:#fff;border-bottom:1px solid var(--line)}.top-inner{max-width:1440px;margin:auto;padding:13px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:800;font-size:19px}.brand small{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:2px}.brand-symbol{display:grid;place-items:center;width:40px;height:40px;background:var(--mint);color:#103a2d;border-radius:10px;font:800 18px monospace}.progress-box{width:min(220px,35vw);color:var(--muted);font-size:13px;font-weight:650}progress{display:block;width:100%;height:8px;accent-color:var(--primary);margin-top:5px}.page{max-width:1440px;margin:auto;padding:23px 28px 40px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:24px;align-items:start}.sidebar,.card{background:white;border:1px solid var(--line);border-radius:16px;padding:17px}.sidebar{position:sticky;top:15px}.sidebar>details>summary{color:var(--ink);font-size:16px;list-style:none}.sidebar>details>summary::after{content:"⌄";float:right}.module{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}.module summary{font-size:13px;color:var(--muted)}.module button{display:block;width:100%;text-align:left;border:0;font-size:13px;background:transparent;padding:8px 7px;margin-top:2px}.module button[aria-current]{background:#ede9ff;color:#37258f;font-weight:750}.workspace,.bench,.studio>*{min-width:0}.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;background:linear-gradient(110deg,#211a56,#3a2b85);color:#fff;padding:25px clamp(19px,4vw,38px) 28px}.eyebrow{margin:0 0 6px;color:var(--mint);font-size:13px;font-weight:750;letter-spacing:.025em}.hero h1{margin:0;font-size:clamp(29px,4.2vw,48px);line-height:1.08;letter-spacing:-.035em}.objective{margin:9px 0 0;color:#eeeaff;max-width:66ch}.hero-code{position:absolute;z-index:-1;right:22px;bottom:-50px;color:#dcd2ff13;font:800 185px/1 monospace;pointer-events:none}.study-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:17px 0 12px}.study-tabs button{font-weight:750}.study-tabs button[aria-pressed=true]{background:#e9e4fb;border-color:#c7baef;color:#37258f}.study-tabs span{font-size:11px;margin-right:5px;color:#586382}.studio{display:grid;grid-template-columns:minmax(228px,.73fr) minmax(0,1.27fr);gap:14px;align-items:start}.guide{padding:20px}.guide h3,.diagnosis h3{font-size:15px;margin:14px 0 4px}.guide p{line-height:1.55;margin:7px 0 12px}.guide button{margin-top:7px}.first-visual{background:#f1eefb;padding:11px 13px;border-radius:10px;display:grid;gap:8px;margin:12px 0}.first-visual span{display:block;font-size:11px;font-weight:700;color:#554983;margin-bottom:3px}.first-visual code{color:#28205b;overflow-wrap:anywhere}.first-visual div+div{border-top:1px solid #d9d0f2;padding-top:8px}.bench{display:grid;gap:11px}.card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.card h2{margin:0;font-size:17px;color:var(--ink)}.output-card .card-head{flex-wrap:wrap}.card-head #result{font-size:13px;margin:0}.editor{display:flex;overflow:hidden;background:#181e37;border-radius:10px}.editor textarea,.nums{font:14px/24px Consolas,monospace;padding:10px}.editor textarea{flex:1;min-width:0;min-height:106px;height:128px;background:transparent;color:#f3f5ff;border:0;border-radius:0;white-space:pre}.nums{color:#b9c2e6;background:#272e4c;text-align:right;min-width:36px;overflow:hidden;user-select:none}.nums .bad{background:#803144;color:#fff}.console{margin:0;background:#edf8f0;color:#163827;border-radius:9px;min-height:57px;max-height:240px;overflow:auto;padding:11px}.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:9px 0}.status,.muted{font-size:13px;color:var(--muted)}button,select,textarea{font:inherit;border:1px solid var(--line);color:inherit;border-radius:8px;padding:7px 10px;background:#fff}textarea{width:100%;resize:vertical}button,select,summary{cursor:pointer}button:disabled{opacity:.45;cursor:default}.primary{background:var(--primary);color:white;border-color:var(--primary);font-weight:750}.subtle,.text-button{font-size:13px;color:#4836ad;font-weight:650}.text-button{border-color:transparent}button:hover:not(:disabled){box-shadow:0 0 0 1px #a995dc}button:focus-visible,summary:focus-visible,textarea:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #7b68db;outline-offset:2px}.error{color:#a21d42}.ok,.feedback{color:#156044}.feedback{font-weight:650}.hint, .guide pre,#traceCode{padding:8px 10px;background:#f1eefb;border-radius:8px}pre{font:13px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}details{margin-top:8px}summary{font-size:13px;font-weight:650}.sidebar>details{margin:0}label{display:block;margin:7px 0;color:var(--muted);font-size:13px}table{border-collapse:collapse;width:100%;table-layout:fixed}td,th{text-align:left;padding:7px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;font-size:13px}.lesson-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:15px}.resources{margin-top:18px;color:var(--muted)}
+@media(max-width:1050px){.page{grid-template-columns:190px minmax(0,1fr);padding:16px;gap:14px}.studio{grid-template-columns:minmax(195px,.78fr) minmax(0,1.22fr)}}
+@media(max-width:800px){.page,.studio{grid-template-columns:minmax(0,1fr)}.sidebar{position:static;padding:11px 14px}.top-inner{padding:12px 16px}.guide{padding:15px}.hero{padding:18px}.hero-code{font-size:125px;bottom:-36px}.first-visual{grid-template-columns:1fr 1fr}.first-visual div+div{border-top:0;border-left:1px solid #d9d0f2;padding:0 0 0 8px}}
+@media(max-width:385px){.first-visual{grid-template-columns:1fr}.first-visual div+div{border-left:0;padding:0}.brand{font-size:15px}}</style></head><body><a class="skip" href="#lessonTitle">Ir a la lección</a>
+<header class="top"><div class="top-inner">
+<a class="brand" href="#lessonTitle"><span class="brand-symbol" aria-hidden="true">&lt;/&gt;</span><span>Python en práctica<small>Aprendiendo con @LaProfeVivy</small></span></a>
+<div class="progress-box"><span id="progressText"></span><progress id="courseProgress" aria-label="Avance de los retos"></progress></div>
+</div></header>
+<main class="page">
+<aside class="sidebar"><details id="route" open><summary>Temario</summary><nav id="modules" aria-label="Lecciones del curso"></nav></details></aside>
+<article class="workspace" aria-labelledby="lessonTitle">
+<div class="hero">
+<p id="lessonTag" class="eyebrow"></p>
+<h1 id="lessonTitle" tabindex="-1"></h1>
+<p id="objective" class="objective"></p>
+<span class="hero-code" aria-hidden="true">&gt;_</span>
+</div>
+<div class="study-tabs" role="group" aria-label="Actividad de la lección">
+<button type="button" id="exploreTab" aria-controls="explorePane" aria-pressed="true"><span aria-hidden="true">01</span> Explora el ejemplo</button>
+<button type="button" id="challengeTab" aria-controls="challengePane" aria-pressed="false"><span aria-hidden="true">02</span> Resuelve el reto</button>
+</div>
+<div class="studio">
+<section class="guide card" aria-label="Guía de la actividad">
+<div id="explorePane">
+<h2 id="conceptHeading">La idea en breve</h2><p id="theory"></p>
+<div id="firstVisual" class="first-visual" hidden><div><span>Código</span><code>print("Hola, mundo")</code></div><div><span>Lo que verás en la consola</span><code>Hola, mundo</code></div></div>
+<h3>Haz la prueba</h3><p id="guided"></p>
+<button class="subtle" id="loadExample">Restaurar el ejemplo</button>
+<button class="text-button" id="goChallenge">Ir al reto →</button>
+</div>
+<div id="challengePane" hidden>
+<h2>Tu turno</h2><p id="challenge"></p>
+<details><summary>Ver salida esperada</summary><pre id="target"></pre></details>
+<p id="lessonFeedback" class="feedback" role="status"></p>
+<details id="solutionBox"><summary>Ver una solución</summary><pre id="solutionCode"></pre><p id="explanation"></p><button class="subtle" id="loadSolution">Poner solución en el editor</button></details>
+</div>
+</section>
+<div class="bench" id="laboratorio">
+<section class="card editor-card" aria-labelledby="editorHeading">
+<div class="card-head"><h2 id="editorHeading">Editor de Python</h2><button id="save" class="subtle" title="Descargar el código como archivo Python">Guardar .py</button></div>
+<div class="editor"><div class="nums" id="nums" aria-hidden="true"></div><textarea id="code" aria-label="Código Python" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div>
+<details id="stdinPanel"><summary>Datos de entrada para <code>input()</code></summary><label for="stdin">Una respuesta por línea, antes de ejecutar</label><textarea id="stdin" rows="2" placeholder="Por ejemplo, 25"></textarea></details>
+<div class="toolbar controls"><button class="primary" id="run">▶ Ejecutar Python</button><button class="primary" id="checkChallenge" hidden>▶ Comprobar mi reto</button><button id="trace">Paso a paso</button><button id="stop" disabled>Detener</button></div>
+<div id="status" class="status" role="status">El motor necesita internet para la primera carga.</div>
+<details class="extras"><summary>Herramientas del editor</summary><div class="toolbar"><select id="examples" aria-label="Ejemplos para depurar"><option value="">Ejemplos para depurar…</option><option value="type">Error de tipos</option><option value="syntax">Error de sintaxis</option><option value="name">Variable no definida</option><option value="indent">Error de sangría</option><option value="logic">Error de lógica</option><option value="loop">Ciclo y variables</option><option value="input">Entrada de datos</option></select><button id="clear">Vaciar editor</button></div></details>
+</section>
+<section class="card output-card" aria-labelledby="outputHeading"><div class="card-head"><h2 id="outputHeading">Consola</h2><p id="result" role="status"></p></div><pre id="output" class="console" aria-live="polite">Aquí verás el resultado al ejecutar.</pre><details id="technical" hidden><summary>Mensaje original de Python</summary><pre id="raw" class="error"></pre></details>
+<div id="tutorBody" class="diagnosis" hidden><h3 id="errTitle" class="error"></h3><pre id="errLine" class="hint"></pre><p id="explain"></p><div class="toolbar"><button id="hintBtn">Dame una pista</button><button id="fixBtn">Cómo corregirlo</button><button id="jump">Ir a la línea</button></div><p id="hint" class="hint" hidden></p><p id="fix" class="hint" hidden></p></div>
+<details id="logicPanel" hidden><summary>Comparar con otra salida esperada</summary><label for="expected">Salida esperada</label><textarea id="expected" rows="2"></textarea><button id="compare">Comparar resultados</button><p id="comparison" class="hint" hidden></p></details></section>
+<section id="tracePanel" class="card" hidden><h2>Variables paso a paso</h2><p class="muted">En cada paso verás los valores justo antes de ejecutar la línea indicada.</p><div class="toolbar"><button id="prev">← Anterior</button><span id="counter"></span><button id="next">Siguiente →</button></div><p id="traceLine"></p><pre id="traceCode"></pre><table><thead><tr><th>Variable</th><th>Tipo</th><th>Valor</th></tr></thead><tbody id="vars"></tbody></table><p id="traceNote" class="muted"></p></section>
+</div></div>
+<div class="lesson-nav"><button id="previousLesson">← Lección anterior</button><button id="nextLesson">Siguiente lección →</button></div>
+<details class="resources"><summary>Documentación y práctica adicional</summary><ul><li><a href="https://docs.python.org/es/3/tutorial/">Tutorial oficial de Python</a></li><li><a href="https://docs.python.org/es/3/library/">Biblioteca estándar de Python</a></li><li><a href="https://packaging.python.org/en/latest/tutorials/packaging-projects/">Guía de empaquetado</a></li></ul></details>
+</article>
+</main>
+<script id="py-runner" type="text/plain">
+import sys, io, json, traceback, linecache, builtins, ast, inspect
+from contextlib import redirect_stdout, redirect_stderr
+class LimitedOutput(io.StringIO):
+    def write(self, s):
+        remaining = 30000 - self.tell()
+        if remaining > 0:
+            super().write(s[:remaining])
+        return len(s)
+async def laboratory(source, inputs, trace_enabled):
+    filename = '<laboratorio>'
+    lines = source.splitlines()
+    linecache.cache[filename] = (len(source), None, source.splitlines(True), filename)
+    out, err = LimitedOutput(), LimitedOutput()
+    values = iter(inputs.splitlines() if inputs else [])
+    def user_input(prompt=''):
+        print(prompt, end='')
+        try:
+            v = next(values)
+        except StopIteration:
+            raise EOFError('No hay más respuestas para input()') from None
+        print(v)
+        return v
+    env = {'__name__':'__main__','__builtins__':dict(vars(builtins), input=user_input)}
+    steps = []
+    truncated = False
+    def trace(frame, event, arg):
+        nonlocal truncated
+        if frame.f_code.co_filename != filename:
+            return None
+        if event in ('line','return','exception'):
+            if len(steps) < 400:
+                variables = []
+                for k,v in list(frame.f_locals.items()):
+                    if k.startswith('__') or len(variables) >= 35:
+                        continue
+                    try: r = repr(v)[:220]
+                    except BaseException: r = '<no representable>'
+                    variables.append([k,type(v).__name__,r])
+                steps.append({'line':frame.f_lineno,'event':event,'function':frame.f_code.co_name,'vars':variables})
+            else: truncated = True
+        return trace
+    failure = None
+    try:
+        with redirect_stdout(out), redirect_stderr(err):
+            compiled = compile(source, filename, 'exec', flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+            if trace_enabled: sys.settrace(trace)
+            try:
+                result = eval(compiled, env, env)
+                if inspect.isawaitable(result):
+                    await result
+            finally: sys.settrace(None)
+    except BaseException as exc:
+        tb = traceback.extract_tb(exc.__traceback__)
+        relevant = [x for x in tb if x.filename == filename]
+        line = getattr(exc,'lineno',None) or (relevant[-1].lineno if relevant else None)
+        failure = {'type':type(exc).__name__,'message':str(exc),'line':line,'offset':getattr(exc,'offset',None),'source':lines[line-1] if line and 0 < line <= len(lines) else '', 'raw': ''.join(traceback.format_exception(type(exc),exc,exc.__traceback__))}
+    return json.dumps({'output':out.getvalue(),'stderr':err.getvalue(),'error':failure,'steps':steps,'truncated':truncated},ensure_ascii=False)
+</script>
+<script id="worker-src" type="text/plain">
+const base='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
+let engine;
+self.onmessage=async ({data})=>{
+ try {
+  if(!engine){importScripts(base+'pyodide.js');engine=await loadPyodide({indexURL:base});engine.runPython(data.runner);}
+  self.postMessage({kind:'running'});
+  await engine.loadPackagesFromImports(data.code);
+  const fn=engine.globals.get('laboratory');
+  try{const coro=fn(data.code,data.inputs,data.trace);try{const result=JSON.parse(await coro);self.postMessage({kind:'result',result});}finally{coro.destroy();}}finally{fn.destroy();}
+ }catch(e){self.postMessage({kind:'failure',message:String(e)});}
+};
+</script>
+<script>
+'use strict';const $=id=>document.getElementById(id);const code=$('code');let worker=null,timer=null,busy=false,last=null,steps=[],stepIndex=0,lastSource='',badLine=0;
+const examples={hello:'print("Hola, mundo")',type:'edad = "25"\nprint(edad + 5)',syntax:'if edad > 18\n    print("Mayor de edad")',name:'nombre = "Ana"\nprint(nom bre)'.replace('nom bre','nomb re').replace('nomb re','nombree'),indent:'if True:\nprint("Hola")',loop:'total = 0\nfor numero in range(1, 4):\n    total += numero\n    print(total)\nprint("Total:", total)',input:'nombre = input("Nombre: ")\nedad = int(input("Edad: "))\nprint(nombre, edad + 1)',logic:'nota1 = 4\nnota2 = 2\npromedio = nota1 + nota2 / 2\nprint(promedio)'};
+function numbers(){const n=code.value.split('\n').length;$('nums').replaceChildren(...Array.from({length:n},(_,i)=>{let d=document.createElement('div');d.textContent=i+1;if(i+1===badLine)d.className='bad';return d}));$('nums').scrollTop=code.scrollTop;}
+code.addEventListener('input',()=>{badLine=0;numbers();});code.addEventListener('scroll',()=>{$('nums').scrollTop=code.scrollTop});if(window.ResizeObserver)new ResizeObserver(()=>{$('nums').style.maxHeight=code.offsetHeight+'px';}).observe(code);code.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();code.setRangeText('    ',code.selectionStart,code.selectionEnd,'end');numbers();}if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();if($('checkChallenge').hidden) execute(false);else $('checkChallenge').click();}});
+$('examples').onchange=()=>{const k=$('examples').value;if(k){code.value=examples[k];$('stdin').value=k==='input'?'Ana\n25':'';badLine=0;numbers();if(k==='logic')$('expected').value='3.0';else $('expected').value='';}};$('clear').onclick=()=>{code.value='';badLine=0;numbers();code.focus()};$('save').onclick=()=>{const u=URL.createObjectURL(new Blob([code.value],{type:'text/x-python'}));const a=document.createElement('a');a.href=u;a.download='mi_programa.py';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
+function setBusy(v){busy=v;updateLessonControls();for(const id of ['run','trace','examples','clear'])$(id).disabled=v;$('stop').disabled=!v;code.readOnly=v;$('stdin').readOnly=v;}
+function finish(){clearTimeout(timer);setBusy(false);}
+function resetWorker(){if(worker)worker.terminate();worker=null;}
+function fail(msg){if(challengeRun){$('lessonFeedback').textContent=msg;challengeRun=false;}finish();resetWorker();$('status').textContent='Motor detenido';$('result').textContent=msg;$('result').className='error';}
+function execute(trace){if(busy)return;last=null;lastSource=code.value;badLine=0;numbers();for(const id of ['technical','tutorBody','logicPanel','tracePanel','comparison'])$(id).hidden=true;$('output').textContent='';$('result').textContent='';setBusy(true);$('status').textContent=worker?'Ejecutando…':'Cargando Python desde internet…';try{if(!worker){const url=URL.createObjectURL(new Blob([$ ('worker-src').textContent],{type:'text/javascript'}));worker=new Worker(url);URL.revokeObjectURL(url);worker.onmessage=({data})=>{if(data.kind==='running'){$('status').textContent='Python cargado; ejecutando…';clearTimeout(timer);timer=setTimeout(()=>fail('Se alcanzó el límite de 30 segundos. Revisa ciclos infinitos o tareas demasiado largas.'),30000);}else if(data.kind==='result'){finish();showResult(data.result);}else if(data.kind==='failure')fail('No se pudo ejecutar el motor o cargar una biblioteca: '+data.message);};worker.onerror=e=>fail('No se pudo iniciar Python. Comprueba internet y abre el archivo en Chrome, Edge o Firefox. '+e.message);}
+ timer=setTimeout(()=>fail('No se pudo terminar la carga en 90 segundos. Comprueba la conexión y vuelve a intentar.'),90000);worker.postMessage({runner:$('py-runner').textContent,code:lastSource,inputs:$('stdin').value,trace});}catch(e){fail('No se pudo iniciar el motor: '+e.message);}}
+$('run').onclick=()=>execute(false);$('trace').onclick=()=>execute(true);$('stop').onclick=()=>fail('Ejecución detenida por ti. Puedes modificar el código y volver a ejecutar.');
+function advice(e){const m=e.message;const t=e.type;const rules={
+SyntaxError:['Python no puede interpretar la estructura de una instrucción.','Revisa la línea indicada y la anterior: paréntesis, comillas y dos puntos.','Corrige el símbolo faltante o sobrante y vuelve a ejecutar.'],
+IndentationError:['Python utiliza la sangría para identificar bloques de código.','Revisa los espacios al comienzo de la línea y la instrucción anterior.','Después de if, for, while, def o class usa una sangría consistente, normalmente cuatro espacios.'],
+TabError:['Se mezclaron tabulaciones y espacios de forma incompatible.','Revisa la sangría de todo el bloque.','Usa cuatro espacios por nivel de sangría.'],
+NameError:['Se está usando un nombre que Python no reconoce en este punto.','Comprueba cómo se escribió la variable y si ya fue definida.','Define la variable antes de usarla o corrige su nombre, respetando mayúsculas y minúsculas.'],
+UnboundLocalError:['Se está usando una variable local antes de asignarle un valor.','Revisa las ramas y asignaciones dentro de la función.','Inicializa la variable antes de leerla en todas las rutas de ejecución.'],
+TypeError:['La operación o función recibió un tipo de dato incompatible.','Usa type() para comprobar los tipos de los valores involucrados.','Verifica qué tipo de dato espera la operación y convierte solo si tiene sentido.'],
+ValueError:['El tipo de dato puede ser válido, pero su valor no lo es para esta operación.','Revisa el contenido exacto del valor que estás pasando.','Valida el dato antes de convertirlo o procesarlo.'],
+ZeroDivisionError:['Se intentó dividir o calcular un residuo con cero como divisor.','Inspecciona el valor de la variable que está en el denominador.','Comprueba que el divisor sea distinto de cero antes de operar.'],
+IndexError:['La posición solicitada no existe en la secuencia.','Recuerda que la primera posición es 0. Revisa len() de la lista.','Usa un índice entre 0 y len(lista)-1 para índices no negativos.'],
+KeyError:['La clave solicitada no existe en el diccionario.','Comprueba las claves disponibles con .keys().','Corrige la clave o verifica su existencia antes de acceder a ella.'],
+AttributeError:['El objeto no tiene el atributo o método solicitado.','Comprueba el tipo del objeto con type() y la escritura del método.','Utiliza un método compatible con ese tipo de objeto.'],
+EOFError:['El programa pidió un dato que no estaba disponible.','Revisa cuántas veces se ejecuta input().','Escribe todas las respuestas necesarias en el campo Datos para input(), una por línea.'],
+ModuleNotFoundError:['No se encontró la biblioteca que intentas importar.','Comprueba el nombre de la biblioteca y su disponibilidad para Pyodide.','Corrige el import o utiliza una biblioteca compatible con el navegador.'],
+ImportError:['No se pudo importar un componente de una biblioteca.','Revisa el nombre del módulo y del componente.','Comprueba la documentación de la biblioteca y su compatibilidad.'],
+FileNotFoundError:['No se encontró el archivo en el sistema de archivos del motor.','Revisa el nombre y la ruta.','Crea el archivo con Python antes de leerlo; los archivos de tu PC no están disponibles automáticamente.'],
+RecursionError:['La función se llamó a sí misma demasiadas veces.','Revisa la condición de parada de la función recursiva.','Añade un caso base y asegúrate de acercarte a él en cada llamada.'],
+AssertionError:['Una comprobación assert resultó falsa.','Compara la condición con los valores reales.','Corrige los datos o el algoritmo para satisfacer la condición esperada.']};
+if(t==='TypeError'&&(/concatenate str|unsupported operand type.*str/.test(m)))return ['Estás combinando tipos de datos que no admiten esa operación. Un número entre comillas es texto (str), no un número.','Revisa con type() los operandos. Si necesitas sumar números, ¿cuál debe ser convertido?','Para sumar enteros utiliza int(valor) si el texto contiene un entero válido. Ejemplo: int("25") + 5 devuelve 30. Para unir textos, convierte el número con str().'];if(t==='SyntaxError'&&m.includes("expected ':'"))return ['Faltan los dos puntos al final de una instrucción que inicia un bloque.','Busca el if, elif, else, for, while, def o class indicado.','Añade : al final de la cabecera y sangra las instrucciones del bloque.'];if(t==='ValueError'&&m.includes('invalid literal for int'))return ['int() recibió un texto que no representa un entero válido.','Inspecciona el dato que recibe int(), incluidos espacios y símbolos.','Introduce un entero válido, por ejemplo "25", o valida la entrada antes de convertirla.'];return rules[t]||['Python interrumpió la ejecución por '+t+'. El mensaje original explica el motivo específico.','Examina la instrucción indicada y el estado de las variables con Paso a paso.','Revisa la documentación de la excepción y modifica una instrucción a la vez.'];}
+function showResult(r){last=r;if(challengeRun){verifyChallenge(r);challengeRun=false;}$('status').textContent='Ejecución finalizada';$('output').textContent=r.output+(r.stderr?'\n'+r.stderr:'')||'(Sin salida de texto)';if(r.error){const e=r.error;badLine=e.line||0;numbers();$('result').textContent=e.type+(e.line?' · línea '+e.line:'');$('result').className='error';$('technical').hidden=false;$('raw').textContent=e.raw;$('tutorBody').hidden=false;$('errTitle').textContent=e.type+(e.line?' — línea '+e.line:'');$('errLine').textContent=e.source||e.message;const a=advice(e);$('explain').textContent=a[0];$('hint').textContent=a[1];$('fix').textContent=a[2];$('hint').hidden=$('fix').hidden=true;$('jump').disabled=!e.line;}else{$('result').textContent='Sin errores de ejecución';$('result').className='ok';$('logicPanel').hidden=false;}
+steps=r.steps||[];if(steps.length){stepIndex=0;$('tracePanel').hidden=false;renderStep();}else if(r.error&&r.error.type==='SyntaxError'){$('tracePanel').hidden=true;}}
+$('hintBtn').onclick=()=>{$('hint').hidden=false};$('fixBtn').onclick=()=>{$('fix').hidden=false};$('jump').onclick=()=>{if(!last?.error?.line)return;if(code.value!==lastSource){$('result').textContent='El código cambió; vuelve a ejecutar para localizar el error actual.';return;}const ls=code.value.split('\n');const i=last.error.line-1;const start=ls.slice(0,i).reduce((n,s)=>n+s.length+1,0);code.focus();code.setSelectionRange(start,start+(ls[i]||'').length);code.scrollTop=Math.max(0,i*25-75);};$('compare').onclick=()=>{if(!last||last.error)return;const expected=$('expected').value.trim();$('comparison').hidden=false;$('comparison').textContent=!expected?'Escribe primero el resultado esperado.':last.output.trim()===expected?'La salida coincide con el resultado esperado para esta prueba.':'La salida no coincide. Revisa las operaciones, el orden de evaluación y los valores intermedios con Paso a paso. Un programa puede ejecutarse y tener errores de lógica.';};
+function renderStep(){const s=steps[stepIndex];$('counter').textContent=(stepIndex+1)+' / '+steps.length;$('prev').disabled=stepIndex===0;$('next').disabled=stepIndex===steps.length-1;$('traceLine').textContent='Línea '+s.line+' · '+(s.event==='line'?'Antes de ejecutar':s.event==='return'?'Retorno o salida':'Excepción')+' · '+s.function;$('traceCode').textContent=lastSource.split('\n')[s.line-1]||'';$('vars').replaceChildren();for(const v of s.vars){const tr=document.createElement('tr');for(const x of v){const td=document.createElement('td');td.textContent=x;tr.append(td);}$('vars').append(tr);}if(!s.vars.length){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=3;td.textContent='Aún no hay variables visibles.';tr.append(td);$('vars').append(tr);}$('traceNote').textContent=last.truncated?'Se muestran los primeros 400 eventos.':'';}$('prev').onclick=()=>{if(stepIndex>0){stepIndex--;renderStep()}};$('next').onclick=()=>{if(stepIndex<steps.length-1){stepIndex++;renderStep()}};numbers();
+
+const units = [["Primeros pasos",[["Tu primer programa","print() muestra valores en la consola. Las comillas delimitan un texto y no aparecen en la salida.","Pulsa Ejecutar Python y mira el saludo en la consola. Luego cambia solo el texto dentro de las comillas y vuelve a ejecutar.","print(\"Hola, mundo\")","Muestra Hola, Vivy en la consola.","Hola, Vivy","print(\"Hola, Vivy\")"],["Variables y tipos","Una variable es un nombre asociado a un valor. Un entero es int, un decimal es float, un texto es str y un booleano es bool.","Ejecuta el ejemplo. Cambia el número por \"4\" y compara lo que devuelve type().","nota = 4\nprint(nota)\nprint(type(nota).__name__)","Crea una variable promedio con 4.5 y muestra su tipo.","float","promedio = 4.5\nprint(type(promedio).__name__)"],["Operaciones y precedencia","Python calcula multiplicación y división antes de suma y resta. Los paréntesis indican qué operación debe resolverse primero.","Predice la salida y ejecuta. Usa Paso a paso para ver el valor que recibe promedio.","nota1 = 4\nnota2 = 2\npromedio = nota1 + nota2 / 2\nprint(promedio)","Corrige el promedio de 4 y 2 usando paréntesis.","3.0","nota1 = 4\nnota2 = 2\nprint((nota1 + nota2) / 2)"],["Entrada y conversiones","input() devuelve texto. int() lo convierte en entero si representa un valor válido. Los datos se ingresan debajo del editor antes de ejecutar.","Con 25 en el campo de entrada, ejecuta. Quita int() y ejecuta otra vez para explorar el TypeError.","edad = int(input(\"Edad: \"))\nprint(edad + 1)","Con la misma entrada, muestra la edad que tendrás dentro de 5 años.","Edad: 25\n30","edad = int(input(\"Edad: \"))\nprint(edad + 5)","25"],["Cadenas y f-strings","Una f-string evalúa lo que escribes entre llaves. El especificador :.2f muestra dos decimales.","Cambia la nota y ejecuta. Observa el espacio y los decimales de la salida.","nombre = \"Ana\"\nnota = 4.5\nprint(f\"{nombre}: {nota:.2f}\")","Muestra Vivy: 3.75 usando dos variables.","Vivy: 3.75","nombre = \"Vivy\"\nnota = 3.75\nprint(f\"{nombre}: {nota:.2f}\")"]]],["Decisiones y ciclos",[["Condiciones","if evalúa una condición booleana. elif permite probar otra condición y else cubre los casos restantes.","Ejecuta con 3 y luego con 2.9. Identifica el límite que cambia la decisión.","nota = 3\nif nota >= 3:\n    print(\"Aprueba\")\nelse:\n    print(\"Por mejorar\")","Con nota 2.9, muestra Por mejorar usando la condición.","Por mejorar","nota = 2.9\nif nota >= 3:\n    print(\"Aprueba\")\nelse:\n    print(\"Por mejorar\")"],["Operadores lógicos","and exige que ambas condiciones sean verdaderas. or exige al menos una. not invierte un valor booleano.","Cambia asistencia a 70 y compara los dos resultados.","nota = 4\nasistencia = 90\nprint(nota >= 3 and asistencia >= 80)","Con nota 4 y asistencia 70, comprueba si se cumplen ambas condiciones.","False","nota = 4\nasistencia = 70\nprint(nota >= 3 and asistencia >= 80)"],["Ciclo for y range","for repite un bloque para cada elemento. El límite final de range() queda excluido.","Usa Paso a paso y observa cómo cambia n. Prueba range(1, 5).","for n in range(1, 4):\n    print(n)","Usa range para mostrar los pares 2, 4 y 6 en líneas distintas.","2\n4\n6","for n in range(2, 7, 2):\n    print(n)"],["Ciclo while","while repite mientras se cumple una condición. Actualiza la variable de control para que el ciclo pueda terminar.","Ejecuta paso a paso y observa cuándo cuenta llega a cero.","cuenta = 3\nwhile cuenta > 0:\n    print(cuenta)\n    cuenta -= 1","Muestra la cuenta regresiva desde 2 y luego imprime Fin.","2\n1\nFin","cuenta = 2\nwhile cuenta > 0:\n    print(cuenta)\n    cuenta -= 1\nprint(\"Fin\")"],["Acumuladores","Un acumulador conserva un resultado parcial entre iteraciones. Inicialízalo antes de empezar el ciclo.","Usa Paso a paso. Localiza el momento en que total pasa de 1 a 3.","total = 0\nfor n in range(1, 4):\n    total += n\nprint(total)","Usa un ciclo para sumar los enteros de 1 a 5.","15","total = 0\nfor n in range(1, 6):\n    total += n\nprint(total)"]]],["Colecciones y funciones",[["Listas e índices","Una lista almacena elementos en orden. El primer índice es 0 y append() agrega un elemento al final.","Ejecuta, cambia el índice a 10 y explora IndexError.","notas = [3, 4]\nnotas.append(5)\nprint(notas[0], len(notas))","Agrega 5 a [3, 4] y muestra el último elemento.","5","notas = [3, 4]\nnotas.append(5)\nprint(notas[-1])"],["Diccionarios","Un diccionario relaciona claves con valores. get() permite indicar un valor predeterminado si la clave no existe.","Consulta la clave de Ana, luego cambia la consulta a Leo.","notas = {\"Ana\": 4.5}\nprint(notas.get(\"Ana\", \"Sin nota\"))","Consulta la nota de Leo con un valor predeterminado.","Sin nota","notas = {\"Ana\": 4.5}\nprint(notas.get(\"Leo\", \"Sin nota\"))"],["Tuplas y conjuntos","Una tupla conserva posiciones y sus elementos no se pueden reasignar. Un conjunto facilita eliminar valores duplicados.","Ejecuta y añade otra aparición de Ana. Observa el tamaño del conjunto.","nombres = (\"Ana\", \"Leo\", \"Ana\")\nunicos = set(nombres)\nprint(len(unicos))","Cuenta los números distintos en la tupla (1, 2, 2, 3).","3","numeros = (1, 2, 2, 3)\nprint(len(set(numeros)))"],["Funciones y return","def define una función. Los parámetros reciben los argumentos y return devuelve un valor que puedes guardar o reutilizar.","Usa Paso a paso y observa las variables que aparecen dentro de la función.","def promedio(a, b):\n    return (a + b) / 2\n\nprint(promedio(4, 2))","Define una función que devuelva el cuadrado e imprime el de 7.","49","def cuadrado(n):\n    return n ** 2\n\nprint(cuadrado(7))"],["Comprensiones","Una comprensión construye una lista transformando los elementos que cumplen una condición.","Elimina el filtro y compara la lista. Identifica qué parte transforma los valores.","print([n ** 2 for n in range(1, 6) if n % 2 == 0])","Construye una lista con los cuadrados de 1, 3 y 5 usando un filtro.","[1, 9, 25]","print([n ** 2 for n in range(1, 6) if n % 2 != 0])"]]],["Archivos y programas robustos",[["Excepciones y validación","try agrupa código que puede fallar. except captura una excepción específica y permite dar una respuesta controlada.","Cambia el texto a \"12\". Comprueba qué salida aparece en cada caso.","try:\n    print(int(\"doce\"))\nexcept ValueError:\n    print(\"Escribe un entero\")","Captura la división por cero e imprime División inválida.","División inválida","try:\n    print(12 / 0)\nexcept ZeroDivisionError:\n    print(\"División inválida\")"],["Módulos y biblioteca estándar","import permite reutilizar código. statistics.mean() calcula la media y math.isclose() compara números con tolerancia.","Cambia la lista de notas. Prueba una lista vacía para observar el error.","from statistics import mean\nprint(mean([3, 4, 5]))","Calcula con mean el promedio de [2, 4, 6, 8].","5","from statistics import mean\nprint(mean([2, 4, 6, 8]))"],["Archivos con pathlib","Path representa una ruta. write_text() escribe en un archivo y read_text() recupera su contenido. Aquí los archivos se crean dentro del motor del navegador.","Ejecuta y luego cambia el contenido escrito en el archivo.","from pathlib import Path\nruta = Path(\"notas.txt\")\nruta.write_text(\"Ana,4.5\", encoding=\"utf-8\")\nprint(ruta.read_text(encoding=\"utf-8\"))","Escribe y lee un archivo que contenga Leo,3.8.","Leo,3.8","from pathlib import Path\nruta = Path(\"notas.txt\")\nruta.write_text(\"Leo,3.8\", encoding=\"utf-8\")\nprint(ruta.read_text(encoding=\"utf-8\"))"],["CSV y JSON","CSV organiza registros por filas y columnas. JSON puede representar listas y objetos con campos. DictReader lee filas como diccionarios y json.loads() interpreta texto JSON.","Ejecuta y observa que los valores leídos desde CSV son cadenas.","import csv\nimport io\ntexto = \"nombre,nota\\nAna,4.5\"\nfor fila in csv.DictReader(io.StringIO(texto)):\n    print(fila[\"nombre\"])","Lee el JSON {\"nota\": 4.5} e imprime la nota.","4.5","import json\nregistro = json.loads('{\"nota\": 4.5}')\nprint(registro[\"nota\"])"],["Pruebas automatizadas","Una prueba prepara datos, ejecuta una función y comprueba el resultado. assert genera AssertionError cuando la condición es falsa.","Ejecuta el ejemplo y cambia una expectativa para ver cómo se detecta el fallo.","def doble(n):\n    return 2 * n\n\nassert doble(3) == 6\nassert doble(0) == 0\nprint(\"Pruebas aprobadas\")","Prueba el triple con un valor negativo y con cero. Muestra Pruebas aprobadas.","Pruebas aprobadas","def triple(n):\n    return n * 3\n\nassert triple(-2) == -6\nassert triple(0) == 0\nprint(\"Pruebas aprobadas\")"]]],["Programación avanzada",[["Clases y objetos","Una clase define un tipo de objeto. __init__ inicializa sus atributos y self se refiere a la instancia que recibe el método.","Crea dos instancias y comprueba que cada una conserva su propia nota.","class Estudiante:\n    def __init__(self, nota):\n        self.nota = nota\n\n    def aprueba(self):\n        return self.nota >= 3\n\nprint(Estudiante(4).aprueba())","Comprueba con el método si un estudiante con 2.5 aprueba.","False","class Estudiante:\n    def __init__(self, nota):\n        self.nota = nota\n\n    def aprueba(self):\n        return self.nota >= 3\n\nprint(Estudiante(2.5).aprueba())"],["Dataclasses y anotaciones","@dataclass puede generar métodos como __init__. Las anotaciones documentan tipos y permiten análisis estático, pero Python normalmente no las valida al ejecutar.","Cambia los datos de la instancia y observa el resultado. Inspecciona la firma de la clase.","from dataclasses import dataclass\n\n@dataclass\nclass Nota:\n    nombre: str\n    valor: float\n\nprint(Nota(\"Ana\", 4.5).valor)","Crea una instancia para Leo, con 3.8, e imprime su valor.","3.8","from dataclasses import dataclass\n\n@dataclass\nclass Nota:\n    nombre: str\n    valor: float\n\nprint(Nota(\"Leo\", 3.8).valor)"],["Iteradores y generadores","yield entrega un valor y suspende la función. La siguiente petición continúa la ejecución desde ese punto.","Usa Paso a paso y localiza la pausa entre ambos next().","def pares():\n    for n in range(2, 7, 2):\n        yield n\n\nserie = pares()\nprint(next(serie))\nprint(next(serie))","Consume los tres pares con list() e imprime la lista.","[2, 4, 6]","def pares():\n    for n in range(2, 7, 2):\n        yield n\n\nprint(list(pares()))"],["Decoradores","Un decorador recibe una función y devuelve otra función o un objeto que la sustituye. functools.wraps preserva parte de su información, incluido el nombre.","Ejecuta y observa qué se imprime antes de llamar a saludar().","from functools import wraps\n\ndef anunciar(funcion):\n    @wraps(funcion)\n    def ejecutar(*args, **kwargs):\n        print(\"Inicio\")\n        return funcion(*args, **kwargs)\n    return ejecutar\n\n@anunciar\ndef saludar():\n    print(\"Hola\")\n\nsaludar()","Aplica el decorador a una función que imprima Listo.","Inicio\nListo","from functools import wraps\n\ndef anunciar(funcion):\n    @wraps(funcion)\n    def ejecutar(*args, **kwargs):\n        print(\"Inicio\")\n        return funcion(*args, **kwargs)\n    return ejecutar\n\n@anunciar\ndef terminar():\n    print(\"Listo\")\n\nterminar()"],["Algoritmos y rendimiento","Buscar por recorrido en una lista puede tomar O(n). Una búsqueda en un conjunto suele tomar O(1) en promedio, tras construir el conjunto. Mide antes de optimizar.","Compara la pertenencia en ambas estructuras. Piensa qué conviene cuando se hacen miles de consultas.","datos = [1, 5, 9]\nindice = set(datos)\nprint(5 in datos)\nprint(5 in indice)","Construye un conjunto de [1, 5, 9] y comprueba si contiene 7.","False","indice = set([1, 5, 9])\nprint(7 in indice)"],["Asincronía","Una función async def produce una corrutina al llamarla. await permite suspenderla mientras otra tarea avanza. gather reúne resultados en el orden de los argumentos.","Cambia el orden de las corrutinas de gather y compara el orden de sus valores.","import asyncio\n\nasync def obtener(n):\n    await asyncio.sleep(0)\n    return n\n\nasync def principal():\n    print(await asyncio.gather(obtener(1), obtener(2)))\n\nawait principal()","Usa gather para obtener [3, 4].","[3, 4]","import asyncio\n\nasync def obtener(n):\n    await asyncio.sleep(0)\n    return n\n\nasync def principal():\n    print(await asyncio.gather(obtener(3), obtener(4)))\n\nawait principal()"]]],["Proyectos de integración",[["Proyecto 1 · Conversor de tiempo","Divide el total de minutos entre 60 con // para obtener horas y usa % para los minutos restantes.","Prueba el ejemplo con 125. Diseña pruebas para 0, 59 y 60.","minutos = 125\nprint(minutos // 60)\nprint(minutos % 60)","Crea una función que convierta 185 minutos. Imprime horas y minutos en la misma línea.","3 h 5 min","def convertir(total):\n    return divmod(total, 60)\n\nhoras, minutos = convertir(185)\nprint(f\"{horas} h {minutos} min\")"],["Proyecto 2 · Reporte de notas","Separa el cálculo del promedio, el conteo de aprobados y la presentación. Define qué hacer con una lista vacía antes de dividir.","Ejecuta el ejemplo. Usa una lista vacía y diagnostica el resultado.","notas = [2, 4, 5]\nprint(sum(notas) / len(notas))","Con [2, 3, 4], imprime Promedio: 3.0 y Aprobados: 2 en dos líneas. Prueba también el caso vacío.","Promedio: 3.0\nAprobados: 2","def resumen(notas):\n    if not notas:\n        return 0, 0\n    return sum(notas) / len(notas), sum(n >= 3 for n in notas)\n\nassert resumen([]) == (0, 0)\npromedio, aprobados = resumen([2, 3, 4])\nprint(f\"Promedio: {promedio:.1f}\")\nprint(f\"Aprobados: {aprobados}\")"],["Proyecto final · Analizador de CSV","Una aplicación mantenible separa lectura, validación, cálculo y presentación. Las pruebas deben cubrir datos correctos, límites y entradas inválidas.","Ejecuta el CSV inicial. Agrega un registro inválido y observa que las notas aún son texto. Decide dónde validar.","from csv import DictReader\nfrom io import StringIO\n\ncsv = \"nombre,nota\\nAna,4\\nLeo,2\\nSol,x\"\nfor fila in DictReader(StringIO(csv)):\n    print(fila[\"nota\"])","Con ese CSV, ignora notas inválidas y fuera de 0 a 5. Imprime Válidas: 2 y Promedio: 3.0. Prueba también un CSV sin notas válidas.","Válidas: 2\nPromedio: 3.0","from csv import DictReader\nfrom io import StringIO\nfrom statistics import mean\n\ndef leer_notas(texto):\n    notas = []\n    for fila in DictReader(StringIO(texto)):\n        try:\n            nota = float(fila.get(\"nota\") or \"\")\n        except ValueError:\n            continue\n        if 0 <= nota <= 5:\n            notas.append(nota)\n    return notas\n\ndef resumir(notas):\n    return len(notas), mean(notas) if notas else 0.0\n\nassert leer_notas(\"nombre,nota\\nA,x\\nB,6\") == []\nassert resumir([]) == (0, 0.0)\nassert leer_notas(\"nombre,nota\\nA,0\\nB,5\") == [0, 5]\n\ncsv = \"nombre,nota\\nAna,4\\nLeo,2\\nSol,x\"\ncantidad, promedio = resumir(leer_notas(csv))\nprint(f\"Válidas: {cantidad}\")\nprint(f\"Promedio: {promedio:.1f}\")"]]]];
+const lessons = units.flatMap(([unit, items]) => items.map(fields => ({unit, fields})));
+const storageKey = 'profevivy-ova-python-v1';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch {}
+let active = Number.isInteger(saved.active) && lessons[saved.active] ? saved.active : 0;
+let completed = new Set(Array.isArray(saved.completed) ? saved.completed.filter(i => Number.isInteger(i) && lessons[i]) : []);
+const drafts = saved.drafts && typeof saved.drafts === 'object' ? saved.drafts : {};
+let challengeRun = false;
+const objectives = ["Escribe un saludo y mira cómo aparece en la consola.","Guarda un dato y descubre cómo Python reconoce su tipo.","Corrige un promedio cambiando el orden de una operación.","Pide un dato y conviértelo en un número que se pueda sumar.","Combina texto y valores en un mensaje con dos decimales.","Usa una nota para decidir qué mensaje mostrar.","Comprueba dos condiciones con una sola expresión.","Genera una secuencia de números con un ciclo.","Haz una cuenta regresiva que se detenga a tiempo.","Suma varios números y sigue el total en cada vuelta.","Agrega un elemento a una lista y recupéralo por su posición.","Busca una nota por nombre y decide qué mostrar si falta.","Cuenta valores distintos eliminando duplicados.","Escribe una función y reutiliza el valor que devuelve.","Filtra números y calcula sus cuadrados en una lista.","Captura un error y muestra un mensaje que indique qué hacer.","Utiliza una función de la biblioteca estándar para calcular una media.","Crea un archivo de texto y recupera su contenido.","Lee columnas de un CSV y valores guardados como JSON.","Comprueba con ejemplos si una función devuelve lo esperado.","Representa un estudiante y decide si aprueba con un método.","Crea una clase de datos y consulta uno de sus campos.","Produce valores de uno en uno con un generador.","Agrega una acción antes de ejecutar una función.","Compara dos formas de buscar un valor en una colección.","Ejecuta dos tareas asíncronas y reúne sus resultados.","Convierte minutos en horas y minutos con una función.","Calcula un promedio y cuenta cuántos estudiantes aprueban.","Lee un CSV, descarta notas inválidas y genera un resumen probado."];
+function setStage(stage){
+  const exploring = stage === 'explore';
+  $('exploreTab').setAttribute('aria-pressed', String(exploring));
+  $('challengeTab').setAttribute('aria-pressed', String(!exploring));
+  $('explorePane').hidden = !exploring;
+  $('challengePane').hidden = exploring;
+  $('run').hidden = !exploring;
+  $('checkChallenge').hidden = exploring;
+}
+$('exploreTab').onclick = () => setStage('explore');
+$('challengeTab').onclick = () => setStage('challenge');
+$('goChallenge').onclick = () => { setStage('challenge'); $('challengeTab').focus(); };
+if(matchMedia('(max-width: 800px)').matches) $('route').open = false;
+const buttons = [];
+const modulePanels = [];
+
+function persistCourse(){
+  try { localStorage.setItem(storageKey, JSON.stringify({active, completed:[...completed], drafts})); } catch {}
+}
+function persistDraft(){
+  drafts[active] = {code:code.value,input:$('stdin').value};
+  persistCourse();
+}
+function updateProgress(){
+  $('courseProgress').max = lessons.length;
+  $('courseProgress').value = completed.size;
+  $('progressText').textContent = completed.size + ' de ' + lessons.length + ' retos completados';
+  buttons.forEach((button, i) => {
+    button.textContent = (completed.has(i) ? '✓ ' : '') + lessons[i].fields[0];
+    if(i === active) button.setAttribute('aria-current','step');
+    else button.removeAttribute('aria-current');
+  });
+}
+function updateLessonControls(){
+  for(const id of ['loadExample','checkChallenge','loadSolution']) $(id).disabled = busy;
+  for(const button of buttons) button.disabled = busy;
+  $('previousLesson').disabled = busy || active === 0;
+  $('nextLesson').disabled = busy || active === lessons.length - 1;
+}
+function putInEditor(source, input){
+  code.value = source;
+  $('stdin').value = input || '';
+  badLine = 0;
+  last = null;
+  numbers();
+  $('expected').value = lessons[active].fields[5];
+  $('examples').value = '';
+  for(const id of ['technical','tutorBody','logicPanel','tracePanel','comparison']) $(id).hidden = true;
+  
+  $('result').textContent = '';
+  $('output').textContent = 'Ejecuta el código para ver su salida.';
+}
+function showLesson(index, navigate){
+  if(busy || !lessons[index]) return;
+  if(navigate) persistDraft();
+  active = index;
+  const {unit,fields} = lessons[index];
+  const [title,theory,guided,example,challenge,target,solution,input] = fields;
+  const display = {lessonTag:unit + ' · Lección ' + (index+1) + ' de ' + lessons.length,
+    lessonTitle:title, objective:objectives[index], theory, guided, challenge, target,
+    solutionCode:solution, explanation:index === 0 ? 'Cambia el texto entre comillas y conserva print() para enviarlo a la consola.' : theory, lessonFeedback:completed.has(index) ? 'Reto completado.' : ''};
+  for(const [id,value] of Object.entries(display)) $(id).textContent = value;
+  setStage('explore');
+  $('firstVisual').hidden = index !== 0;
+  $('stdinPanel').open = Boolean(input);
+  $('solutionBox').open = false;
+  $('target').parentElement.open = false;
+  for(const [name,panel] of modulePanels) panel.open = name === unit;
+  const draft = drafts[index];
+  putInEditor(draft?.code ?? example,draft?.input ?? input);
+  updateLessonControls();
+  updateProgress();
+  persistCourse();
+  if(navigate){
+    if(matchMedia('(max-width: 800px)').matches) $('route').open = false;
+    $('lessonTitle').focus();
+  }
+}
+let offset = 0;
+for(const [unit, items] of units){
+  const panel = document.createElement('details');
+  panel.className = 'module';
+  const title = document.createElement('summary');
+  title.textContent = unit;
+  panel.append(title);
+  for(const item of items){
+    const index = offset++;
+    const button = document.createElement('button');
+    button.onclick = () => showLesson(index,true);
+    buttons.push(button);
+    panel.append(button);
+  }
+  $('modules').append(panel);
+  modulePanels.push([unit,panel]);
+}
+function loadLessonCode(index){
+  const fields = lessons[active].fields;
+  putInEditor(fields[index],fields[7]);
+  persistDraft();
+  code.focus();
+}
+function verifyChallenge(result){
+  const feedback = $('lessonFeedback');
+  if(result.error){
+    feedback.textContent = 'Revisa el tutor de errores junto a la consola y vuelve a probar.';
+    return;
+  }
+  if(result.output.trim() !== lessons[active].fields[5].trim()){
+    feedback.textContent = 'La salida aún difiere. Compárala con la salida esperada y usa Paso a paso para observar las variables.';
+    return;
+  }
+  completed.add(active);
+  persistCourse();
+  updateProgress();
+  feedback.textContent = 'La salida coincide. Revisa también que tu código cumpla la consigna.';
+}
+$('previousLesson').onclick = () => showLesson(active-1,true);
+$('nextLesson').onclick = () => showLesson(active+1,true);
+$('loadExample').onclick = () => loadLessonCode(3);
+$('loadSolution').onclick = () => loadLessonCode(6);
+$('checkChallenge').onclick = () => {
+  challengeRun = true;
+  $('lessonFeedback').textContent = 'Comprobando el código que está en el editor…';
+  execute(false);
+};
+for(const id of ['code','stdin']) $(id).addEventListener('input',persistDraft);
+for(const id of ['clear','examples']) $(id).addEventListener(id === 'clear' ? 'click' : 'change',persistDraft);
+showLesson(active,false);
+</script></body></html>
