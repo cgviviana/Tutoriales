@@ -36,7 +36,8 @@ const tutoriales=[
 {label:"Dart",url:""},
 {label:"Flutter",url:"./cursos/flutter/index.html",pending:true},
 {label:"Rust",url:""},
-{label:"Supabase",slug:"supabase",url:"./cursos/supabase/index.html"}]},
+{label:"Supabase",slug:"supabase",url:"./cursos/supabase/index.html"},
+{label:"Crea tu app con Kodular",slug:"kodular",desc:"Desarrollo de apps Android con Kodular y Supabase. Proyecto Tienda Don Manolo.",url:"./cursos/kodular/index.html"}]},
 {title:"Investigación",desc:"Metodología, búsqueda académica y análisis de información.",icon:"research",pastel:"#e2eee5",tone:"#557c65",links:[{slug:"desde-cero",label:"Investigar desde cero",desc:"Fundamentos y metodología de la investigación.",url:"./cursos/investig/index.html"},{slug:"python",label:"Python para investigación",desc:"Aplicación de Python al análisis de datos de investigación.",brandKey:"python",url:"./cursos/Phyton/inv/index.html"}]},
 {title:"Ciencia de datos",desc:"Organiza, analiza y visualiza datos para comprender información.",icon:"chart",pastel:"#dfeaf4",tone:"#527997",links:[{slug:"fundamentos",label:"Fundamentos de ciencia de datos",url:"",pending:true}]},
 {title:"Ciberseguridad",desc:"Protección de la información y buenas prácticas digitales.",icon:"shield",pastel:"#f4e4dc",tone:"#a06b55",links:[{slug:"fundamentos",label:"Fundamentos de ciberseguridad",url:"./cursos/Ciberseguridad/index.html"}]},
@@ -98,7 +99,7 @@ programming.children=programming.links.filter(l=>!l.drive).map(l=>{
  const key=l.slug||l.label.toLowerCase();
  const id='tutoriales-0-'+key;
  const descriptions={python:'Programación con Python.',html:'Aprende a crear páginas web con HTML, CSS y JavaScript en el laboratorio Web Quest.',pseint:'Algoritmos y pseudocódigo.',dart:'Aprende los fundamentos del lenguaje de programación Dart.',flutter:'Desarrollo de aplicaciones multiplataforma con Dart.',rust:'Programación con Rust.',supabase:'Bases de datos, autenticación, almacenamiento y desarrollo backend.'};
- register({...programming,brandKey:key,...(key==='supabase'?{icon:'supabase',pastel:'#e0f0e8',tone:'#176d66'}:{}),title:l.label,desc:descriptions[key]||'',pending:!!l.pending,links:[{label:'Curso',url:l.url}]},id,'tutoriales');return id;
+ register({...programming,brandKey:key,...(key==='supabase'?{icon:'supabase',pastel:'#e0f0e8',tone:'#176d66'}:{}),title:l.label,desc:l.desc||descriptions[key]||'',pending:!!l.pending,links:[{label:'Curso',url:l.url}]},id,'tutoriales');return id;
 });
 const research=catalog.get('tutoriales-1');
 research.children=research.links.filter(l=>!l.drive).map(course=>{
