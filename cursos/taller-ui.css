@@ -6,3 +6,10 @@ html,body{width:100%;max-width:100%;overflow-x:clip}body{margin:0;background:lin
 @container(max-width:650px){.tui-center .stepgrid,.tui-center .split,.tui-center .step,.tui-center .entornoGrid,.tui-center .demo-grid{grid-template-columns:1fr!important;min-height:0}.tui-center .covercopy{padding:16px}.tui-center .options{grid-template-columns:1fr}.tui-covercopy h1{font-size:27px}.tui-covercopy p{font-size:14px}}
 @media(max-width:1150px){.tui-shell{--left:clamp(110px,23vw,175px);--right:clamp(116px,25vw,190px)}.tui-side,.tui-guide{margin:12px 3px;padding:7px}.tui-center{padding:12px 9px}.tui-guide .tui-avatar{width:58px;height:58px}.tui-bubble{padding:7px;font-size:11px}.tui-side summary,.tui-side nav button{font-size:11px!important}.tui-form{gap:2px}.tui-form input{font-size:11px}.tui-form button{width:24px}.tui-top{padding:6px 9px!important;gap:6px}.tui-title{font-size:13px}}
 @container(max-width:300px){.tui-covercopy{padding:10px}.tui-covercopy h1{font-size:23px}.tui-covercopy p{font-size:12px}.tui-center h2{font-size:21px}.tui-center .card,.tui-center #lesson,.tui-center .body{padding:11px}.tui-center .lessonhead{padding:12px}}
+
+/* Mantener visibles la muñequita y los controles al recorrer los contenidos. Los paneles siguen ocupando columnas reales. */
+body > .tui-top{position:sticky!important;top:0;z-index:50;flex-wrap:nowrap}
+#tui-guide-toggle{position:relative;flex:none;cursor:pointer;pointer-events:auto;touch-action:manipulation;isolation:isolate}
+#tui-guide-toggle img{pointer-events:none}
+.tui-guide{position:sticky;top:66px;align-self:start;min-height:calc(100dvh - 80px);max-height:calc(100dvh - 66px);overflow:auto}
+@media(max-width:1150px){.tui-guide{top:58px;min-height:calc(100dvh - 76px);max-height:calc(100dvh - 58px)}}
