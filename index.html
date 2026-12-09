@@ -42,7 +42,7 @@ const tutoriales=[
 const cursos=[
 {title:"Saber Conocer",kind:"Virtual",desc:"Recursos y actividades del espacio académico virtual.",icon:"screen",pastel:"#e4eaf6",tone:"#586f9b",links:[{label:"Ir al curso",url:"https://cgviviana.github.io/Asignaturas-FUAA/SaberConocer/Virtual/Menu/"}]},
 {title:"Saber Conocer",kind:"Presencial",desc:"Material de clase y actividades para el trabajo en aula.",icon:"people",pastel:"#f3e7d5",tone:"#977644",links:[{label:"Ir al curso",url:"https://cgviviana.github.io/Asignaturas-FUAA/SaberConocer/Presencial/Menu/index.html"}]},
-{title:"Gestión de la Información",kind:"Presencial",desc:"Búsqueda, organización y gestión de información académica.",icon:"folder",pastel:"#e1eee9",tone:"#547e70",links:[{label:"Ir al curso",url:""}]},
+{title:"Gestión de la Información",kind:"Presencial",desc:"Búsqueda, organización y gestión de información académica.",icon:"folder",pastel:"#e1eee9",tone:"#547e70",links:[{label:"Ir al curso",url:"https://cgviviana.github.io/Asignaturas-FUAA/GInformacion/Presencial/2026/menu/index.html"}]},
 {title:"Pensamiento Computacional",kind:"Presencial",desc:"Lógica, algoritmos y resolución de problemas.",icon:"logic",pastel:"#eee4ef",tone:"#8a638b",links:[{label:"Ir al curso",url:"https://cgviviana.github.io/Asignaturas-FUAA/PtoComp/2026/Menu/index.html"}]}
 ];
 
@@ -100,9 +100,11 @@ intelligence.children=intelligence.links.map(course=>{
 // Identificadores: tutoriales-0-programación (menú: tutoriales-0), tutoriales-0-python,
 // tutoriales-0-html, tutoriales-0-pseint, tutoriales-1 (Investigación), tutoriales-2 (Ciencia de datos),
 // tutoriales-3 (Ciberseguridad), tutoriales-4 (Normas APA), cursos-0 a cursos-3, especiales-0 a especiales-4.
+function mainCourseLink(item){return item.links.find(link=>!link.drive&&link.url);}
 function makeCard(item){
+ const course=item.group==='cursos'?mainCourseLink(item):null;
  const card=document.createElement('article');card.className='card';card.style.setProperty('--pastel',item.pastel);card.style.setProperty('--tone',item.tone);
- card.innerHTML=`<div class="cover">${imageFor(item)}</div><div class="cardbody">${item.kind?`<span class="kind">${item.kind}</span>`:''}<h3>${item.title}</h3>${item.desc?`<p>${item.desc}</p>`:''}<div class="links"><a class="resource explore" href="${item.directUrl || (['tutoriales-1','tutoriales-3','tutoriales-4'].includes(item.id)?item.links[0].url:'#'+item.id)}"${['tutoriales-1','tutoriales-3','tutoriales-4'].includes(item.id)?' target="_blank" rel="noopener noreferrer"':''}>${item.directUrl ? item.links[0].label : ['tutoriales-1','tutoriales-3','tutoriales-4'].includes(item.id)?'Ingresar':'Explorar'}</a></div></div>`;
+ card.innerHTML=`<div class="cover">${imageFor(item)}</div><div class="cardbody">${item.kind?`<span class="kind">${item.kind}</span>`:''}<h3>${item.title}</h3>${item.desc?`<p>${item.desc}</p>`:''}<div class="links"><a class="resource explore" href="${course?.url || item.directUrl || (['tutoriales-1','tutoriales-3','tutoriales-4'].includes(item.id)?item.links[0].url:'#'+item.id)}"${['tutoriales-1','tutoriales-3','tutoriales-4'].includes(item.id)?' target="_blank" rel="noopener noreferrer"':''}>${course ? course.label : item.directUrl ? item.links[0].label : ['tutoriales-1','tutoriales-3','tutoriales-4'].includes(item.id)?'Ingresar':'Explorar'}</a></div></div>`;
  if(item.featured){
   const link=access(item.featured.label,item.featured.url);
   card.querySelector('.links').append(link);
@@ -124,17 +126,8 @@ const programExtras = {
 const actionIcons={enter:'<path d="M4 12h11m-4-4 4 4-4 4M15 4h5v16h-5"/>',resources:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/>',repository:'<path d="M3 7h7l2 3h9v10H3z"/><path d="M3 7V4h7l2 3h7v3"/>'};
 function iconAction(label,key,url,handler){const el=access(label,url);el.classList.add('program-action');el.title=label;el.setAttribute('aria-label',label);el.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${actionIcons[key]}</svg>`;if(handler){const btn=el.cloneNode(true);btn.addEventListener('click',handler);return btn;}return el;}
 function programCard(item){const card=makeCard(item);const key=item.id.slice('tutoriales-0-'.length);const config=programExtras[key];const links=card.querySelector('.links');links.innerHTML='';if(!item.links[0]?.url){const status=document.createElement('small');status.textContent='Curso pendiente';links.append(status);return card;}if(item.pending){const status=document.createElement('small');status.textContent='Pendiente de completar';status.style.cssText='display:block;width:100%;font-weight:700;color:#8a6335';links.append(status,access('Ver borrador',item.links[0].url));return card;}if(!config){links.append(access('Ingresar',item.links[0].url));return card;}if(key==='html'&&item.links[0]?.url){const entry=document.createElement('a');entry.className='resource explore';entry.href=item.links[0].url;entry.textContent='Abrir Web Quest';links.append(entry);return card;}links.classList.add('program-actions');links.append(iconAction('Ingresar','enter',item.links[0].url));links.append(iconAction('Recursos','resources','',()=>{const panel=card.querySelector('.program-resources');panel.hidden=!panel.hidden;links.children[1].setAttribute('aria-expanded',String(!panel.hidden));}));links.children[1].setAttribute('aria-expanded','false');links.append(iconAction('Repositorio','repository',config.repository||extras[item.id].drive));const panel=document.createElement('div');panel.className='program-resources';panel.hidden=true;config.resources.forEach((url,i)=>panel.append(access('Recurso '+(i+1),url||extras[item.id].resources[i].url)));card.querySelector('.cardbody').append(panel);return card;}
-function courseDetail(item,root){
- const info=extras[item.id];
- root.innerHTML=`<h2 class="program-title">${item.title} ${item.kind||''}</h2><div class="course-tabs" role="tablist"></div><div class="course-content" role="tabpanel"></div>`;
- const tabs=root.querySelector('.course-tabs'), panel=root.querySelector('.course-content');
- const names=['Curso','Adicionales','Repositorio'];
- function select(i){[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',String(i===j)));panel.replaceChildren();if(i===0)panel.append(access('Abrir curso',item.links.find(l=>!l.drive)?.url||''));if(i===1){const grid=document.createElement('div');grid.className='resource-grid';info.resources.forEach(r=>grid.append(access(r.label,r.url)));panel.append(grid);}if(i===2)panel.append(access('Abrir repositorio',info.drive));}
- names.forEach((name,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=name;b.addEventListener('click',()=>select(i));tabs.append(b);});select(0);
-}
 function detail(item){
  const root=document.getElementById('ficha');
- if(item.group==='cursos'){courseDetail(item,root);return;}
  if(item.children){root.innerHTML=`<h2 class="program-title">${item.title}</h2><div class="grid child-grid"></div>`;item.children.forEach(id=>root.querySelector('.child-grid').append(programCard(catalog.get(id))));return;}
 root.innerHTML=`<div class="detail-hero" style="--pastel:${item.pastel};--tone:${item.tone}"><div class="cover">${imageFor(item)}</div><div class="detail-intro">${item.kind?`<span class="kind">${item.kind}</span>`:''}<h2>${item.title}</h2>${item.desc?`<p>${item.desc}</p>`:''}<div class="detail-actions"></div></div></div>`;
  const actions=root.querySelector('.detail-actions');const info=extras[item.id];
@@ -144,7 +137,7 @@ root.innerHTML=`<div class="detail-hero" style="--pastel:${item.pastel};--tone:$
  const resources=document.createElement('div');resources.className='resource-panel';resources.innerHTML='<h3>Recursos</h3><div class="resource-grid"></div>';info.resources.forEach(r=>resources.lastElementChild.append(access(r.label,r.url)));root.append(resources);
 }
 const pages=['inicio','tutoriales','cursos','especiales','ficha'];
-function showPage(){const hash=location.hash.slice(1);if(hash==='tutoriales-3'){location.replace('./cursos/Ciberseguridad/index.html');return;}if(hash==='tutoriales-4'){location.replace('https://cgviviana.github.io/APA/');return;}const item=catalog.get(hash);const active=item?'ficha':pages.slice(0,4).includes(hash)?hash:'inicio';if(item)detail(item);for(const id of pages)document.getElementById(id).hidden=id!==active;for(const link of document.querySelectorAll('header nav a')){if(link.getAttribute('href')==='#'+(item?item.group:active))link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}window.scrollTo(0,0);}
+function showPage(){const hash=location.hash.slice(1);if(hash==='tutoriales-3'){location.replace('./cursos/Ciberseguridad/index.html');return;}if(hash==='tutoriales-4'){location.replace('https://cgviviana.github.io/APA/');return;}const item=catalog.get(hash);if(item?.group==='cursos'){location.replace(mainCourseLink(item)?.url||'#cursos');return;}const active=item?'ficha':pages.slice(0,4).includes(hash)?hash:'inicio';if(item)detail(item);for(const id of pages)document.getElementById(id).hidden=id!==active;for(const link of document.querySelectorAll('header nav a')){if(link.getAttribute('href')==='#'+(item?item.group:active))link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}window.scrollTo(0,0);}
 window.addEventListener('hashchange',showPage);showPage();
 </script></body></html>
 
