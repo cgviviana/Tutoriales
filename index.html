@@ -26,12 +26,15 @@ const tutoriales=[
 {label:"Dart",url:""},
 {label:"Flutter",url:""},
 {label:"Rust",url:""},
-{label:"Agentes",url:"./cursos/agentes/index.html",pending:true},{label:"Supabase",slug:"supabase",url:"./cursos/supabase/index.html"}]},
+{label:"Supabase",slug:"supabase",url:"./cursos/supabase/index.html"}]},
 {title:"Investigación",desc:"Metodología, búsqueda académica y análisis de información.",icon:"research",pastel:"#e2eee5",tone:"#557c65",links:[{label:"Explorar",url:"./cursos/investig/index.html"}],featured:{label:"Python para investigación",url:"./cursos/Phyton/inv/index.html"}},
 {title:"Ciencia de datos",desc:"Organiza, analiza y visualiza datos para comprender información.",icon:"chart",pastel:"#dfeaf4",tone:"#527997",links:[{label:"Explorar",url:""}]},
 {title:"Ciberseguridad",desc:"Protección de la información y buenas prácticas digitales.",icon:"shield",pastel:"#f4e4dc",tone:"#a06b55",links:[{label:"Explorar",url:"./cursos/Ciberseguridad/index.html"}]},
 {title:"Normas APA",desc:"Citas, referencias y presentación de trabajos académicos.",icon:"research",pastel:"#ffe1ed",tone:"#a64d77",links:[{label:"Explorar",url:"https://cgviviana.github.io/APA/"}]},
-{title:"Redes N",desc:"Curso interactivo de redes neuronales con simulaciones y aula 3D.",icon:"chart",pastel:"#e9e1f2",tone:"#77658c",directUrl:"/Asignaturas-FUAA/Tuto/Redes%20Neuronales/",links:[{label:"Ingresar",url:"/Asignaturas-FUAA/Tuto/Redes%20Neuronales/"}]},
+{title:"Inteligencia artificial",desc:"Cursos sobre redes neuronales y agentes de inteligencia artificial.",icon:"chart",pastel:"#e9e1f2",tone:"#77658c",links:[
+ {slug:"redes-neuronales",label:"Redes Neuronales",desc:"Curso interactivo con simulaciones y aula 3D.",url:"/Asignaturas-FUAA/Tuto/Redes%20Neuronales/"},
+ {slug:"agentes",label:"Agentes",desc:"Diseño y desarrollo de agentes de inteligencia artificial.",url:"./cursos/agentes/index.html",brandKey:"agentes",pending:true}
+]},
 {title:"Academy",desc:"Construye tu propia academia digital. Acceso privado.",icon:"academy",pastel:"#e1eaf4",tone:"#38648e",directUrl:"./cursos/academy/index.html",links:[{label:"Ingresar",url:"./cursos/academy/index.html"}]},
 {title:"Pruebas",desc:"Espacio para materiales de prueba. Acceso con clave.",icon:"shield",pastel:"#e5ecfa",tone:"#4865a1",directUrl:"./cursos/academy/index.html?area=pruebas",links:[{label:"Ingresar",url:"./cursos/academy/index.html?area=pruebas"}]}
 ];
@@ -82,8 +85,14 @@ const programming=catalog.get('tutoriales-0');
 programming.children=programming.links.filter(l=>!l.drive).map(l=>{
  const key=l.slug||l.label.toLowerCase();
  const id='tutoriales-0-'+key;
- const descriptions={python:'Programación con Python.',html:'Aprende a crear páginas web con HTML, CSS y JavaScript en el laboratorio Web Quest.',pseint:'Algoritmos y pseudocódigo.',dart:'Aprende los fundamentos del lenguaje de programación Dart.',flutter:'Desarrollo de aplicaciones multiplataforma con Dart.',rust:'Programación con Rust.',agentes:'Diseño y desarrollo de agentes de inteligencia artificial.',supabase:'Bases de datos, autenticación, almacenamiento y desarrollo backend.'};
+ const descriptions={python:'Programación con Python.',html:'Aprende a crear páginas web con HTML, CSS y JavaScript en el laboratorio Web Quest.',pseint:'Algoritmos y pseudocódigo.',dart:'Aprende los fundamentos del lenguaje de programación Dart.',flutter:'Desarrollo de aplicaciones multiplataforma con Dart.',rust:'Programación con Rust.',supabase:'Bases de datos, autenticación, almacenamiento y desarrollo backend.'};
  register({...programming,brandKey:key,...(key==='supabase'?{icon:'supabase',pastel:'#e0f0e8',tone:'#176d66'}:{}),title:l.label,desc:descriptions[key]||'',pending:!!l.pending,links:[{label:'Curso',url:l.url}]},id,'tutoriales');return id;
+});
+const intelligence=catalog.get('tutoriales-5');
+intelligence.children=intelligence.links.map(course=>{
+ const id=`${intelligence.id}-${course.slug}`;
+ register({title:course.label,desc:course.desc,icon:intelligence.icon,pastel:intelligence.pastel,tone:intelligence.tone,brandKey:course.brandKey,pending:course.pending,links:[{label:'Curso',url:course.url}]},id,'tutoriales');
+ return id;
 });
 // CONFIGURAR DRIVE Y RECURSOS AQUÍ (ejemplos; quitar // y completar):
 // extras['tutoriales-0-python'].drive = '';
