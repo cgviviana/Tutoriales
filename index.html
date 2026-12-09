@@ -24,7 +24,8 @@ header .wrap{justify-content:flex-end}nav a{display:inline-flex;align-items:cent
 const tutoriales=[
 {title:"Programación",desc:"Lenguajes de programación y desarrollo web.",icon:"code",pastel:"#e9e1f2",tone:"#77658c",links:[{label:"Python",url:"./cursos/Phyton/Curso/index.html"},{label:"HTML, CSS y JavaScript",slug:"html",url:"./cursos/HTML-CSS-JavaScript/WebQuest.html"},{label:"PSeInt",url:"https://cgviviana.github.io/Asignaturas-FUAA/PtoComp/2026/Pseint/index.html"},
 {label:"Flutter",url:""},
-{label:"Rust",url:""},{label:"Supabase",slug:"supabase",url:"./cursos/supabase/index.html"}]},
+{label:"Rust",url:""},
+{label:"Agentes",url:""},{label:"Supabase",slug:"supabase",url:"./cursos/supabase/index.html"}]},
 {title:"Investigación",desc:"Metodología, búsqueda académica y análisis de información.",icon:"research",pastel:"#e2eee5",tone:"#557c65",links:[{label:"Explorar",url:"./cursos/investig/index.html"}]},
 {title:"Ciencia de datos",desc:"Organiza, analiza y visualiza datos para comprender información.",icon:"chart",pastel:"#dfeaf4",tone:"#527997",links:[{label:"Explorar",url:""}]},
 {title:"Ciberseguridad",desc:"Protección de la información y buenas prácticas digitales.",icon:"shield",pastel:"#f4e4dc",tone:"#a06b55",links:[{label:"Explorar",url:"./cursos/Ciberseguridad/index.html"}]},
@@ -73,7 +74,7 @@ const programming=catalog.get('tutoriales-0');
 programming.children=programming.links.filter(l=>!l.drive).map(l=>{
  const key=l.slug||l.label.toLowerCase();
  const id='tutoriales-0-'+key;
- const descriptions={python:'Programación con Python.',html:'Aprende a crear páginas web con HTML, CSS y JavaScript en el laboratorio Web Quest.',pseint:'Algoritmos y pseudocódigo.',flutter:'Desarrollo de aplicaciones multiplataforma con Dart.',rust:'Programación con Rust.',supabase:'Bases de datos, autenticación, almacenamiento y desarrollo backend.'};
+ const descriptions={python:'Programación con Python.',html:'Aprende a crear páginas web con HTML, CSS y JavaScript en el laboratorio Web Quest.',pseint:'Algoritmos y pseudocódigo.',flutter:'Desarrollo de aplicaciones multiplataforma con Dart.',rust:'Programación con Rust.',agentes:'Diseño y desarrollo de agentes de inteligencia artificial.',supabase:'Bases de datos, autenticación, almacenamiento y desarrollo backend.'};
  register({...programming,...(key==='supabase'?{icon:'supabase',pastel:'#e0f0e8',tone:'#176d66'}:{}),title:l.label,desc:descriptions[key]||'',links:[{label:'Curso',url:l.url}]},id,'tutoriales');return id;
 });
 // CONFIGURAR DRIVE Y RECURSOS AQUÍ (ejemplos; quitar // y completar):
