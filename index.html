@@ -40,7 +40,8 @@ const tutoriales=[
  {slug:"agentes",label:"Agentes",desc:"Diseño y desarrollo de agentes de inteligencia artificial.",url:"./cursos/agentes/index.html",brandKey:"agentes",pending:true}
 ]},
 {title:"Academy",desc:"Construye tu propia academia digital. Acceso privado.",icon:"academy",pastel:"#e1eaf4",tone:"#38648e",directUrl:"./cursos/academy/index.html",links:[{label:"Ingresar",url:"./cursos/academy/index.html"}]},
-{title:"Pruebas",desc:"Espacio para materiales de prueba. Acceso con clave.",icon:"shield",pastel:"#e5ecfa",tone:"#4865a1",directUrl:"./cursos/academy/index.html?area=pruebas",links:[{label:"Ingresar",url:"./cursos/academy/index.html?area=pruebas"}]}
+{title:"Pruebas",desc:"Espacio para materiales de prueba. Acceso con clave.",icon:"shield",pastel:"#e5ecfa",tone:"#4865a1",directUrl:"./cursos/academy/index.html?area=pruebas",links:[{label:"Ingresar",url:"./cursos/academy/index.html?area=pruebas"}]},
+{title:"Educación",desc:"Pedagogía, didáctica, evaluación, diseño curricular y planeación.",icon:"books",pastel:"#e5dcf7",tone:"#8554bd",links:[{slug:"fundamentos",label:"Fundamentos de la educación",desc:"Teorías, modelos, metodologías, mediación, inclusión y evaluación.",url:"./cursos/educacion/index.html"},{slug:"curricular",label:"Diseño curricular y planeación",desc:"Currículo, competencias, resultados, diseño microcurricular y evaluación.",url:"./cursos/educacion/index.html?curso=curricular"}]}
 ];
 // U: categoría pendiente de definir.
 const cursos=[
@@ -105,6 +106,12 @@ intelligence.children=intelligence.links.map(course=>{
  register({title:course.label,desc:course.desc,icon:intelligence.icon,pastel:intelligence.pastel,tone:intelligence.tone,brandKey:course.brandKey,pending:course.pending,links:[{label:'Curso',url:course.url}]},id,'tutoriales');
  return id;
 });
+const education=catalog.get('tutoriales-8');
+education.children=education.links.filter(l=>!l.drive).map(course=>{
+ const id=education.id+'-'+course.slug;
+ register({title:course.label,desc:course.desc,icon:education.icon,pastel:education.pastel,tone:education.tone,pending:course.pending,links:[{label:'Curso',url:course.url}]},id,'tutoriales');
+ return id;
+});
 // CONFIGURAR DRIVE Y RECURSOS AQUÍ (ejemplos; quitar // y completar):
 // extras['tutoriales-0-python'].drive = '';
 // extras['tutoriales-0-python'].resources[0].url = '';
@@ -137,7 +144,7 @@ function tutorialCount(item){
 function makeCard(item){
  const course=item.group==='cursos'?mainCourseLink(item):null;
  const card=document.createElement('article');card.className='card';card.style.setProperty('--pastel',item.pastel);card.style.setProperty('--tone',item.tone);
- card.innerHTML=`<div class="cover">${imageFor(item)}</div><div class="cardbody">${item.kind?`<span class="kind">${item.kind}</span>`:''}<h3>${item.title}</h3>${item.desc?`<p>${item.desc}</p>`:''}<div class="links"><a class="resource explore" href="${course?.url || item.directUrl || (['tutoriales-3','tutoriales-4'].includes(item.id)?item.links[0].url:'#'+item.id)}"${['tutoriales-3','tutoriales-4'].includes(item.id)?' target="_blank" rel="noopener noreferrer"':''}>${course ? course.label : item.directUrl ? item.links[0].label : ['tutoriales-1','tutoriales-3','tutoriales-4'].includes(item.id)?'Ingresar':'Explorar'}</a></div></div>`;
+ card.innerHTML=`<div class="cover">${imageFor(item)}</div><div class="cardbody">${item.kind?`<span class="kind">${item.kind}</span>`:''}<h3>${item.title}</h3>${item.desc?`<p>${item.desc}</p>`:''}<div class="links"><a class="resource explore" href="${course?.url || item.directUrl || (['tutoriales-3','tutoriales-4'].includes(item.id)?item.links[0].url:'#'+item.id)}"${['tutoriales-3','tutoriales-4'].includes(item.id)?' target="_blank" rel="noopener noreferrer"':''}>${course ? course.label : item.directUrl ? item.links[0].label : ['tutoriales-1','tutoriales-3','tutoriales-4','tutoriales-8'].includes(item.id)?'Ingresar':'Explorar'}</a></div></div>`;
  const status=tutorialStatus(item);if(status)card.querySelector('.cardbody h3').insertAdjacentElement('afterend',status);
  const count=tutorialCount(item);if(count)card.querySelector('.cardbody h3').insertAdjacentElement('afterend',count);
  if(item.group==='tutoriales')card.dataset.category=item.category||item.title;
