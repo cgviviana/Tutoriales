@@ -1,0 +1,2 @@
+FlexiDesk | Taller académico
+Los CSV con la palabra ejemplo contienen datos ficticios, no evidencia de investigación. Los costos son supuestos de aula en COP. El STL es un modelo geométrico de referencia en milímetros (220 × 130 × 74 mm), con base y módulos colocados; no es un archivo de fabricación certificado ni un ensamblaje desmontable. La práctica exige crear y validar el diseño propio. No se necesita programar ni pagar.
