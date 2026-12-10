@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Árbol de Problemas</title>
+<style>
+  .container { width: 95%; margin: 20px auto; font-family: Arial, sans-serif; display: flex; flex-direction: column; align-items: center; background: #f0f6ef; }
+  .instructions { margin: 20px; padding: 10px; background-color: rgba(255, 255, 255, 0.8); border-radius: 5px; }
+  .header { background-color: #003366; color: white; padding: 10px; text-align: center; border-radius: 5px; margin: 5px; }
+  .row { display: flex; justify-content: center; width: 100%; margin-top: 10px; }
+  .effectBox { background-color: #336699; color: white; padding: 8px 16px; border-radius: 5px; margin: 0 5px; text-align: center; }
+  .causeBox { background-color: #6699CC; color: white; padding: 8px 16px; border-radius: 5px; margin: 0 5px; text-align: center; }
+  .supraEffectBox { background-color: #336699; color: white; padding: 8px 16px; border-radius: 5px; margin: 0 5px; text-align: center; }
+  input[type="text"], button { padding: 8px; margin: 5px; }
+  input[type="text"] { width: 150px; }
+</style>
+<style>body{min-width:0} .row{flex-wrap:wrap} input{max-width:100%}.portfolio-return{display:block;padding:10px 14px;text-align:center;background:#f0f5ef;color:#41685f;font:14px system-ui;text-decoration:none;position:relative;z-index:5}@media(max-width:640px){body{padding:10px!important;display:block!important}.container-flex{flex-direction:column!important}.game-container{width:100%!important;max-width:100%!important}.row input{width:100%!important;min-width:0!important}}</style></head>
+<body><a class="portfolio-return" href="../index.html">‹ Volver al portafolio · @LaProfeVivy</a>
+<div class="container">
+  <h1>Árbol de Problemas</h1>
+  <div class="instructions">
+    <p>1. Analice problemáticas y elija una a la que va a dar solución tecnológica y comercial como proyecto de asignatura.</p>
+    <p>2. Delimite tres líneas características por las que sucede esa problemática, desglose causas y efectos de la misma.</p>
+    <p>3. Incorpore los datos en las casillas dispuestas y genere el árbol.</p>
+  </div>
+  <form id="problemForm">
+    <div class="row">
+      <input type="text" id="supraEffect1_1" placeholder="Supra Efecto 1.1">
+      <input type="text" id="supraEffect1_2" placeholder="Supra Efecto 1.2">
+      <input type="text" id="supraEffect2_1" placeholder="Supra Efecto 2.1">
+      <input type="text" id="supraEffect2_2" placeholder="Supra Efecto 2.2">
+      <input type="text" id="supraEffect3_1" placeholder="Supra Efecto 3.1">
+      <input type="text" id="supraEffect3_2" placeholder="Supra Efecto 3.2">
+    </div>
+    <div class="row">
+      <input type="text" id="effect1" placeholder="Efecto 1">
+      <input type="text" id="effect2" placeholder="Efecto 2">
+      <input type="text" id="effect3" placeholder="Efecto 3">
+    </div>
+    <div class="row">
+      <input type="text" id="mainProblem" placeholder="Problemática Principal">
+    </div>
+    <div class="row">
+      <input type="text" id="cause1" placeholder="Causa 1">
+      <input type="text" id="cause2" placeholder="Causa 2">
+      <input type="text" id="cause3" placeholder="Causa 3">
+    </div>
+    <div class="row">
+      <input type="text" id="subCause1_1" placeholder="Sub Causa 1.1">
+      <input type="text" id="subCause1_2" placeholder="Sub Causa 1.2">
+      <input type="text" id="subCause2_1" placeholder="Sub Causa 2.1">
+      <input type="text" id="subCause2_2" placeholder="Sub Causa 2.2">
+      <input type="text" id="subCause3_1" placeholder="Sub Causa 3.1">
+      <input type="text" id="subCause3_2" placeholder="Sub Causa 3.2">
+    </div>
+    <button type="button" onclick="generateTree()">Generar Árbol</button>
+  </form>
+  <div id="treeOutput"></div>
+</div>
+
+<script>
+  function safeText(v) { return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function generateTree() {
+    const mainProblem = document.getElementById('mainProblem').value;
+    const causes = [document.getElementById('cause1').value, document.getElementById('cause2').value, document.getElementById('cause3').value];
+    const subCauses = [
+      document.getElementById('subCause1_1').value, document.getElementById('subCause1_2').value,
+      document.getElementById('subCause2_1').value, document.getElementById('subCause2_2').value,
+      document.getElementById('subCause3_1').value, document.getElementById('subCause3_2').value
+    ];
+    const effects = [document.getElementById('effect1').value, document.getElementById('effect2').value, document.getElementById('effect3').value];
+    const supraEffects = [
+      document.getElementById('supraEffect1_1').value, document.getElementById('supraEffect1_2').value,
+      document.getElementById('supraEffect2_1').value, document.getElementById('supraEffect2_2').value,
+      document.getElementById('supraEffect3_1').value, document.getElementById('supraEffect3_2').value
+    ];
+
+    let outputHtml = `<div class='row'>${supraEffects.map(supraEffect => `<div class='supraEffectBox'>${safeText(supraEffect)}</div>`).join('')}</div>`;
+    outputHtml += `<div class='row'>${effects.map(effect => `<div class='effectBox'>${safeText(effect)}</div>`).join('')}</div>`;
+    outputHtml += `<div class='header'>${safeText(mainProblem)}</div>`;
+    outputHtml += `<div class='row'>${causes.map(cause => `<div class='causeBox'>${safeText(cause)}</div>`).join('')}</div>`;
+    outputHtml += `<div class='row'>${subCauses.map(subCause => `<div class='causeBox'>${safeText(subCause)}</div>`).join('')}</div>`;
+
+    document.getElementById('treeOutput').innerHTML = outputHtml;
+  }
+</script>
+</body>
+</html>
