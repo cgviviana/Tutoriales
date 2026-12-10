@@ -140,12 +140,12 @@ window.FLEXIBUSINESS_LESSONS=[
   ],
   [
     "Aplicación web empresarial",
-    "Bases de datos y relaciones · 90 minutos",
+    "Bases de datos y relaciones",
     "https://baserow.io/",
     "Baserow",
     [
       [
-        "15 min · Datos y propiedades",
+        "5 min · Comprende los datos",
         "Tabla: conjunto de registros; campo: atributo; registro: fila. PK identifica de forma única; FK referencia otro registro. Propiedades: texto, número, fecha, selección, relación; obligatoriedad, unicidad y rango. Baserow tiene ID interno; el campo primario visible es una etiqueta, no garantiza por sí solo una PK única. Usaremos códigos de negocio sin duplicados.",
         "Tabla Terceros",
         "Código|C01",
@@ -155,7 +155,7 @@ window.FLEXIBUSINESS_LESSONS=[
         "@der"
       ],
       [
-        "15 min · Cardinalidad",
+        "7 min · Comprende las cardinalidades",
         "Lee cada relación en ambos sentidos: empresa y ficha 1:1 (máximo una por lado), cliente y pedidos 1:N (cada pedido un cliente, cada cliente cero o muchos pedidos). Pedido y artículo N:M: un pedido puede contener varios artículos y un artículo aparecer en varios pedidos. Agrega Detalles con cantidad y precio para convertirla en dos relaciones 1:N. No confundir máximo con obligatoriedad (0..N frente a 1..1).",
         "Relaciones",
         "1:1|Empresa — Ficha",
@@ -164,8 +164,8 @@ window.FLEXIBUSINESS_LESSONS=[
         "@der"
       ],
       [
-        "20 min · Crea las tablas",
-        "Entra a Baserow y crea workspace gratuito CDI2. Add new > Database. Importa cada uno de los seis CSV desde Add table / Import CSV. Identifica cuadrícula, vistas, filas y encabezados. Ajusta tipos de campo según Diccionario: números, texto y selección. Conserva los códigos de referencia mientras construyes enlaces. No actives plan de pago.",
+        "8 min · Prepara la base",
+        "Antes de clase: ingresa con cuenta gratuita de Baserow y descarga los CSV. El docente entrega una base inicial duplicable si la opción gratuita está disponible; si no, importa seis CSV antes de clase. En clase abre el workspace, identifica Database, tablas, cuadrícula, encabezados y + campo. Comprueba que Cantidad, Delta, Precio y Valor sean Number; revisa fecha y selección. Código es etiqueta visible; conserva los códigos originales. No actives plan de pago.",
         "Editor Baserow · esquema",
         "Workspace|Equipo",
         "Database|Empresa",
@@ -176,8 +176,8 @@ window.FLEXIBUSINESS_LESSONS=[
         "@start"
       ],
       [
-        "25 min · Conecta registros",
-        "En Pedidos agrega campo Cliente tipo Link to table a Terceros; limita a un enlace por pedido y conserva enlace recíproco. Selecciona C01 en P001 y P002. En Detalles agrega Pedido → Pedidos y Articulo → Articulos. En Movimientos agrega Articulo → Articulos; Tercero opcional → Terceros. En Caja agrega Tercero → Terceros y Pedido opcional → Pedidos. Vincula los registros según códigos CSV. Comprueba desde ambas tablas. Para 1:1 utiliza dos tablas temporales Empresa y Ficha con máximo un enlace en ambos sentidos y comprueba si se impide duplicar; registra limitaciones de la plataforma.",
+        "12 min · Relaciona las tablas",
+        "Primero crea Pedidos.Cliente: + campo → Link to table → Terceros. Limita a un enlace en el lado Pedido y conserva enlace recíproco. Asigna C01 a P001 y P002; observa los dos pedidos desde Terceros. En Detalles crea Pedido → Pedidos y Articulo → Articulos. Asigna D001 y D002 a sus pedidos y A03; observa la relación N:M resuelta. Para 1:1, observa el ejemplo del docente Empresa/Ficha y compara la restricción de un enlace en cada lado. En el modelo preparado, revisa enlaces Movimientos.Articulo, Movimientos.Tercero, Caja.Tercero y Caja.Pedido. Si no quedaron preparados, complétalos después con el diccionario, sin dedicar otra clase a teoría. No elimines registros vinculados.",
         "DER empresarial",
         "Pedido.Cliente|1:N",
         "Detalle.Pedido|1:N",
@@ -188,8 +188,8 @@ window.FLEXIBUSINESS_LESSONS=[
         "@link"
       ],
       [
-        "15 min · Verifica relaciones",
-        "En Detalles vincula D001 y D002 con sus pedidos y A03. Agrega Lookup para mostrar Nombre desde Articulo. En Articulos crea Rollup Existencia: enlace recíproco Movimientos, campo Delta, suma. Vincula M001/M002/M003 a A01/A02/A03: espera 100, 50, 0. Prueba un movimiento +1 y retíralo. Comprueba referencias, códigos únicos y datos obligatorios. Algunas restricciones requieren revisión manual; no borres registros vinculados.",
+        "8 min · Comprueba que funciona",
+        "En Articulos revisa el enlace inverso Movimientos. Agrega Rollup Existencia: Movimientos → Delta → sum. Comprueba que los movimientos iniciales estén vinculados: A01=100, A02=50, A03=0. Registra +1 en A03 y observa 1; retira solo ese registro de prueba. En Detalles observa Lookup de Nombre desde Articulo si está preparado. Comprueba códigos únicos, vínculos obligatorios y tipos. La FK visual es un enlace, no escribir el nombre del cliente. Algunas reglas se revisan manualmente.",
         "Prueba",
         "Lookup|Trae un dato",
         "Rollup|Suma movimientos",
@@ -198,7 +198,7 @@ window.FLEXIBUSINESS_LESSONS=[
         "@dictionary"
       ]
     ],
-    "Seis tablas relacionadas, DER y verificación de existencias. Única clase de fundamentos de bases de datos."
+    "40 minutos efectivos de práctica guiada (sesión de 60 min). Preparación previa: acceso y tablas importadas. Evidencia: relaciones 1:N y N:M construidas, 1:1 demostrado, existencias verificadas. La importación completa y la configuración de campos se dejan como preparación guiada."
   ],
   [
     "Aplicación web empresarial",
