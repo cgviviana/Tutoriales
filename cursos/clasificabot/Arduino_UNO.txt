@@ -1,0 +1,43 @@
+// ClasificaBot | Arduino UNO | Tinkercad Circuits. Solo simulación didáctica.
+#include <Servo.h>
+Servo puerta;
+const int TRIG=7, ECHO=6, VERDE=4, ROJO=5, SERVO=9;
+const float LIMITE=12.0, PRESENCIA=30.0;
+bool lista=false;
+int anterior=-2, estables=0, aceptadas=0, desviadas=0;
+float medir(){
+  digitalWrite(TRIG,LOW); delayMicroseconds(2);
+  digitalWrite(TRIG,HIGH); delayMicroseconds(10);
+  digitalWrite(TRIG,LOW);
+  unsigned long t=pulseIn(ECHO,HIGH,30000);
+  return t?t/58.0:-1;
+}
+void setup(){
+  Serial.begin(9600);
+  pinMode(TRIG,OUTPUT); pinMode(ECHO,INPUT);
+  pinMode(VERDE,OUTPUT); pinMode(ROJO,OUTPUT);
+  puerta.attach(SERVO); puerta.write(0);
+  Serial.println("Inicio: distancia 40 cm (zona libre).");
+}
+void loop(){
+  float d=medir();
+  int clase=d<2?-1:(d>PRESENCIA?0:(d<=LIMITE?2:1));
+  if(clase==anterior){if(estables<3)estables++;}else{anterior=clase;estables=1;}
+  if(estables>=3){
+    if(clase==-1){
+      puerta.write(90); digitalWrite(VERDE,LOW); digitalWrite(ROJO,HIGH); lista=false;
+    }else if(clase==0){
+      puerta.write(0); digitalWrite(VERDE,LOW); digitalWrite(ROJO,LOW); lista=true;
+    }else if(lista){
+      lista=false; bool rechazo=clase==2;
+      puerta.write(rechazo?90:0);
+      digitalWrite(VERDE,rechazo?LOW:HIGH); digitalWrite(ROJO,rechazo?HIGH:LOW);
+      if(rechazo)desviadas++;else aceptadas++;
+      Serial.print("Distancia cm: ");Serial.print(d,1);
+      Serial.print(rechazo?" | Desviada":" | Aceptada");
+      Serial.print(" | Aceptadas: ");Serial.print(aceptadas);
+      Serial.print(" | Desviadas: ");Serial.println(desviadas);
+    }
+  }
+  delay(150);
+}
