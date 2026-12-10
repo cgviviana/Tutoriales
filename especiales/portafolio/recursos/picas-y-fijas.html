@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Picas y Fijas con la Profe Vivy</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .game-container {
+            max-width: 500px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+        }
+        input, button {
+            padding: 10px;
+            margin: 5px;
+            width: 100%;
+        }
+        .result, .pistas {
+            margin-top: 10px;
+            color: #333;
+        }
+        .explanation {
+            background-color: #e0f7fa;
+            padding: 10px;
+            margin-top: 10px;
+            border-left: 5px solid #00796b;
+            overflow: hidden;
+            word-wrap: break-word;
+        }
+        .instructions {
+            background-color: #ffeb3b;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+        .pistas-container {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9fbe7;
+            border-left: 5px solid #388e3c;
+        }
+        .container-flex {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #reveal-number {
+            display: none;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #ffeb3b;
+            border: 2px solid #333;
+            text-align: center;
+        }
+        @media (min-width: 768px) {
+            .container-flex {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            .game-container {
+                max-width: 700px;
+            }
+        }
+    </style>
+<style>body{min-width:0} .row{flex-wrap:wrap} input{max-width:100%}.portfolio-return{display:block;padding:10px 14px;text-align:center;background:#f0f5ef;color:#41685f;font:14px system-ui;text-decoration:none;position:relative;z-index:5}@media(max-width:640px){body{padding:10px!important;display:block!important}.container-flex{flex-direction:column!important}.game-container{width:100%!important;max-width:100%!important}.row input{width:100%!important;min-width:0!important}}</style></head>
+<body><a class="portfolio-return" href="../index.html">‹ Volver al portafolio · @LaProfeVivy</a>
+    <div class="game-container">
+        <h1>Picas y Fijas con la Profe Vivy</h1>
+        <div class="container-flex">
+            <div class="instructions">
+                <h2>Instrucciones del juego</h2>
+                <p>En el juego "Picas y Fijas con la Profe Vivy", debes adivinar un código de 4 dígitos únicos (puede empezar por 0).</p>
+                <p><strong>Fijas</strong>: Si el número y la posición son correctos, obtendrás una "fija".</p>
+                <p><strong>Picas</strong>: Si el número es correcto pero está en una posición incorrecta, obtendrás una "pica".</p>
+                <p>Introduce tu número y descubre cuántas picas y fijas logras. ¡Buena suerte!</p>
+            </div>
+            <div class="input-section">
+                <input type="text" id="userGuess" maxlength="4" placeholder="Ej: 1234">
+                <button onclick="checkGuess()">Adivinar</button><button onclick="location.reload()">Nuevo juego</button>
+                <div class="result" id="result"></div>
+                <div class="explanation" id="explanation"></div>
+            </div>
+        </div>
+        <div class="pistas-container">
+            <h3>Consejos y Pistas Matemáticas:</h3>
+            <div class="pistas" id="pistas">
+                <p><strong>Combinatoria básica para reducir opciones</strong>:</p>
+                <p>Si ya sabes que algunos números están correctos, elimina los incorrectos para reducir combinaciones posibles. La fórmula para las combinaciones es:</p>
+                <p><strong>Códigos ordenados sin repetición = 10 × 9 × 8 × 7 = 5040 (se admite cero inicial)</strong></p>
+                <p>Por ejemplo, si eliminaste 2 dígitos incorrectos, ahora tienes menos opciones y las combinaciones se reducen, facilitando la solución.</p>
+            </div>
+        </div>
+        <div id="reveal-number">
+            <h2>¡Adivinaste el número!</h2>
+            <p>El número secreto era: <span id="secret-number"></span></p>
+        </div>
+    </div>
+
+    <script>
+        // Genera un número aleatorio de 4 dígitos únicos
+        function generateNumber() {
+            let digits = [];
+            while (digits.length < 4) {
+                let digit = Math.floor(Math.random() * 10);
+                if (!digits.includes(digit)) {
+                    digits.push(digit);
+                }
+            }
+            return digits.join('');
+        }
+
+        let secretNumber = generateNumber();
+
+        function checkGuess() {
+            const guess = document.getElementById("userGuess").value;
+            if (!/^\d{4}$/.test(guess) || new Set(guess).size !== 4) {
+                alert("El número debe tener 4 dígitos únicos.");
+                return;
+            }
+
+            let picas = 0, fijas = 0;
+            let explanationText = "";
+            let pistasText = "";
+
+            // Calcular picas y fijas
+            for (let i = 0; i < 4; i++) {
+                if (guess[i] === secretNumber[i]) {
+                    fijas++;
+                    explanationText += `El número ${guess[i]} es una fija porque está en la posición correcta.<br>`;
+                } else if (secretNumber.includes(guess[i])) {
+                    picas++;
+                    explanationText += `El número ${guess[i]} es una pica porque está en el número secreto, pero en una posición incorrecta.<br>`;
+                } else {
+                    explanationText += `El número ${guess[i]} no está en el número secreto.<br>`;
+                }
+            }
+
+            document.getElementById("result").innerText = `Picas: ${picas}, Fijas: ${fijas}`;
+            document.getElementById("explanation").innerHTML = `Tienes ${picas} picas y ${fijas} fijas. El reto es deducir cuáles dígitos corresponden a cada pista.`;
+
+            // Proporcionar consejos matemáticos para mejorar el siguiente intento
+            if (picas > 0 || fijas > 0) {
+                pistasText += `Hay ${picas + fijas} dígitos correctos en total. Usa las pistas para probar otro código.<br>`;
+            }
+            if (fijas > 0) {
+                pistasText += `Las fijas te dan una ventaja. Usa la cantidad de fijas para orientar tus intentos; el resultado no indica cuáles son.<br>`;
+            }
+            if (picas === 0 && fijas === 0) {
+                pistasText += `Ninguno de los números ${guess} es correcto. Elimínalos en tus próximos intentos.<br>`;
+            }
+
+            document.getElementById("pistas").innerHTML = pistasText;
+
+            // Mostrar el número secreto cuando se adivina correctamente
+            if (fijas === 4) {
+                document.getElementById("reveal-number").style.display = "block";
+                document.getElementById("secret-number").innerText = secretNumber;
+            }
+        }
+    </script>
+</body>
+</html>
