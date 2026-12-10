@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "author": "LaProfeVivy",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "sensor",
+      "top": -100,
+      "left": 175,
+      "attrs": {
+        "distance": "40"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo",
+      "top": 25,
+      "left": 235,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "verde",
+      "top": 150,
+      "left": 160,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "rojo",
+      "top": 150,
+      "left": 235,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 206,
+      "left": 151,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 206,
+      "left": 227,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:5V",
+      "sensor:VCC",
+      "red",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "sensor:GND",
+      "black",
+      []
+    ],
+    [
+      "esp:23",
+      "sensor:TRIG",
+      "blue",
+      []
+    ],
+    [
+      "esp:22",
+      "sensor:ECHO",
+      "purple",
+      []
+    ],
+    [
+      "esp:5V",
+      "servo:V+",
+      "red",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "servo:GND",
+      "black",
+      []
+    ],
+    [
+      "esp:18",
+      "servo:PWM",
+      "orange",
+      []
+    ],
+    [
+      "esp:19",
+      "r1:1",
+      "green",
+      []
+    ],
+    [
+      "r1:2",
+      "verde:A",
+      "green",
+      []
+    ],
+    [
+      "verde:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:21",
+      "r2:1",
+      "red",
+      []
+    ],
+    [
+      "r2:2",
+      "rojo:A",
+      "red",
+      []
+    ],
+    [
+      "rojo:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
