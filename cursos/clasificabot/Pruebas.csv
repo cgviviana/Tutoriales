@@ -1,0 +1,11 @@
+Caso,Distancia_cm,Accion,Resultado_esperado
+1,40,Inicio zona libre,Sin conteo; compuerta 0
+2,20,Caja normal,Aceptada; verde; compuerta 0
+3,20,Misma caja,No incrementar
+4,40,Retirar caja,Rearmar sin contar
+5,8,Caja sobredimensionada,Desviada; rojo; compuerta 90
+6,40,Retirar caja,Rearmar
+7,12,Limite,Desviada
+8,40,Retirar caja,Rearmar
+9,30,Limite presencia,Aceptada
+10,40,Retirar caja,Rearmar
