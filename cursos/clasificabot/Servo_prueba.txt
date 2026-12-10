@@ -1,8 +1,5 @@
-// Mueve el microservo entre dos posiciones. Señal en D9.
+// Arduino UNO - Servo de señal D9
 #include <Servo.h>
 Servo puerta;
 void setup(){puerta.attach(9);}
-void loop(){
-  puerta.write(0); delay(1000);
-  puerta.write(90); delay(1000);
-}
+void loop(){puerta.write(0);delay(1000);puerta.write(90);delay(1000);}
