@@ -1,0 +1,15 @@
+// Lee distancia en cm. Tinkercad: sensor de 4 pines.
+const int TRIG=7, ECHO=6;
+void setup(){
+  Serial.begin(9600);
+  pinMode(TRIG,OUTPUT); pinMode(ECHO,INPUT);
+}
+void loop(){
+  digitalWrite(TRIG,LOW); delayMicroseconds(2);
+  digitalWrite(TRIG,HIGH); delayMicroseconds(10);
+  digitalWrite(TRIG,LOW);
+  unsigned long tiempo=pulseIn(ECHO,HIGH,30000);
+  if(tiempo==0) Serial.println("Lectura invalida");
+  else {Serial.print("Distancia cm: ");Serial.println(tiempo/58.0,1);}
+  delay(500);
+}
