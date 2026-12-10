@@ -1,0 +1,10 @@
+// Arduino UNO - Sensor ultrasónico de 4 pines
+const int TRIG=7,ECHO=6;
+void setup(){Serial.begin(9600);pinMode(TRIG,OUTPUT);pinMode(ECHO,INPUT);}
+void loop(){
+ digitalWrite(TRIG,LOW);delayMicroseconds(2);
+ digitalWrite(TRIG,HIGH);delayMicroseconds(10);digitalWrite(TRIG,LOW);
+ unsigned long t=pulseIn(ECHO,HIGH,30000);
+ if(t){Serial.print(t/58.0);Serial.println(" cm");}else{Serial.println("Sin eco");}
+ delay(300);
+}
