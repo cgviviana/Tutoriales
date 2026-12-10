@@ -168,7 +168,7 @@ window.CLASIFICABOT_LESSONS=[
       ],
       [
         "De la fábrica a una ciudad inteligente",
-        "Piensa cómo el mismo principio ayuda a un contenedor de residuos lleno, un parqueadero ocupado o un depósito de agua. Consulta un recurso oficial de Gobierno Digital. Identifica qué información sería útil para el servicio ciudadano, quién debe acceder, cómo autenticarse y qué sistemas deben intercambiar datos (interoperabilidad). No conviertas la fábrica ficticia en un servicio estatal real.",
+        "Piensa cómo el mismo principio ayuda a un contenedor de residuos lleno, un parqueadero ocupado o un depósito de agua. Consulta un recurso oficial de Gobierno Digital. Identifica qué información sería útil para el servicio ciudadano, quién debe acceder, cómo autenticarse y qué sistemas deben intercambiar datos (interoperabilidad). No conviertas la fábrica ficticia en un servicio estatal real. Distingue el antecedente Gobierno en Línea de la política de Gobierno Digital; consulta gov.co y un servicio público aplicable a tu caso, sin realizar trámites reales.",
         "Smart city",
         "Sensor|Nivel u ocupación",
         "Datos|Estado y fecha",
@@ -184,6 +184,15 @@ window.CLASIFICABOT_LESSONS=[
         "Privacidad|Datos mínimos",
         "Control humano|Revisión manual",
         "Bienestar|No vigilar personas"
+      ],
+      [
+        "Comprueba la integridad de datos",
+        "Blockchain registra datos encadenados y distribuidos entre participantes. En el laboratorio de huellas, modifica un evento y pulsa calcular: cambia su SHA-256 y la del bloque siguiente. Esta práctica solo muestra encadenamiento de hashes, no es blockchain real ni incluye consenso. En una empresa, una base de datos con auditoría puede bastar; justifica cuándo necesitarías registros compartidos entre organizaciones.",
+        "Integridad",
+        "Hash|Huella del registro",
+        "Cadena|Vincula huellas",
+        "Blockchain|Requiere red y consenso",
+        "@hash"
       ]
     ],
     "Diagrama tecnológico y tres decisiones de inclusión, ciudadanía digital y privacidad."
@@ -232,6 +241,17 @@ window.CLASIFICABOT_LESSONS=[
         "Salida|Actuador elegido",
         "Verificación|Disponible o representado",
         "@catalog"
+      ],
+      [
+        "Tu primer circuito con bloques",
+        "Crea un circuito de ensayo separado, llamado LED_prueba. Arrastra Arduino Uno, un LED y una resistencia. Selecciona la resistencia: 220 Ω. Conecta D4 → resistencia → ánodo del LED (pata larga); cátodo → GND. Pulsa Código → Bloques. En Salida arrastra establecer pin digital 4 en HIGH; en Control agrega esperar 1 segundo; pin 4 LOW; esperar 1 segundo. Inicia simulación. El LED parpadea. Cambia el tiempo a 0,5 s y comprueba. En Bloques + Texto, si aparece, compara la instrucción generada digitalWrite con el bloque. No borres el circuito de ClasificaBot.",
+        "Bloques · primer programa",
+        "Salida|D4 HIGH",
+        "Control|Esperar 1 segundo",
+        "Salida|D4 LOW",
+        "Control|Esperar 1 segundo",
+        "@blocks",
+        "@led"
       ]
     ],
     "Lista de componentes propios con función, disponibilidad y una razón de selección."
@@ -263,12 +283,14 @@ window.CLASIFICABOT_LESSONS=[
         "@sensor"
       ],
       [
-        "Carga el código de prueba",
-        "Pulsa Código. En el selector de modo cambia de Bloques a Texto y confirma si se solicita. Borra únicamente el código de este circuito nuevo; copia el ejemplo «Sensor: lectura» y pégalo. Pulsa Iniciar simulación y abre Monitor serie en el panel de Código. Pulsa el sensor durante la simulación y desplaza su objeto de prueba para cambiar la distancia. Lee el valor en centímetros. Detén la simulación antes de editar.",
+        "Lee el sensor con bloques",
+        "En el circuito del sensor pulsa Código → Bloques. Busca en Entrada el bloque para leer distancia ultrasónica; selecciona trigger 7 y echo 6. En Variables crea distancia; asigna la lectura en centímetros a distancia. En Salida agrega imprimir distancia en monitor serie, espera 0,3 s. Si tu versión no ofrece el bloque de cuatro pines, usa el código preparado «Sensor: lectura»: cambia a Texto, pega el archivo entero. Inicia simulación, abre Monitor serie, pulsa el sensor y mueve el objetivo para ensayar 40, 20 y 8 cm.",
         "Lectura del sensor",
-        "Código|Texto",
-        "Monitor serie|Distancia cm",
-        "Distancias|40, 20, 8",
+        "Entrada|Distancia ultrasónica TRIG 7 ECHO 6",
+        "Variables|distancia",
+        "Salida|Imprimir distancia",
+        "Control|Esperar 0,3 s",
+        "@blocks",
         "@sensorcode"
       ],
       [
@@ -308,10 +330,13 @@ window.CLASIFICABOT_LESSONS=[
       ],
       [
         "Prueba el movimiento",
-        "En Código → Texto guarda el ejemplo anterior si lo deseas y pega «Servo: prueba de movimiento». Inicia simulación: el brazo debe alternar 0° y 90° cada segundo. Detén. Si no gira, revisa D9, GND y 5V. Prueba cambiar 90 por 45 en el código y vuelve a iniciar; observa la diferencia.",
-        "Prueba",
-        "puerta.write(0)|Posición normal",
-        "puerta.write(90)|Desvío",
+        "En Código → Bloques busca en Salida girar servo (pin 9) a 0 grados; añade espera de 1 segundo, giro a 90 grados y espera de 1 segundo. Si el bloque no está disponible, cambia a Texto y pega «Servo: prueba de movimiento». Guarda el código del sensor antes de reemplazarlo. Inicia simulación: debe alternar entre posiciones. Cambia 90 por 45 y observa. Detén antes de integrar.",
+        "Bloques · servo",
+        "Salida|Servo 9 → 0°",
+        "Control|Esperar 1 s",
+        "Salida|Servo 9 → 90°",
+        "Control|Esperar 1 s",
+        "@blocks",
         "@servocode"
       ],
       [
@@ -340,6 +365,17 @@ window.CLASIFICABOT_LESSONS=[
         "Servo|D9",
         "LED opcional|D4 y D5",
         "@wiring"
+      ],
+      [
+        "Construye primero la decisión",
+        "En Código → Bloques, crea distancia y lee el sensor en cada repetición. Con bloques de Control y Matemáticas, añade si / si no: si distancia > 30, servo 0 y luces apagadas; si no, si distancia >= 2 y distancia <= 12, servo 90 y LED rojo encendido/verde apagado; si no, si distancia >12 y <=30, servo 0 y LED verde encendido/rojo apagado; en otro caso servo 90 y rojo encendido, no cuentes la lectura. Prueba 40 → 20 → 40 → 8. Los bloques clasifican continuamente; el código siguiente agrega conteos y estabilización.",
+        "Bloques · decisiones",
+        "Leer|distancia",
+        "Si >30|Esperar",
+        "Si 2 a 12|Desviar",
+        "Si >12 a 30|Aceptar",
+        "@blocks",
+        "@sim"
       ],
       [
         "Carga el programa preparado",
@@ -383,7 +419,7 @@ window.CLASIFICABOT_LESSONS=[
     [
       [
         "Organiza registros",
-        "Crea una hoja ClasificaBot_Eventos. En Archivo → Importar → Subir selecciona Eventos_ejemplo.csv, inserta una hoja nueva. Renombra Eventos. Los cuatro registros son simulados; sustitúyelos o añade los resultados de tu monitor serie, manteniendo ID único. Define columnas ID, distancia_cm, resultado, aceptadas, desviadas. No sumes los contadores acumulados: cuenta la columna resultado.",
+        "Crea una hoja ClasificaBot_Eventos. En Archivo → Importar → Subir selecciona Eventos_ejemplo.csv, inserta una hoja nueva. Renombra Eventos. Los cuatro registros son simulados; sustitúyelos o añade los resultados de tu monitor serie, manteniendo ID único. Define columnas ID, distancia_cm, resultado, aceptadas, desviadas. No sumes los contadores acumulados: cuenta la columna resultado. Agrega una columna Sesión y distingue registros de ejemplo de registros de tu circuito.",
         "Sistema de información",
         "ID|Identificador de evento",
         "distancia_cm|Dato medido",
@@ -408,6 +444,15 @@ window.CLASIFICABOT_LESSONS=[
         "Acción|Desviar a revisión",
         "Responsable|Supervisor",
         "@docs"
+      ],
+      [
+        "Diseña un sistema de información",
+        "En otra pestaña de Sheets crea Estaciones con ID, ubicación y estado. En Eventos añade columna EstacionID y Sesion, porque el ID de eventos vuelve a empezar al reiniciar la placa. Relaciona una estación con muchos eventos. Calcula cuántas mediciones producirían diez estaciones a una lectura por segundo: 864000 al día. Explica volumen, velocidad y variedad; no llames Big Data a cuatro filas.",
+        "Datos empresariales",
+        "Estaciones|ID único",
+        "Eventos|Sesión + estación + ID",
+        "Relación|1 a muchos",
+        "Big Data|Volumen, velocidad y variedad"
       ]
     ],
     "Hoja de eventos, gráfico y formato de alerta. Identifica un canal de comunicación interna."
@@ -444,6 +489,16 @@ window.CLASIFICABOT_LESSONS=[
         "Estado|Desplegable",
         "Evidencia|Enlace",
         "@sheets"
+      ],
+      [
+        "Colabora y versiona",
+        "En Drive crea carpeta del proyecto con Diseño, Circuitos, Datos, Fuentes y Evidencias. En Compartir elige acceso restringido y permisos adecuados. En Sheets crea tablero de tareas con estado y responsable. En Meet abre una reunión de prueba si tu cuenta lo permite, comparte pantalla y registra los acuerdos en Docs. No necesitas adquirir licencias.",
+        "Colaboración",
+        "Drive|Carpetas y permisos",
+        "Sheets|Tareas",
+        "Meet|Revisión",
+        "Docs|Acta",
+        "@drive"
       ]
     ],
     "Ficha técnica con tres fuentes verificadas y tablero colaborativo actualizado."
@@ -481,6 +536,16 @@ window.CLASIFICABOT_LESSONS=[
         "Reputación|Respuesta verificable",
         "Analítica|Indicadores propuestos",
         "@sites"
+      ],
+      [
+        "Monitorea y responde",
+        "En Google Alerts crea una alerta gratuita de un término técnico relacionado con tu empresa si tu cuenta lo permite. Revisa la calidad de los resultados y elimina la alerta cuando finalice el ejercicio. Define un tiempo objetivo de respuesta a una consulta y registra tres consultas ficticias en una hoja con ID, canal, fecha, estado y responsable. No actives anuncios SEM ni pagos reales.",
+        "Reputación y CRM",
+        "Alertas|Monitoreo opcional",
+        "CRM|Seguimiento de solicitudes",
+        "Tiempo de respuesta|Indicador",
+        "SEM|Solo simulación",
+        "@alerts"
       ]
     ],
     "Página de demostración y mensaje comercial responsable, con una estrategia básica de reputación."
@@ -562,7 +627,7 @@ window.CLASIFICABOT_LESSONS=[
       ],
       [
         "Ensayo de aprendizaje automático (opcional)",
-        "Abre Teachable Machine de Google. Selecciona Get Started → Image Project → Standard image model. Crea dos clases Caja normal y Caja alta; aporta varias imágenes propias de tus maquetas desde distintos ángulos (no rostros). Pulsa Train Model y prueba con capturas nuevas; registra errores. Si no puedes usar la herramienta, diseña el conjunto de entrenamiento y prueba en una tabla. Este clasificador de imágenes es una demostración separada del robot de distancia, no lo integres sin validar.",
+        "Abre Teachable Machine de Google. Selecciona Get Started → Image Project → Standard image model. Crea dos clases Caja normal y Caja alta; aporta varias imágenes propias de tus maquetas desde distintos ángulos (no rostros). Pulsa Train Model y prueba con capturas nuevas; registra errores. Si no puedes usar la herramienta, diseña el conjunto de entrenamiento y prueba en una tabla. Este clasificador de imágenes es una demostración separada del robot de distancia, no lo integres sin validar. Separa imágenes de entrenamiento de imágenes de prueba, registra predicción y etiqueta real, y calcula aciertos / pruebas. No uses confianza como sinónimo de precisión.",
         "Teachable Machine · esquema",
         "Clases|Normal / alta",
         "Entrenar|Ejemplos",
