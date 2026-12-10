@@ -1,13 +1,13 @@
 window.FLEXIDESK_LESSONS=[
   [
-    "Explorando mi creatividad",
+    "Fundamentos creativos",
     "Creatividad, desarrollo e innovación",
     "https://docs.google.com/",
     "Google Docs",
     [
       [
         "Conoce el reto",
-        "FlexiDesk es un organizador modular para personas con escritorios pequeños. El caso guía no es obligatorio: cada equipo diseñará un producto físico propio. Antes de elegirlo, necesitamos investigar una necesidad. En Docs pulsa En blanco, renombra Proyecto_CDI_Equipo. Escribe usuario, contexto y una hipótesis de problema. No afirmes que está validada.",
+        "FlexiDesk es un organizador modular para personas con escritorios pequeños. El caso guía no es obligatorio: cada equipo diseñará un producto físico propio. Antes de elegirlo, necesitamos investigar una necesidad. En Docs pulsa En blanco, renombra Proyecto_CDI_Equipo. Escribe usuario, contexto y una hipótesis de problema. No afirmes que está validada. La solución se construirá mediante Design Thinking: empatizar, definir, idear, prototipar y evaluar.",
         "Punto de partida",
         "Usuario|Estudiante o trabajador",
         "Hipótesis|Poco espacio y objetos dispersos",
@@ -44,7 +44,7 @@ window.FLEXIDESK_LESSONS=[
     "Documento del proyecto, ejercicio creativo y tres hipótesis de necesidad."
   ],
   [
-    "Explorando mi creatividad",
+    "Fundamentos creativos",
     "Modelos, pensamiento y técnicas creativas",
     "https://app.diagrams.net/",
     "diagrams.net",
@@ -93,7 +93,7 @@ window.FLEXIDESK_LESSONS=[
     "Mapa creativo, 14 alternativas y dos rutas justificadas."
   ],
   [
-    "Explorando mi creatividad",
+    "Fundamentos creativos",
     "Cerebro creativo e imaginación",
     "https://www.canva.com/",
     "Canva Free",
@@ -140,11 +140,44 @@ window.FLEXIDESK_LESSONS=[
     "Collage simbólico, tres conceptos visuales y escenario de uso."
   ],
   [
-    "Creatividad proyectada al entorno",
-    "Necesidades, sistemas y árbol de problemas",
+    "1 · Empatizar",
+    "Design Thinking: comprende y observa",
     "https://app.diagrams.net/",
     "diagrams.net",
     [
+      [
+        "Comprende Design Thinking",
+        "El pensamiento de diseño centra el proceso en las personas. Stanford d.school identifica cinco modos: Empatizar, Definir, Idear, Prototipar y Evaluar. En este taller los organizamos como etapas didácticas, pero no son una secuencia rígida: puedes regresar a cualquier etapa cuando la evidencia lo exija. Empatizar no significa imaginar qué necesita el usuario; significa investigar su experiencia. FlexiDesk es un caso guía, no una solución que debas copiar.",
+        "Ruta del proyecto",
+        "Empatizar|Comprender personas y contexto",
+        "Definir|Sintetizar la necesidad",
+        "Idear|Generar y elegir alternativas",
+        "Prototipar|Materializar para aprender",
+        "Evaluar|Probar y mejorar",
+        "@thinking"
+      ],
+      [
+        "Compara modelos de innovación",
+        "Contrasta modelo lineal, innovación abierta, Design Thinking y Doble Diamante. Elabora una tabla con lógica, participación del usuario, iteración, ventajas y límites. El Doble Diamante es un enfoque alternativo basado en divergencia y convergencia; en este taller utilizaremos Design Thinking como metodología principal. Consulta dos casos verificables y explica qué modelo podría representar su proceso, sin atribuirlo como hecho cuando no exista evidencia.",
+        "Modelos",
+        "Lineal|Secuencia",
+        "Abierta|Colaboración",
+        "Design Thinking|Usuario y experimentación",
+        "Doble Diamante|Divergencia y convergencia",
+        "@thinking"
+      ],
+      [
+        "Dibuja la ruta de trabajo",
+        "En diagrams.net abre un diagrama en blanco. Dibuja cinco bloques: Empatizar, Definir, Idear, Prototipar y Evaluar. Añade flechas de retroalimentación desde Evaluar a Prototipar y Definir, y desde Definir a Empatizar. Bajo cada bloque escribe una actividad, evidencia, responsable y decisión. Guarda el .drawio y exporta PNG. Esta ruta organizará tu portafolio de proyecto.",
+        "Design Thinking",
+        "Empatizar|Entrevistas y observación",
+        "Definir|Reto sustentado",
+        "Idear|Alternativas",
+        "Prototipar|Modelo",
+        "Evaluar|Resultados y ajustes",
+        "@thinking",
+        "@diagram"
+      ],
       [
         "Observa y delimita",
         "Pide consentimiento para observar voluntariamente cinco espacios de trabajo o entrevista a personas adultas. Anota superficie disponible, objetos que usan, dificultad y frecuencia. No recolectes identificadores ni fotos privadas. Separa observación de interpretación. Para otros productos mide su contexto real. Si todavía no tienes datos, etiqueta todo como hipótesis.",
@@ -154,95 +187,19 @@ window.FLEXIDESK_LESSONS=[
         "Interpretación|Posible dificultad",
         "Evidencia|Registro anónimo",
         "@docs"
-      ],
-      [
-        "Analiza el sistema",
-        "Abre un diagrama. Dibuja usuario, escritorio, dispositivos, hábitos, almacenamiento y mantenimiento. Relaciona cambios: agregar módulos mejora organización pero puede aumentar espacio y costo. Usa flechas con + o − para relaciones hipotéticas y verifica con observaciones. Identifica efectos no deseados y restricciones de accesibilidad.",
-        "Sistema de uso",
-        "Usuario|Hábitos y alcance",
-        "Espacio|Restricción",
-        "Producto|Interacciones",
-        "Entorno|Limpieza y seguridad",
-        "@diagram"
-      ],
-      [
-        "Construye el árbol de problemas",
-        "En diagrams.net usa rectángulo central: Dificultad para organizar objetos en espacios reducidos (si la evidencia lo respalda). Debajo añade causas verificadas, encima efectos; flechas desde causas a problema y efectos. Distingue falta de espacio, acceso, cableado y hábitos como posibles causas, no soluciones. En una copia convierte estados negativos en objetivos positivos; verifica relaciones medios-fines.",
-        "Árbol de problemas y objetivos",
-        "Causas|Factores que originan",
-        "Problema|Situación negativa",
-        "Efectos|Consecuencias",
-        "Objetivos|Estados deseados",
-        "@tree"
-      ],
-      [
-        "Involucrados y marco lógico",
-        "Crea tabla de involucrados: usuario, comprador, fabricante y responsable de mantenimiento; interés, influencia, necesidad y posible conflicto. En Sheets crea matriz de marco lógico simplificada con fin, propósito, componentes y actividades; añade indicador, medio de verificación y supuesto. Ejemplo de propósito: facilitar acceso a objetos; indicador de prueba: tiempo de recuperación comparado, no ahorro supuesto.",
-        "Marco lógico",
-        "Fin|Contribución",
-        "Propósito|Cambio esperado",
-        "Componentes|Resultados",
-        "Actividades|Acciones",
-        "@templates"
       ]
     ],
-    "Árbol de problemas y objetivos, mapa sistémico e involucrados/marco lógico."
+    "Diagrama de Design Thinking, comparación de modelos y primeras observaciones del contexto."
   ],
   [
-    "Creatividad proyectada al entorno",
-    "Modelos del proceso de innovación",
-    "https://app.diagrams.net/",
-    "diagrams.net",
-    [
-      [
-        "Compara enfoques",
-        "Contrasta modelo lineal (idea → desarrollo → introducción), innovación abierta (aportes externos e internos), Design Thinking (empatizar, definir, idear, prototipar y probar) y Doble Diamante. En una tabla registra origen, lógica, iteración, ventajas y límites. El Doble Diamante del Design Council separa Discover, Define, Develop y Deliver; el plan de curso llama Idear a la tercera fase. No son pasos rígidos.",
-        "Modelos",
-        "Lineal|Secuencia",
-        "Abierta|Colaboración",
-        "Design Thinking|Usuario e iteración",
-        "Doble Diamante|Divergir y converger",
-        "@double"
-      ],
-      [
-        "Dibuja el doble diamante",
-        "En diagrams.net crea dos rombos unidos por un vértice o dibuja cuatro triángulos con conectores. Rotula Descubrir, Definir, Desarrollar/Idear y Entregar. En cada fase escribe acción, evidencia y decisión. Añade flecha de regreso desde validación a definición. Exporta imagen y pega en Docs.",
-        "Doble Diamante",
-        "Descubrir|Explorar problema",
-        "Definir|Enfocar reto",
-        "Idear|Explorar soluciones",
-        "Entregar|Probar y mejorar",
-        "@double",
-        "@diagram"
-      ],
-      [
-        "Analiza casos",
-        "Escoge dos casos empresariales con fuente oficial o artículo confiable. Reconstruye qué ocurrió, qué modelo explicaría mejor el proceso y qué evidencias respaldan la afirmación. Si no sabes cómo se desarrolló una solución, no atribuyas un modelo como hecho. Compara pertinencia, riesgo, esfuerzo y posibilidad de adaptación.",
-        "Análisis comparativo",
-        "Caso A|Evidencia",
-        "Caso B|Evidencia",
-        "Modelo|Interpretación justificada"
-      ],
-      [
-        "Planifica el reto",
-        "Usa tu diagrama como tablero de evidencias: identifica información faltante en Descubrir, criterios de Definir, alternativas de Idear y pruebas de Entregar. Decide qué debe comprobarse antes de construir. Para tu proyecto fija entregable y responsable de cada fase.",
-        "Ruta de trabajo",
-        "Fase|Entregable",
-        "Responsable|Equipo",
-        "Control|Evidencia"
-      ]
-    ],
-    "Comparación de modelos y ruta Doble Diamante del proyecto propio."
-  ],
-  [
-    "Doble Diamante · Descubrir y definir",
+    "1 · Empatizar",
     "Investiga al usuario con evidencia",
     "https://forms.google.com/",
     "Google Forms",
     [
       [
         "Prepara la investigación",
-        "Formula una pregunta: ¿qué dificultades y restricciones experimentan personas al organizar su espacio? Define población y muestra de conveniencia de al menos diez respuestas voluntarias, sin pretender representatividad. Incluye observación o entrevista breve. Registra criterios de selección y consentimiento; no recolectes correos, nombres ni datos sensibles.",
+        "Formula una pregunta: ¿qué dificultades y restricciones experimentan personas al organizar su espacio? Define población y muestra de conveniencia de al menos diez respuestas voluntarias, sin pretender representatividad. Incluye observación o entrevista breve. Registra criterios de selección y consentimiento; no recolectes correos, nombres ni datos sensibles. Retoma las observaciones de la clase anterior y utiliza preguntas abiertas para comprender lo que hacen y sienten las personas.",
         "Plan de investigación",
         "Población|Usuario potencial",
         "Muestra|Conveniencia",
@@ -284,7 +241,56 @@ window.FLEXIDESK_LESSONS=[
     "Instrumento, respuestas reales anónimas y análisis con limitaciones."
   ],
   [
-    "Doble Diamante · Descubrir y definir",
+    "2 · Definir",
+    "Del hallazgo al diagnóstico del problema",
+    "https://app.diagrams.net/",
+    "diagrams.net",
+    [
+      [
+        "Analiza el sistema",
+        "Abre un diagrama. Dibuja usuario, escritorio, dispositivos, hábitos, almacenamiento y mantenimiento. Relaciona cambios: agregar módulos mejora organización pero puede aumentar espacio y costo. Usa flechas con + o − para relaciones hipotéticas y verifica con observaciones. Identifica efectos no deseados y restricciones de accesibilidad.",
+        "Sistema de uso",
+        "Usuario|Hábitos y alcance",
+        "Espacio|Restricción",
+        "Producto|Interacciones",
+        "Entorno|Limpieza y seguridad",
+        "@diagram"
+      ],
+      [
+        "Construye el árbol de problemas",
+        "En diagrams.net usa rectángulo central: Dificultad para organizar objetos en espacios reducidos (si la evidencia lo respalda). Debajo añade causas verificadas, encima efectos; flechas desde causas a problema y efectos. Distingue falta de espacio, acceso, cableado y hábitos como posibles causas, no soluciones. En una copia convierte estados negativos en objetivos positivos; verifica relaciones medios-fines.",
+        "Árbol de problemas y objetivos",
+        "Causas|Factores que originan",
+        "Problema|Situación negativa",
+        "Efectos|Consecuencias",
+        "Objetivos|Estados deseados",
+        "@tree"
+      ],
+      [
+        "Involucrados y marco lógico",
+        "Crea tabla de involucrados: usuario, comprador, fabricante y responsable de mantenimiento; interés, influencia, necesidad y posible conflicto. En Sheets crea matriz de marco lógico simplificada con fin, propósito, componentes y actividades; añade indicador, medio de verificación y supuesto. Ejemplo de propósito: facilitar acceso a objetos; indicador de prueba: tiempo de recuperación comparado, no ahorro supuesto.",
+        "Marco lógico",
+        "Fin|Contribución",
+        "Propósito|Cambio esperado",
+        "Componentes|Resultados",
+        "Actividades|Acciones",
+        "@templates"
+      ],
+      [
+        "Contrasta causas con evidencia",
+        "Recupera las observaciones y respuestas recogidas en Empatizar. En tu árbol identifica cada causa con una fuente o márcala como hipótesis. No conviertas la ausencia de FlexiDesk en el problema: describe una dificultad real del usuario. Prioriza causas sobre las que tu equipo pueda intervenir y revisa el árbol de objetivos. Si faltan datos, vuelve a Empatizar antes de definir el reto.",
+        "Diagnóstico revisado",
+        "Causa|Fuente verificable",
+        "Hipótesis|Pendiente de comprobar",
+        "Objetivo|Cambio deseado",
+        "Iteración|Volver a investigar",
+        "@tree"
+      ]
+    ],
+    "Mapa sistémico, árbol de problemas y objetivos, análisis de involucrados y marco lógico con evidencias."
+  ],
+  [
+    "2 · Definir",
     "Sintetiza hallazgos y formula el reto",
     "https://app.diagrams.net/",
     "diagrams.net",
@@ -311,7 +317,7 @@ window.FLEXIDESK_LESSONS=[
       ],
       [
         "Formula el reto",
-        "Revisa árbol y objetivos con los datos. Formula: ¿Cómo podríamos facilitar que [usuario] realice [acción] en [contexto] sin [restricción]? Para FlexiDesk, ejemplo provisional: organizar útiles en una superficie de 25 × 15 cm sin obstaculizar el acceso al celular. Sustituye medidas por datos propios. Define criterios mensurables: huella máxima, capacidad, acceso, seguridad y facilidad de montaje.",
+        "Revisa árbol y objetivos con los datos. Formula: ¿Cómo podríamos facilitar que [usuario] realice [acción] en [contexto] sin [restricción]? Para FlexiDesk, ejemplo provisional: organizar útiles en una superficie de 25 × 15 cm sin obstaculizar el acceso al celular. Sustituye medidas por datos propios. Define criterios mensurables: huella máxima, capacidad, acceso, seguridad y facilidad de montaje. Formula también el punto de vista (POV): [usuario] necesita [necesidad] porque [hallazgo sustentado]. Evita nombrar una solución en el reto.",
         "Reto de diseño",
         "Usuario|Quién",
         "Necesidad|Qué debe lograr",
@@ -331,14 +337,14 @@ window.FLEXIDESK_LESSONS=[
     "Mapa de empatía, insight board, reto validado y requisitos de diseño."
   ],
   [
-    "Doble Diamante · Idear",
+    "3 · Idear",
     "Genera y selecciona alternativas",
     "https://sheets.google.com/",
     "Google Sheets",
     [
       [
         "Genera conceptos",
-        "Retoma SCAMPER, TRIZ y analogías. Haz una ronda de Brainswarming con tu equipo: objetivo, recursos y caminos. Diseña tres propuestas funcionalmente diferentes para la necesidad: FlexiDesk modular, organizador vertical y sistema de bolsillos lateral. Boceta cada una con medidas y modo de uso. Para tu empresa genera tres alternativas propias.",
+        "Retoma SCAMPER, TRIZ y analogías. Haz una ronda de Brainswarming con tu equipo: objetivo, recursos y caminos. Diseña tres propuestas funcionalmente diferentes para la necesidad: FlexiDesk modular, organizador vertical y sistema de bolsillos lateral. Boceta cada una con medidas y modo de uso. Para tu empresa genera tres alternativas propias. Antes de evaluar, genera alternativas sin juicio; después aplica pensamiento convergente con criterios del reto.",
         "Alternativas",
         "A|Base modular",
         "B|Vertical",
@@ -376,14 +382,14 @@ window.FLEXIDESK_LESSONS=[
     "Tres bocetos, matriz calculada, sensibilidad y alternativa justificada."
   ],
   [
-    "Doble Diamante · Idear",
+    "3 · Idear",
     "Idea de negocio: Business Model Canvas",
     "https://app.diagrams.net/",
     "diagrams.net",
     [
       [
         "Comprende el modelo",
-        "Canvas describe cómo se crea, entrega y captura valor. No equivale a un plan financiero ni a una empresa registrada. Para FlexiDesk, clientes potenciales estudiantes y trabajadores, propuesta organización adaptable. Distingue usuario y comprador. Cada casilla es una hipótesis que debe validarse.",
+        "Canvas describe cómo se crea, entrega y captura valor. No equivale a un plan financiero ni a una empresa registrada. Para FlexiDesk, clientes potenciales estudiantes y trabajadores, propuesta organización adaptable. Distingue usuario y comprador. Cada casilla es una hipótesis que debe validarse. Este Canvas acompaña la ideación como complemento empresarial; no constituye una sexta etapa de Design Thinking.",
         "Lienzo BMC",
         "Cliente|Segmento",
         "Valor|Necesidad resuelta",
@@ -423,14 +429,14 @@ window.FLEXIDESK_LESSONS=[
     "Canvas de nueve bloques, ficha preliminar de costos y plan de validación."
   ],
   [
-    "Entregar · Prototipo y validación",
+    "4 · Prototipar",
     "Tinkercad desde cero: diseño dimensional",
     "https://www.tinkercad.com/",
     "Tinkercad 3D",
     [
       [
         "Tipos de prototipo",
-        "Baja fidelidad: boceto o maqueta simple; alta fidelidad: modelo detallado; funcional: prueba alguna función. PMV permite obtener aprendizaje con el mínimo producto viable; un 3D sin funcionamiento físico valida forma y tamaño, no resistencia ni ventas. Define qué quieres probar con FlexiDesk: distribución, medidas y acceso.",
+        "Baja fidelidad: boceto o maqueta simple; alta fidelidad: modelo detallado; funcional: prueba alguna función. PMV permite obtener aprendizaje con el mínimo producto viable; un 3D sin funcionamiento físico valida forma y tamaño, no resistencia ni ventas. Define qué quieres probar con FlexiDesk: distribución, medidas y acceso. Prototipar permite aprender de una hipótesis: identifica qué parte quieres probar antes de invertir esfuerzo en detalles.",
         "Prototipado",
         "Boceto|Explorar",
         "Maqueta|Forma",
@@ -472,7 +478,7 @@ window.FLEXIDESK_LESSONS=[
     "Editor identificado, base acotada y recipiente hueco de prueba."
   ],
   [
-    "Entregar · Prototipo y validación",
+    "4 · Prototipar",
     "Construye el producto modular 3D",
     "https://www.tinkercad.com/",
     "Tinkercad 3D",
@@ -521,7 +527,7 @@ window.FLEXIDESK_LESSONS=[
     "Modelo modular, variante V2, vistas acotadas y STL del prototipo propio."
   ],
   [
-    "Entregar · Prototipo y validación",
+    "5 · Evaluar",
     "Realidad aumentada, pruebas y ajustes",
     "https://www.geometryviewer.com/",
     "GeometryViewer",
@@ -558,7 +564,7 @@ window.FLEXIDESK_LESSONS=[
       ],
       [
         "Mejora con evidencia",
-        "En Sheets vincula Respuestas y calcula mediana por criterio; revisa comentarios, errores y observaciones. Define requisito, resultado, cumple/no cumple, ajuste y nueva prueba. Si soporte tapa el puerto de carga, modifica el labio o agrega un hueco y prueba de nuevo. Reexporta V3. La visualización no demuestra resistencia física, ergonomía real ni estabilidad de un objeto fabricado; deja esas pruebas como pendientes.",
+        "En Sheets vincula Respuestas y calcula mediana por criterio; revisa comentarios, errores y observaciones. Define requisito, resultado, cumple/no cumple, ajuste y nueva prueba. Si soporte tapa el puerto de carga, modifica el labio o agrega un hueco y prueba de nuevo. Reexporta V3. La visualización no demuestra resistencia física, ergonomía real ni estabilidad de un objeto fabricado; deja esas pruebas como pendientes. Si la prueba cuestiona el problema, regresa a Definir o Empatizar; si cuestiona la solución, vuelve a Idear o Prototipar. Registra el ciclo de iteración y el motivo.",
         "Ciclo de mejora",
         "Probar|Evidencia",
         "Priorizar|Impacto",
@@ -570,14 +576,14 @@ window.FLEXIDESK_LESSONS=[
     "Capturas de RA o alternativa documentada, pruebas de usuarios y prototipo mejorado."
   ],
   [
-    "Entregar · Prototipo y validación",
+    "Comunicación y feria",
     "Identidad de marca, branding e infografías",
     "https://www.canva.com/",
     "Canva Free",
     [
       [
         "Golden Circle e imagen corporativa",
-        "En Docs escribe Por qué (propósito), Cómo (principios) y Qué (producto). FlexiDesk: facilitar organización, módulos adaptables, organizador. Analiza dos marcas con fuente: símbolo, tipografía, colores, tono y coherencia. No copies logotipos ni prometas beneficios sin evidencia. Verifica nombre de proyecto sin afirmar que está disponible legalmente.",
+        "En Docs escribe Por qué (propósito), Cómo (principios) y Qué (producto). FlexiDesk: facilitar organización, módulos adaptables, organizador. Analiza dos marcas con fuente: símbolo, tipografía, colores, tono y coherencia. No copies logotipos ni prometas beneficios sin evidencia. Verifica nombre de proyecto sin afirmar que está disponible legalmente. La marca comunica una propuesta ya evaluada; no reemplaza la validación con usuarios.",
         "Golden Circle",
         "Por qué|Propósito",
         "Cómo|Diferenciación",
@@ -618,7 +624,7 @@ window.FLEXIDESK_LESSONS=[
     "Mini manual de marca, dos versiones de logo, infografía y empaque conceptual."
   ],
   [
-    "Entregar · Prototipo y validación",
+    "Comunicación y feria",
     "Storytelling, pitch, campaña y feria",
     "https://www.canva.com/",
     "Canva Free",
