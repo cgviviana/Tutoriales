@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Mi Campus · LaProfeVivy",
+  "short_name": "Mi Campus",
+  "description": "Acceso a los tutoriales y recursos de LaProfeVivy.",
+  "lang": "es-CO",
+  "start_url": "./index.html#tutoriales",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf9f6",
+  "theme_color": "#7457cf",
+  "icons": [
+    {
+      "src": "./pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
