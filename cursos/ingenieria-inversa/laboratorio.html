@@ -1,0 +1,12 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VetCita Legacy</title><link rel="stylesheet" href="../_shared/lpv-skill14.css"><main style="max-width:700px;margin:auto"><article class="topic"><div class="th"><span class="tag">Laboratorio autorizado · datos ficticios</span><h2>VetCita Legacy</h2></div><div class="body"><label for="pet">Nombre de mascota</label><input id="pet" placeholder="Nombre ficticio"><label for="slot">Horario</label><select id="slot"><option>09:00</option><option>10:00</option></select><button class="pri" id="reserve">Reservar</button> <button id="cancel">Cancelar horario</button><div id="out" class="feedback" role="status">Selecciona una operación.</div><h3>Reservas</h3><ul id="list"></ul><button id="reset">Reiniciar datos de prueba</button><p class="small">No introduzcas datos personales. Los datos se guardan en este navegador.</p><a href="./index.html">Volver al tutorial</a></div></article></main><script>
+const KEY='lpv-vetcita-legacy-demo';
+const $=id=>document.getElementById(id);
+let state=[];
+try{const data=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(data))state=data.filter(x=>x&&['09:00','10:00'].includes(x.slot)&&typeof x.pet==='string')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){return false}}
+function render(){$('list').replaceChildren();if(!state.length){const li=document.createElement('li');li.textContent='Sin reservas';$('list').append(li);return}state.forEach(r=>{const li=document.createElement('li');li.textContent=r.slot+' · '+r.pet;$('list').append(li)})}
+function message(text,ok){$('out').textContent=text;$('out').classList.toggle('bad',!ok)}
+function reserve(){const pet=$('pet').value.trim(),slot=$('slot').value;if(!pet){message('Nombre obligatorio',false);return}if(state.some(r=>r.slot===slot)){message('Horario ocupado',false);return}state.push({pet,slot});const persisted=save();render();message(persisted?'Confirmada':'Confirmada en sesión; almacenamiento no disponible',true)}
+function cancel(){const slot=$('slot').value;if(!state.some(r=>r.slot===slot)){message('No existe reserva',false);return}state=state.filter(r=>r.slot!==slot);const persisted=save();render();message(persisted?'Cancelada':'Cancelada en sesión; almacenamiento no disponible',true)}
+$('reserve').onclick=reserve;$('cancel').onclick=cancel;$('reset').onclick=()=>{state=[];save();render();message('Datos reiniciados',true)};render();
+</script></html>
