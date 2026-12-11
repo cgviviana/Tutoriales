@@ -240,7 +240,7 @@ main{max-width:1500px;padding:18px 16px 72px;min-width:0}.section-title{padding:
 const D=window.EXCEL_DATA,E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),$=id=>document.getElementById(id);
 let P={name:'Aprendiz',seen:{},sim:{},ex:{},passed:{},best:{},notes:{},exerciseAnswers:{}};try{Object.assign(P,JSON.parse(localStorage.getItem('lpv-spreadsheet-platform-v2')||'{}'))}catch(e){}
 let reviewing=false,studentSnapshot=null;
-function setReview(on){if(on===reviewing)return;if(on){studentSnapshot=JSON.stringify(P);reviewing=true}else{if(studentSnapshot)P=JSON.parse(studentSnapshot);studentSnapshot=null;reviewing=false}if(view==='game'){game=null;go('topic',level,topic,0)}else go(view,level,topic,tab)}
+function setReview(on){if(on===reviewing)return;if(on){studentSnapshot=JSON.stringify(P);reviewing=true;if(view==='game'){game=null;go('topic',level,topic,0)}else go(view,level,topic,tab)}else{if(studentSnapshot)P=JSON.parse(studentSnapshot);studentSnapshot=null;reviewing=false;game=null;go('courses')}}
 function reviewControl(){return '<button type="button" class="review-link" data-review aria-pressed="'+reviewing+'">'+(reviewing?'Salir de revisión':'Revisión docente')+'</button>'}
 function bindReview(){document.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>setReview(!reviewing))}
 function save(){if(!reviewing){try{localStorage.setItem('lpv-spreadsheet-platform-v2',JSON.stringify(P))}catch(e){}}if(typeof refreshStudy==='function')refreshStudy()}
