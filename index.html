@@ -111,12 +111,18 @@ function register(item,id,group){
  extras[id]={drive,resources:[{label:'Recurso 1',url:''},{label:'Recurso 2',url:''},{label:'Recurso 3',url:''},{label:'Recurso 4',url:''}]};
  catalog.set(id,{...item,id,group});
 }
-for(const [group,items] of Object.entries(groups))items.forEach((item,i)=>register(item,`${group}-${group==='especiales'?especiales.indexOf(item):i}`,group));
+// Identificadores estables: agregar o reordenar categorías no modifica sus enlaces históricos.
+const tutorialIds={"Programación":0,"Investigación":1,"Ciencia de datos":2,"Ciberseguridad":3,"Normas APA":4,"Inteligencia artificial":5,"Academy":6,"Pruebas":7,"Educación":8,"Innovación":9,"Diseño digital":10};
+function catalogId(group,item,i){
+ const n=group==='tutoriales'?(tutorialIds[item.title]??('nuevo-'+encodeURIComponent(item.title))):group==='especiales'?especiales.indexOf(item):i;
+ return group+'-'+n;
+}
+for(const [group,items] of Object.entries(groups))items.forEach((item,i)=>register(item,catalogId(group,item,i),group));
 // Las colecciones temáticas generan las fichas hijas desde sus enlaces; añadir un curso aquí actualiza el contador.
 const programming=catalog.get('tutoriales-0');
 programming.children=programming.links.filter(l=>!l.drive).map(l=>{
  const key=l.slug||l.label.toLowerCase();
- const id='tutoriales-0-'+key;
+ const id=programming.id+'-'+key;
  const descriptions={python:'Programación con Python.',html:'Aprende a crear páginas web con HTML, CSS y JavaScript en el laboratorio Web Quest.',pseint:'Algoritmos y pseudocódigo.',dart:'Aprende los fundamentos del lenguaje de programación Dart.',flutter:'Desarrollo de aplicaciones multiplataforma con Dart.',rust:'Programación con Rust.',supabase:'Bases de datos, autenticación, almacenamiento y desarrollo backend.'};
  register({...programming,brandKey:key,...(key==='supabase'?{icon:'supabase',pastel:'#e0f0e8',tone:'#176d66'}:{}),title:l.label,desc:l.desc||descriptions[key]||'',pending:!!l.pending,links:[{label:'Curso',url:l.url}]},id,'tutoriales');return id;
 });
@@ -141,7 +147,7 @@ education.children=education.links.filter(l=>!l.drive).map(course=>{
 // Toda categoría de tutoriales tiene una vista intermedia de cursos, aunque solo tenga uno.
 // Se conservan los identificadores originales y los accesos privados directos.
 for(let i=0;i<tutoriales.length;i++){
- const parent=catalog.get('tutoriales-'+i);
+ const parent=catalog.get(catalogId('tutoriales',tutoriales[i],i));
  if(parent.directUrl||parent.children)continue;
  parent.children=parent.links.filter(l=>!l.drive).map((course,j)=>{
   const id=parent.id+'-'+(course.slug||'curso-'+(j+1));
@@ -209,7 +215,7 @@ function makeCard(item){
 }
 // Orden de presentación independiente de los identificadores y enlaces existentes.
 for(const [group,items] of Object.entries(groups)){
- const cards=items.map((item,i)=>catalog.get(group+'-'+(group==='especiales'?especiales.indexOf(item):i))).filter(item=>!(group==='tutoriales'&&item.title==='Academy'));
+ const cards=items.map((item,i)=>catalog.get(catalogId(group,item,i))).filter(item=>!(group==='tutoriales'&&item.title==='Academy'));
  if(group==='tutoriales')cards.sort((a,b)=>{
   const rank=item=>item.title==='Academy'?1:item.title==='Pruebas'?2:0;
   return rank(a)-rank(b)||a.title.localeCompare(b.title,'es');
