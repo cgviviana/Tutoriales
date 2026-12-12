@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='loops-pwa-v7', CORE=VERSION+'-core', IMAGES=VERSION+'-images', PREFIX='loops-pwa-';
+const VERSION='loops-pwa-v8', CORE=VERSION+'-core', IMAGES=VERSION+'-images', PREFIX='loops-pwa-';
 const ROOT=new URL('./',self.location.href), ENTRY=new URL('index.html',ROOT).href;
 const FILES=['index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'].map(x=>new URL(x,ROOT).href);
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(CORE);await c.addAll(FILES.map(u=>new Request(u,{cache:'reload'})));await self.skipWaiting()})())});
