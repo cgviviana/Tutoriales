@@ -1,525 +1,481 @@
 window.FLEXIBUSINESS_LESSONS=[
   [
-    "Fundamentos de negocio",
-    "Del producto al emprendimiento",
+    "Primer corte",
+    "Necesidades y oportunidades de negocio",
     "https://docs.google.com/",
     "Google Docs",
     [
       [
-        "Recupera tu producto",
-        "Recupera el modelo 3D, la validación, el Canvas y la marca de Creatividad I. Crea un documento Plan de negocio. FlexiDesk será nuestro caso guía; cada equipo trabajará con su propio producto.",
-        "Continuidad",
-        "Producto|Prototipo",
-        "Necesidad|Evidencia",
-        "Cliente|Segmento",
-        "@prev"
+        "10 min · Conceptos",
+        "Necesidad: carencia o situación por mejorar. Problema: dificultad concreta. Oportunidad: posibilidad de crear valor. Innovación: solución nueva o mejorada que aporta valor. Ejemplo: estudiantes pierden tiempo buscando materiales en escritorios pequeños. Todavía no elegimos un producto.",
+        "10 min · Conceptos",
+        "Necesidad|Organización",
+        "Problema|Pérdida de tiempo",
+        "Oportunidad|Por validar"
       ],
       [
-        "Emprender hoy",
-        "Compara emprendimiento tradicional, digital, social y startup. Identifica oportunidad, riesgos y capacidades. Distingue una empresa de una idea de negocio. Define misión, visión y objetivos medibles.",
-        "Tipos de negocio",
-        "Tradicional|Producción",
-        "Digital|Canal tecnológico",
-        "Social|Impacto",
-        "Startup|Escalabilidad"
+        "10 min · Observación individual",
+        "Después de la presentación de la asignatura, escribe dos necesidades de tu entorno. Para cada una anota a quién afecta, cuándo ocurre y una evidencia. Puedes recuperar una necesidad de Creatividad I si tienes evidencia; no es obligatorio continuar el producto anterior.",
+        "10 min · Observación individual",
+        "Ficha|Situación, población, evidencia"
       ],
       [
-        "Equipo y madurez",
-        "Asigna roles de compras, producción, ventas, finanzas y gerencia. Revisa madurez tecnológica y comercial: TRL como referencia, evidencia de mercado y pruebas pendientes. Identifica actores del ecosistema emprendedor.",
-        "Organización",
-        "Roles|Responsables",
-        "Madurez|Evidencia",
-        "Ecosistema|Apoyo"
+        "5 min · Prepara la clase 2",
+        "Guarda las dos fichas y llévalas a la próxima clase para comparar ideas en equipo. No es necesario crear una empresa ni una cuenta en Odoo hoy.",
+        "5 min · Prepara la clase 2",
+        "Entrega|Dos necesidades candidatas"
       ]
     ],
-    "Ficha de continuidad, roles y diagnóstico de oportunidad."
+    "Dos fichas individuales de necesidades preliminares."
   ],
   [
-    "Fundamentos de negocio",
-    "Formalización y análisis legal",
+    "Primer corte",
+    "Selección de la idea e investigación de mercado",
+    "https://forms.google.com/",
+    "Google Forms",
+    [
+      [
+        "Forma el equipo y recupera las ideas",
+        "Cada integrante presenta sus fichas. Agrupen necesidades similares y seleccionen tres candidatas. En una tabla, puntúen de 1 a 5 frecuencia, impacto, acceso al público y viabilidad. Justifiquen los puntajes con evidencias; seleccionen una necesidad prioritaria.",
+        "Forma el equipo y recupera las ideas",
+        "Matriz|Necesidad × cuatro criterios",
+        "Decisión|Justificación"
+      ],
+      [
+        "Delimita el problema y el mercado",
+        "Redacta quién experimenta qué dificultad, cuándo y con qué consecuencia. Segmentación: grupos con características comunes; oferta: alternativas disponibles; demanda: cantidad que se desea y se puede adquirir a un precio. Identifica competencia directa e indirecta.",
+        "Delimita el problema y el mercado",
+        "Segmento|Estudiantes",
+        "Problema|Espacio reducido"
+      ],
+      [
+        "Diseña y aplica un instrumento",
+        "En Forms crea preguntas sobre frecuencia, dificultad, alternativas actuales, rango de precio y una pregunta abierta. No solicites datos sensibles. Pilotea con dos personas; ajusta las preguntas y recoge respuestas del público objetivo. Registra tamaño y límites de la muestra.",
+        "Diseña y aplica un instrumento",
+        "Formulario|Cinco preguntas",
+        "Evidencia|Respuestas reales"
+      ],
+      [
+        "Analiza los resultados",
+        "En Respuestas de Forms vincula una hoja de cálculo; resume frecuencias, porcentajes y gráficos. Compara tres ofertas reales con precio, fecha y enlace. Decide mantener, modificar o descartar la idea. La intención declarada no equivale a una venta. Termina la recolección antes de la clase 3.",
+        "Analiza los resultados",
+        "Gráfico|Frecuencias",
+        "Competencia|Precio y atributos",
+        "Decisión|Continuar o modificar",
+        "@trends"
+      ]
+    ],
+    "Matriz de selección, problema delimitado, instrumento y estudio de mercado con evidencias."
+  ],
+  [
+    "Primer corte",
+    "Solución innovadora, Canvas y estrategia",
+    "https://app.diagrams.net/",
+    "diagrams.net",
+    [
+      [
+        "Idea y propuesta de valor",
+        "Generen dos soluciones por integrante; comparen beneficio, costo, diferenciación y viabilidad. Elijan una y diseñen un boceto. Redacten: para [segmento], nuestro [producto o servicio] resuelve [problema] mediante [diferenciador].",
+        "Idea y propuesta de valor",
+        "Cliente|Segmento validado",
+        "Valor|Beneficio"
+      ],
+      [
+        "Modelo de negocio",
+        "Crea un lienzo de nueve bloques: segmentos, propuesta de valor, canales, relaciones, ingresos, recursos, actividades, socios y costos. Completa cada bloque con base en el estudio de mercado; marca supuestos pendientes.",
+        "Modelo de negocio",
+        "Canvas|Nueve bloques",
+        "@canvas"
+      ],
+      [
+        "DOFA y objetivos",
+        "Identifica fortalezas y debilidades internas, oportunidades y amenazas externas. Cruza factores para formular estrategias FO, FA, DO y DA. Define dos objetivos medibles con plazo; establece misión y visión.",
+        "DOFA y objetivos",
+        "Interno|F y D",
+        "Externo|O y A",
+        "Objetivos|Indicador y plazo"
+      ],
+      [
+        "Valida la solución",
+        "Muestra el boceto a personas del segmento; registra comentarios, cambios y justificación. No declares ventas inexistentes.",
+        "Valida la solución",
+        "Prueba|Comentarios y ajustes"
+      ]
+    ],
+    "Propuesta de valor, boceto, Canvas, DOFA y objetivos."
+  ],
+  [
+    "Primer corte",
+    "Formalización y organización empresarial",
     "https://www.vue.gov.co/",
     "Ventanilla Única Empresarial",
     [
       [
         "Tipos de empresa",
-        "Compara persona natural comerciante, SAS unipersonal y SAS con varios accionistas. Justifica una forma hipotética según propiedad y riesgos. Consulta fuentes oficiales; no realices trámites reales.",
-        "Forma jurídica",
-        "Titular|Persona natural o sociedad",
-        "SAS|Uno o varios accionistas",
-        "@legal"
+        "Distingue persona natural comerciante y persona jurídica. Compara SAS, limitada y sociedad anónima según integrantes, responsabilidad y estructura. Justifica la forma apropiada para el ejercicio.",
+        "Tipos de empresa",
+        "Forma jurídica|Elección justificada"
       ],
       [
-        "Entidades y requisitos",
-        "Consulta VUE, RUES, cámara de comercio, DIAN y CIIU. Registra entidad, requisito, fuente y aplicabilidad. Incluye obligaciones de información al consumidor, datos personales y normas del producto según actividad.",
-        "Ruta legal",
-        "Cámara|Registro",
-        "DIAN|RUT",
+        "Ruta de formalización",
+        "Consulta RUES para homonimia, VUE y Cámara de Comercio para requisitos, DIAN para RUT/NIT y DANE para CIIU. Registra fuentes, fecha y aplicabilidad. No tramites ni pagues registros reales.",
+        "Ruta de formalización",
+        "RUES|Nombre",
+        "DIAN|RUT y NIT",
         "CIIU|Actividad",
         "@legal"
       ],
       [
-        "Plan de cumplimiento",
-        "Organiza una matriz legal y ambiental: requisito, evidencia, riesgo, responsable y estado. Considera residuos, empaque, localización y normas particulares. No presupongas que todos los requisitos son idénticos para cualquier empresa.",
-        "Matriz",
-        "Requisito|Verificar",
-        "Responsable|Asignar",
-        "Estado|Pendiente o aplicable"
+        "Organización y procesos",
+        "Dibuja organigrama y cadena de valor: abastecimiento, producción o prestación, venta, entrega y posventa. Asigna roles; identifica recursos, proveedores, capacidad, riesgos ambientales y controles.",
+        "Organización y procesos",
+        "Proceso|Entrada → actividad → salida",
+        "Roles|Responsables"
+      ],
+      [
+        "Expediente simulado",
+        "Prepara ficha de socios y capital propuesto sin documentos personales, y bosquejo de estatutos cuando aplique. Consulta obligaciones tributarias, facturación, datos personales, consumidor y permisos según actividad. Distingue registro mercantil y registro de marca.",
+        "Expediente simulado",
+        "Matriz|Requisito, fuente y aplicabilidad"
       ]
     ],
-    "Matriz legal y ambiental de la empresa simulada."
+    "Expediente legal simulado, organigrama y cadena de valor."
   ],
   [
-    "Fundamentos de negocio",
-    "Mercado y modelo de negocio",
+    "Primer corte",
+    "ERP: creación de la empresa digital",
+    "https://www.odoo.com/education/odoo-online",
+    "Odoo",
+    [
+      [
+        "ERP y CRM",
+        "ERP integra información y procesos; CRM gestiona relaciones y oportunidades comerciales; e-commerce es el canal de venta. Identifica módulos y flujo cliente → pedido → entrega → factura → cobro.",
+        "ERP y CRM",
+        "ERP|Datos compartidos",
+        "CRM|Clientes potenciales",
+        "@odoo"
+      ],
+      [
+        "Acceso educativo",
+        "Abre Odoo Education y sigue las instrucciones para crear una base de práctica por equipo. Identifica las aplicaciones disponibles: Contactos, Ventas, Compras, Inventario, Contabilidad/Facturación, CRM, Sitio web y Comercio electrónico. No selecciones planes de pago.",
+        "Acceso educativo",
+        "Base|Educativa por equipo",
+        "Apps|Módulos necesarios",
+        "@odoo"
+      ],
+      [
+        "Configuración inicial",
+        "En Ajustes localiza información de empresa; configura nombre ficticio, país Colombia, idioma y moneda COP. Si está permitido, invita integrantes con permisos apropiados. No configures credenciales DIAN ni medios de pago reales. Los nombres de menús se confirmarán en la base educativa.",
+        "Configuración inicial",
+        "Empresa|Nombre y moneda",
+        "Usuarios|Permisos"
+      ],
+      [
+        "Primeros registros",
+        "En Contactos crea un cliente y un proveedor ficticios. En Ventas o Inventario localiza Productos y crea un producto o servicio; asigna nombre, referencia y unidad. Comprueba que los registros se guardaron y documenta los módulos disponibles.",
+        "Primeros registros",
+        "Contacto|Cliente y proveedor",
+        "Producto|Referencia y unidad"
+      ]
+    ],
+    "Base educativa configurada y primeros registros. Preparar sustentación del encuentro 6."
+  ],
+  [
+    "Segundo corte",
+    "Inversión, costos, presupuestos y precios",
     "https://sheets.google.com/",
-    "Google Sheets",
+    "Google Sheets + Odoo",
     [
       [
-        "Segmento y competencia",
-        "Recupera encuestas de Creatividad I. Importa competencia.csv en Sheets desde Archivo > Importar. Sustituye ejemplos por cinco ofertas reales, con precio, fecha, enlace y características. Diferencia interés, demanda y ventas.",
-        "Estudio de mercado",
-        "Segmento|Necesidad",
-        "Oferta|Competidores",
-        "Precio|COP",
-        "@competition"
+        "Conceptos económicos",
+        "Distingue inversión inicial, capital propio y deuda; costos fijos y variables; costo de producción/compra y gasto operativo. Caso guía: precio $65.000, costo variable unitario $37.000, fijos mensuales $1.400.000. Separa impuestos y explicita supuestos.",
+        "Conceptos económicos",
+        "Inversión|Activos y capital de trabajo",
+        "Costos|Fijos y variables"
       ],
       [
-        "Propuesta de valor",
-        "Contrasta trabajos, dolores y ganancias del cliente con beneficios del producto. Actualiza nueve bloques del Canvas; registra hipótesis y pruebas pendientes. Usa Google Trends solo como indicador relativo de interés, no como cifras de ventas.",
-        "Canvas",
-        "Cliente|Segmento",
-        "Valor|Beneficio",
-        "Canales|Comercialización",
-        "@canvas",
-        "@trends"
+        "Presupuesto en Sheets",
+        "Crea pestañas Inversión, Costos y Ventas. Registra cantidad, valor unitario y total; usa multiplicación y SUMA. Proyecta ventas = unidades × precio. Sustenta cifras con cotizaciones. Prepara escenarios conservador, base y favorable.",
+        "Presupuesto en Sheets",
+        "Fórmula|Cantidad × valor",
+        "Escenarios|Tres niveles"
       ],
       [
-        "Madurez y MVP",
-        "Identifica qué demuestra tu prototipo y qué falta para comercializar. Diseña una prueba simulada de catálogo, pedidos y disposición a pagar. Define criterios de éxito y registra limitaciones.",
-        "Validación",
-        "MVP|Aprendizaje",
-        "Prueba|Pedido simulado",
-        "Criterio|Evidencia"
-      ]
-    ],
-    "Estudio de mercado, propuesta de valor y Canvas revisado."
-  ],
-  [
-    "Fundamentos de negocio",
-    "Estrategia y producción",
-    "https://app.diagrams.net/",
-    "diagrams.net",
-    [
-      [
-        "DOFA y PESTEL",
-        "Construye DOFA cruzada y PESTEL con fuentes. Distingue fortalezas y debilidades internas de oportunidades y amenazas externas. Formula estrategias FO, FA, DO y DA.",
-        "Análisis",
-        "DOFA|Factores internos y externos",
-        "PESTEL|Macroentorno",
-        "@diagram"
-      ],
-      [
-        "Cadena de valor",
-        "Dibuja abastecimiento → producción → almacenamiento → venta → entrega → posventa. Identifica responsables, entradas, salidas, capacidad, localización y controles. La aplicación representará este flujo.",
-        "Proceso",
-        "Proveedor|Materiales",
-        "Producción|Transformación",
-        "Cliente|Pedido"
-      ],
-      [
-        "Lista de materiales",
-        "Importa bom.csv en Sheets. Caso guía: dos piezas A a $8.000 y una B a $12.000; materiales $28.000, mano de obra $7.000 y empaque $2.000 por unidad. Costo variable unitario $37.000. Define materiales y cantidades de tu producto. Reposición = consumo durante plazo + stock de seguridad.",
-        "Producción",
-        "Material A|2 × 8.000",
-        "Material B|1 × 12.000",
-        "Costo variable|37.000",
-        "@bom"
-      ]
-    ],
-    "DOFA, PESTEL, cadena de valor y lista de materiales."
-  ],
-  [
-    "Aplicación web empresarial",
-    "Bases de datos y relaciones",
-    "https://baserow.io/",
-    "Baserow",
-    [
-      [
-        "5 min · Comprende los datos",
-        "Tabla: conjunto de registros; campo: atributo; registro: fila. PK identifica de forma única; FK referencia otro registro. Propiedades: texto, número, fecha, selección, relación; obligatoriedad, unicidad y rango. Baserow tiene ID interno; el campo primario visible es una etiqueta, no garantiza por sí solo una PK única. Usaremos códigos de negocio sin duplicados.",
-        "Tabla Terceros",
-        "Código|C01",
-        "Nombre|Ana",
-        "Tipo|Cliente",
-        "ID interno|Identificador de Baserow",
-        "@der"
-      ],
-      [
-        "7 min · Comprende las cardinalidades",
-        "Lee cada relación en ambos sentidos: empresa y ficha 1:1 (máximo una por lado), cliente y pedidos 1:N (cada pedido un cliente, cada cliente cero o muchos pedidos). Pedido y artículo N:M: un pedido puede contener varios artículos y un artículo aparecer en varios pedidos. Agrega Detalles con cantidad y precio para convertirla en dos relaciones 1:N. No confundir máximo con obligatoriedad (0..N frente a 1..1).",
-        "Relaciones",
-        "1:1|Empresa — Ficha",
-        "1:N|Cliente — Pedido",
-        "N:M|Pedido — Detalle — Artículo",
-        "@der"
-      ],
-      [
-        "8 min · Prepara la base",
-        "Antes de clase: ingresa con cuenta gratuita de Baserow y descarga los CSV. El docente entrega una base inicial duplicable si la opción gratuita está disponible; si no, importa seis CSV antes de clase. En clase abre el workspace, identifica Database, tablas, cuadrícula, encabezados y + campo. Comprueba que Cantidad, Delta, Precio y Valor sean Number; revisa fecha y selección. Código es etiqueta visible; conserva los códigos originales. No actives plan de pago.",
-        "Editor Baserow · esquema",
-        "Workspace|Equipo",
-        "Database|Empresa",
-        "Grid|Registros",
-        "+|Campo",
-        "@seed",
-        "@dictionary",
-        "@start"
-      ],
-      [
-        "12 min · Relaciona las tablas",
-        "Primero crea Pedidos.Cliente: + campo → Link to table → Terceros. Limita a un enlace en el lado Pedido y conserva enlace recíproco. Asigna C01 a P001 y P002; observa los dos pedidos desde Terceros. En Detalles crea Pedido → Pedidos y Articulo → Articulos. Asigna D001 y D002 a sus pedidos y A03; observa la relación N:M resuelta. Para 1:1, observa el ejemplo del docente Empresa/Ficha y compara la restricción de un enlace en cada lado. En el modelo preparado, revisa enlaces Movimientos.Articulo, Movimientos.Tercero, Caja.Tercero y Caja.Pedido. Si no quedaron preparados, complétalos después con el diccionario, sin dedicar otra clase a teoría. No elimines registros vinculados.",
-        "DER empresarial",
-        "Pedido.Cliente|1:N",
-        "Detalle.Pedido|1:N",
-        "Detalle.Articulo|1:N",
-        "Movimientos.Articulo|1:N",
-        "@der",
-        "@dictionary",
-        "@link"
-      ],
-      [
-        "8 min · Comprueba que funciona",
-        "En Articulos revisa el enlace inverso Movimientos. Agrega Rollup Existencia: Movimientos → Delta → sum. Comprueba que los movimientos iniciales estén vinculados: A01=100, A02=50, A03=0. Registra +1 en A03 y observa 1; retira solo ese registro de prueba. En Detalles observa Lookup de Nombre desde Articulo si está preparado. Comprueba códigos únicos, vínculos obligatorios y tipos. La FK visual es un enlace, no escribir el nombre del cliente. Algunas reglas se revisan manualmente.",
-        "Prueba",
-        "Lookup|Trae un dato",
-        "Rollup|Suma movimientos",
-        "Existencia|100 / 50 / 0",
-        "@rollup",
-        "@dictionary"
-      ]
-    ],
-    "40 minutos efectivos de práctica guiada (sesión de 60 min). Preparación previa: acceso y tablas importadas. Evidencia: relaciones 1:N y N:M construidas, 1:1 demostrado, existencias verificadas. La importación completa y la configuración de campos se dejan como preparación guiada."
-  ],
-  [
-    "Aplicación web empresarial",
-    "Catálogo y aplicación web",
-    "https://baserow.io/",
-    "Baserow Application Builder",
-    [
-      [
-        "Construye las páginas",
-        "Add new > Application. Nombra tu empresa. Identifica Pages, Elements, Data sources, Events, Preview y Publish. Crea Inicio, Catálogo, Pedido y Administración. Usa identidad de Creatividad I. Esquemas provisionales: capturas pendientes.",
-        "Interfaz web",
-        "Pages|Pantallas",
-        "Elements|Componentes",
-        "Preview|Prueba",
-        "@app"
-      ],
-      [
-        "Conecta catálogo",
-        "En Catálogo agrega Data source local Baserow > List rows de Articulos, filtrando productos. Inserta tabla o repetidor y enlaza Nombre, Precio y Existencia. Añade imagen o enlace al modelo 3D. Comprueba que editar un artículo modifica el catálogo.",
-        "Catálogo",
-        "Fuente|Articulos",
-        "Filtro|Producto",
-        "Datos|Precio y stock",
-        "@source"
-      ],
-      [
-        "Registra un pedido",
-        "Agrega formulario con código y Record selector Cliente. En Submit configura Create row de Pedidos, vinculando campos. En otro formulario crea Detalles con selector Pedido y Articulo, cantidad y precio validado por administrador. Prueba P003. Alternativa: vistas Form de Baserow si algún elemento no está disponible gratis. No uses datos reales. Administra en vista privada; no publiques escritura administrativa abierta.",
-        "Pedido",
-        "Form|Capturar",
-        "Record selector|Relacionar",
-        "Create row|Guardar",
-        "@form",
-        "@selector",
-        "@publish"
-      ]
-    ],
-    "Catálogo dinámico y captura de pedidos relacionados. Publicación de demostración con datos ficticios."
-  ],
-  [
-    "Aplicación web empresarial",
-    "Simulación de operaciones",
-    "https://baserow.io/",
-    "Baserow",
-    [
-      [
-        "Compra y recepción",
-        "Proveedor entrega 20 A01: agrega M004 con Delta +20 y referencia OC01; existencia 120. Registra egreso $160.000 en Caja si se paga. Compras, inventario y caja son conceptos distintos. Verifica código único.",
-        "Compra",
-        "A01|100 → 120",
-        "Egreso|160.000",
-        "@sim"
-      ],
-      [
-        "Producción",
-        "Fabrica 20 productos: M005 A01 −40, M006 A02 −20, M007 A03 +20, referencia LOT01. Existencias 80,30,20. Registra pagos de mano de obra $140.000 y empaque $40.000. Si falta material no registres lote. Son movimientos registrados por roles, no transacciones automáticas.",
-        "Lote",
-        "Consumo A|40",
-        "Consumo B|20",
-        "Producto|20",
-        "@sim"
-      ],
-      [
-        "Venta y cobro",
-        "Confirma P001 de tres unidades a $65.000. Registra M008 A03 −3 y referencia P001-D001. Existencia 17; ingreso en Caja $195.000 si se cobra. P002 pendiente no mueve stock. Prueba falta de existencias y evita duplicar movimientos. En administración usa formulario Create row o grid privado.",
-        "Venta",
-        "Stock|20 → 17",
-        "Cobro|195.000",
-        "Costo vendido|111.000",
-        "@sim",
-        "@cases"
-      ]
-    ],
-    "Prueba por roles y registro de seis casos de control. Inventario 80/30/17."
-  ],
-  [
-    "Finanzas y viabilidad",
-    "Costos, gastos, ingresos y precio",
-    "https://sheets.google.com/",
-    "Google Sheets",
-    [
-      [
-        "Conceptos financieros",
-        "Ingreso: valor de ventas. Costo variable: cambia por unidad; fijo: permanece dentro de capacidad. Flujo de caja: cobros y pagos. Utilidad: ingresos menos costos y gastos. Compra de material no equivale a costo de venta. Escenario sin IVA, impuestos, deuda ni depreciación.",
-        "Conceptos",
-        "Ingreso|Venta",
-        "Costo|Recursos consumidos",
-        "Gasto|Operación",
-        "Caja|Cobros y pagos"
-      ],
-      [
-        "Hoja de supuestos",
-        "Importa supuestos.csv y renombra hoja Supuestos. B2 precio 65000, B3 costo variable 37000, B4 costos fijos 1400000, B5 ventas mensuales 80, B6 inversión 6000000, B7 tasa mensual 0,01. Formatea moneda y porcentaje. B9 =B2-B3: margen de contribución 28000; B10 =B9/B2: 43,08%.",
-        "Modelo financiero",
+        "Precios en Odoo",
+        "En Productos abre tu registro y configura costo y precio de venta de acuerdo con la hoja. Si vendes mercancía, revisa el seguimiento de inventario; si vendes servicios, no inventes existencias. Añade productos o servicios pertinentes.",
+        "Precios en Odoo",
+        "Costo|37.000",
         "Precio|65.000",
-        "CVu|37.000",
-        "Fijos|1.400.000",
-        "@assumptions",
-        "@finance"
+        "@odoo"
       ],
       [
-        "Datos reales de simulación",
-        "Exporta Detalles y Caja de Baserow como CSV e importa en Sheets. Verifica estado de pedidos antes de sumar ventas. P001: $195.000 ingreso, $111.000 costo vendido, $84.000 contribución. No restes dos veces los materiales. La transferencia es manual, no sincronización.",
-        "Conciliación",
-        "Venta|195.000",
-        "Costo|111.000",
-        "Contribución|84.000",
-        "@export"
+        "Recargo frente a margen",
+        "Recargo = (precio−costo)/costo × 100; margen sobre ventas = (precio−costo)/precio × 100. Con los datos guía: recargo 75,68 % y margen 43,08 %. Calcula ambos para tu oferta; concilia los valores entre la hoja y Odoo.",
+        "Recargo frente a margen",
+        "Recargo|75,68 %",
+        "Margen|43,08 %"
       ]
     ],
-    "Supuestos, costo y margen calculados; conciliación de la venta."
+    "Presupuesto empresarial con escenarios, cotizaciones y precios registrados en Odoo."
   ],
   [
-    "Finanzas y viabilidad",
-    "Punto de equilibrio y escenarios",
-    "https://sheets.google.com/",
-    "Google Sheets",
+    "Segundo corte",
+    "Compras, inventario, ventas y facturación",
+    "https://www.odoo.com/documentation/19.0/es/",
+    "Odoo",
     [
       [
-        "Calcula equilibrio",
-        "Es el número de unidades para cubrir costos: fijos / contribución unitaria. En Supuestos B11 =ROUNDUP(B4/B9;0) (50); B12 =B11*B2 (3250000). Ajusta separador o nombre localizado REDONDEAR.MAS. Si precio ≤ costo variable, no hay equilibrio finito con fijos positivos.",
-        "Equilibrio",
-        "Fijos|1.400.000",
-        "Margen unitario|28.000",
-        "Equilibrio|50 unidades",
+        "Documentos y procesos",
+        "Distingue solicitud de cotización, orden de compra, recepción, factura de proveedor, cotización de venta, pedido, entrega, factura al cliente y pago. Una factura no implica necesariamente cobro.",
+        "Documentos y procesos",
+        "Compra|Cotización → recepción → factura",
+        "Venta|Pedido → entrega → factura → cobro"
+      ],
+      [
+        "Abastecimiento",
+        "En Compras crea una solicitud de cotización con proveedor, producto, cantidad y precio; confirma orden y, si aplica, abre recepción de Inventario y valida cantidades. Crea factura de proveedor de práctica según disponibilidad. No la envíes a organismos reales.",
+        "Abastecimiento",
+        "Proveedor|Contacto ficticio",
+        "Recepción|Cantidad recibida"
+      ],
+      [
+        "Venta y facturación",
+        "En Ventas crea cotización con cliente ficticio y productos; confirma pedido. Si corresponde valida entrega, crea factura según política de facturación y registra un pago simulado solo si procede. En servicios documenta la prestación.",
+        "Venta y facturación",
+        "Pedido|Cantidad × precio",
+        "Factura|Cuenta por cobrar",
+        "Pago|Registro simulado"
+      ],
+      [
+        "Verificación de trazabilidad",
+        "Realiza tres ventas y al menos una compra del mismo período con datos ficticios. Verifica documentos enlazados y existencias antes/después. Distingue venta a crédito y contado. No envíes facturas electrónicas, correos ni cobros reales.",
+        "Verificación de trazabilidad",
+        "Control|Documentos y cantidades",
+        "Evidencia|Referencias de operaciones"
+      ]
+    ],
+    "Compras, ventas y facturas de práctica documentadas; inventario conciliado cuando aplique."
+  ],
+  [
+    "Segundo corte",
+    "Márgenes y punto de equilibrio",
+    "https://sheets.google.com/",
+    "Google Sheets + Odoo",
+    [
+      [
+        "Tipos de margen",
+        "Ventas netas excluyen impuestos indirectos y descuentan devoluciones y descuentos. Margen bruto = (ventas netas − costo de ventas)/ventas netas ×100; contribución = ventas netas − costos variables totales; margen de contribución = contribución/ventas netas ×100; margen operativo = utilidad operativa/ventas netas ×100; margen neto = utilidad neta/ventas netas ×100.",
+        "Tipos de margen",
+        "Bruto|Costo de ventas",
+        "Contribución|Costos variables",
+        "Operativo y neto|Utilidades respectivas"
+      ],
+      [
+        "Punto de equilibrio",
+        "Con precio $65.000, costo variable unitario $37.000 y fijos $1.400.000, contribución por unidad $28.000; equilibrio = 1.400.000/28.000 = 50 unidades. Con 80 unidades, utilidad operativa simplificada $840.000. Usa el laboratorio; si la contribución no es positiva no hay equilibrio finito con costos fijos positivos.",
+        "Punto de equilibrio",
+        "Equilibrio|Fijos / contribución unitaria",
         "@be"
       ],
       [
-        "Proyecta escenarios",
-        "Crea hoja Escenarios: Unidades 40,80,120; Ingresos =unidades*precio; Costo variable =unidades*CVu; Utilidad =ingresos-CV-fijos. Resultados −280.000, 840.000 y 1.960.000. Inserta gráfico de ingresos y costos; cruce en 50.",
-        "Escenarios",
-        "40|−280.000",
-        "80|840.000",
-        "120|1.960.000",
-        "@be"
+        "Datos de tu empresa",
+        "Recupera precios, costos y ventas del taller anterior en Odoo; exporta o copia los registros a Sheets. Clasifica costos sin doble conteo. Calcula márgenes con fórmulas y grafica ingresos frente a costos; si varios productos, justifica la mezcla de ventas.",
+        "Datos de tu empresa",
+        "Hoja|Datos, fórmulas y gráfico"
       ],
       [
-        "Interpreta y decide",
-        "Prueba precio $60.000, costo $40.000 y fijos $1.600.000: equilibrio 80. Compara con el original. Usa tabla dinámica para resumir ventas confirmadas por producto; no cuentes pedidos pendientes. Justifica una decisión de precio o costos.",
-        "Sensibilidad",
-        "Nuevo margen|20.000",
-        "Nuevo equilibrio|80",
-        "@be"
+        "Decisión financiera",
+        "Varía precio, volumen o costo en tres escenarios y explica cómo cambian los márgenes y el equilibrio. Distingue resultado simulado de proyección. Si las ventas son cero, no calcules porcentajes de margen.",
+        "Decisión financiera",
+        "Decisión|Precio, costo o volumen"
       ]
     ],
-    "Gráfico, escenarios y decisión de negocio."
+    "Modelo de márgenes y equilibrio con tres escenarios y decisión argumentada."
   ],
   [
-    "Finanzas y viabilidad",
-    "Estados financieros básicos",
+    "Segundo corte",
+    "Estados financieros e indicadores",
+    "https://www.odoo.com/documentation/19.0/es/",
+    "Odoo + Google Sheets",
+    [
+      [
+        "Balance general",
+        "Activos = pasivos + patrimonio. Ejemplo inicial: efectivo $6 millones y equipo $2 millones; deuda $3 millones y patrimonio $5 millones. El balance muestra saldos a una fecha; clasifica corriente y no corriente.",
+        "Balance general",
+        "Activo|8 millones",
+        "Pasivo + patrimonio|8 millones"
+      ],
+      [
+        "Resultados y flujo de efectivo",
+        "Estado de resultados: ingresos − costos − gastos − impuestos = utilidad neta (según partidas aplicables). Flujo de efectivo: entradas y salidas de operación, inversión y financiación. Una venta a crédito puede generar utilidad sin cobro. Registra aportes y gastos ficticios con la docente; no conectes bancos reales.",
+        "Resultados y flujo de efectivo",
+        "Resultados|Período",
+        "Flujo|Cobros y pagos"
+      ],
+      [
+        "Informes empresariales",
+        "En Contabilidad/Facturación localiza Informes y usa el mismo período para balance y resultados. Revisa asientos, pagos y saldos con la docente. Si un informe no está disponible, reconstruye el equivalente didáctico en Sheets a partir de registros conciliados. Diferencia proyección y resultado simulado.",
+        "Informes empresariales",
+        "Informes|Balance y resultados",
+        "Hoja|Flujo y conciliación",
+        "@odoo"
+      ],
+      [
+        "Indicadores y viabilidad",
+        "Liquidez corriente = activo corriente/pasivo corriente; endeudamiento = pasivo/activo ×100; ROI simple = beneficio neto atribuible/inversión ×100 para un período definido. Integra márgenes y equilibrio. Si denominador es cero, indica no aplicable. Explica qué decisión tomarías y por qué.",
+        "Indicadores y viabilidad",
+        "Liquidez|Capacidad de corto plazo",
+        "ROI|Retorno",
+        "Endeudamiento|Proporción de deuda"
+      ]
+    ],
+    "Balance, resultados, flujo e indicadores interpretados. Preparar sustentación del encuentro 11."
+  ],
+  [
+    "Tercer corte",
+    "Marca, marketing digital y CRM",
+    "https://www.canva.com/",
+    "Canva + Odoo",
+    [
+      [
+        "Identidad corporativa",
+        "Define nombre, logotipo, paleta, tipografía y voz. Posicionamiento: percepción deseada en el segmento. Diseña ficha visual en Canva y verifica contraste, legibilidad y coherencia con la propuesta de valor.",
+        "Identidad corporativa",
+        "Marca|Identidad visual",
+        "Posicionamiento|Beneficio diferencial"
+      ],
+      [
+        "Estrategia comercial",
+        "Aplica 4P: producto, precio, plaza y promoción. Define objetivo de campaña, mensaje, canal, llamada a la acción y métrica. Diseña una pieza publicitaria sin promesas falsas.",
+        "Estrategia comercial",
+        "4P|Producto, precio, plaza, promoción",
+        "KPI|Contactos o conversión"
+      ],
+      [
+        "CRM en Odoo",
+        "Abre CRM si está disponible; crea oportunidades ficticias, asigna responsable y valor estimado, organiza etapas (nuevo, calificado, propuesta, ganado o perdido según configuración). Programa actividades internas de seguimiento, sin enviar mensajes reales.",
+        "CRM en Odoo",
+        "CRM|Embudo de oportunidades",
+        "Actividad|Seguimiento"
+      ],
+      [
+        "Mide la estrategia",
+        "Calcula tasa de conversión = clientes convertidos/oportunidades consideradas ×100 con un período y definición común. CAC = gasto de adquisición/clientes nuevos atribuibles. Si no hubo adquisiciones, no inventes un CAC; identifica supuestos.",
+        "Mide la estrategia",
+        "Conversión|Porcentaje",
+        "CAC|Costo por cliente"
+      ]
+    ],
+    "Identidad corporativa, campaña, embudo CRM e indicadores comerciales."
+  ],
+  [
+    "Tercer corte",
+    "Comercio electrónico, logística y medios de pago",
+    "https://www.odoo.com/documentation/19.0/es/",
+    "Odoo",
+    [
+      [
+        "Diseño de la tienda",
+        "Distingue sitio informativo y e-commerce: catálogo, carrito, pedido, pago y entrega. Dibuja navegación inicio → catálogo → producto → carrito. Define logística, cobertura, costos de envío, devoluciones y datos personales según el negocio.",
+        "Diseño de la tienda",
+        "Flujo|Catálogo → carrito → pedido",
+        "Logística|Entrega y posventa"
+      ],
+      [
+        "Sitio web y catálogo",
+        "Abre Sitio web/Comercio electrónico en Odoo; elige plantilla disponible y edita inicio. Vincula los productos ya registrados; añade fotos propias o autorizadas, descripción, precio, variantes y disponibilidad según corresponda. Comprueba vista móvil.",
+        "Sitio web y catálogo",
+        "Catálogo|Productos existentes",
+        "Diseño|Vista móvil"
+      ],
+      [
+        "Pedido y pago de prueba",
+        "Revisa ajustes de tienda, entrega y proveedores de pago; utiliza solo métodos manuales o de prueba si están disponibles. No introduzcas tarjetas, credenciales ni cobros reales. Haz un pedido ficticio en vista previa o entorno de práctica; verifica que aparezca en Ventas.",
+        "Pedido y pago de prueba",
+        "Carrito|Pedido ficticio",
+        "Pago|Prueba, sin dinero"
+      ],
+      [
+        "Integración y automatización",
+        "Comprueba pedido, estado de entrega y factura según política. Diseña un flujo disparador → condición → acción para avisar stock bajo o seguimiento de una oportunidad. Implementa una actividad interna o regla disponible y valida; si la edición no lo permite, documenta el flujo sin afirmar que está automatizado.",
+        "Integración y automatización",
+        "Disparador|Stock bajo",
+        "Acción|Aviso interno",
+        "@odoo"
+      ]
+    ],
+    "Tienda de prueba funcional, pedido trazable y flujo de automatización documentado."
+  ],
+  [
+    "Tercer corte",
+    "Financiación, valoración y escalabilidad",
     "https://sheets.google.com/",
-    "Google Sheets",
+    "Google Sheets + Odoo",
     [
       [
-        "Estado de resultados",
-        "Crea hoja Resultados. Ingresos =80*65000=5200000; costo de ventas =80*37000=2960000; contribución 2240000; fijos 1400000; utilidad operativa 840000. Margen operativo =840000/5200000=16,15%. No es utilidad neta después de impuestos.",
-        "Resultados",
-        "Ingresos|5.200.000",
-        "Costo|2.960.000",
-        "Utilidad operativa|840.000"
-      ],
-      [
-        "Flujo de caja",
-        "Importa flujo_operativo.csv. Saldo inicial 6.000.000; cobros 5.200.000; pagos 4.360.000; saldo final 6.840.000. Si se cobra solo 80%, saldo final 5.800.000 aunque utilidad no cambie. Escenario mensual separado del lote de prueba.",
-        "Caja",
-        "Saldo inicial|6.000.000",
-        "Cobros|5.200.000",
-        "Pagos|4.360.000",
-        "@cash"
-      ],
-      [
-        "Balance y liquidez",
-        "Ejemplo independiente de apertura: efectivo 3 millones, equipo 2 millones, inventario 1 millón; pasivos 0, patrimonio 6 millones. Activo = Pasivo + Patrimonio. Si recibe préstamo de 1 millón, aumenta efectivo y pasivo por igual. Liquidez corriente = activo corriente / pasivo corriente; si denominador cero, no aplica. No mezcles escenarios sin conciliación.",
-        "Balance",
-        "Activos|6.000.000",
-        "Pasivos|0",
-        "Patrimonio|6.000.000"
-      ]
-    ],
-    "Estado de resultados, flujo de caja y balance básico."
-  ],
-  [
-    "Finanzas y viabilidad",
-    "VAN, TIR, ROI y recuperación",
-    "https://sheets.google.com/",
-    "Google Sheets",
-    [
-      [
-        "Valor del dinero en el tiempo",
-        "Un peso futuro no vale igual que uno hoy. Modelo de proyecto separado: inversión inicial −6.000.000 y doce flujos mensuales netos de 840.000. Tasa de descuento 1% mensual, supuesto de aula. Importa inversion.csv. Mes 0 es desembolso, meses 1–12 son flujos futuros. No uses utilidad como flujo real sin ajustes; aquí suponemos cobros y pagos coincidentes.",
-        "Flujos",
-        "Mes 0|−6.000.000",
-        "Mes 1–12|840.000 por mes",
-        "Tasa|1% mensual",
-        "@investment"
-      ],
-      [
-        "Calcula VAN",
-        "En hoja Inversion, B2 contiene inversión negativa y B3:B14 flujos futuros. VAN =NPV(Supuestos!B7;B3:B14)+B2 (VNA en español). El flujo inicial se suma fuera de NPV porque ocurre hoy. VAN positivo indica valor por encima de tasa exigida dentro del escenario; negativo no alcanza dicha tasa. Cambia tasa y compara.",
-        "VAN",
-        "Flujos|Descontados",
-        "Inversión|Restada una vez",
-        "Interpretación|Valor presente neto",
-        "@investment",
-        "@van"
-      ],
-      [
-        "Calcula TIR y ROI",
-        "TIR =IRR(B2:B14) (TIR en español), tasa mensual que hace VAN cero. Compárala con 1% mensual, no con tasa anual. ROI simple del proyecto =(SUM(B3:B14)+B2)/ABS(B2)=68% acumulado en 12 meses, no tasa mensual. Recuperación simple =6000000/840000=7,14 meses bajo flujo constante. Distingue rentabilidad relativa y valor absoluto; prueba caída en flujos y tasas.",
-        "Indicadores",
-        "TIR|Tasa de equilibrio del VAN",
-        "ROI|68% acumulado",
-        "Payback|7,14 meses",
-        "@van"
-      ]
-    ],
-    "VAN, TIR, ROI y recuperación con sensibilidad e interpretación."
-  ],
-  [
-    "Finanzas y viabilidad",
-    "Financiación y plan de viabilidad",
-    "https://www.fondoemprender.com/",
-    "Fuentes de financiación",
-    [
-      [
-        "Fuentes",
-        "Compara capital propio, crédito, socios y programas públicos. Consulta Fondo Emprender, iNNpulsa y Bancóldex; registra condiciones vigentes, elegibilidad y fecha. No asumas subsidios garantizados ni solicites dinero real.",
-        "Financiación",
-        "Propia|Capital",
-        "Externa|Crédito o socios",
-        "Pública|Convocatorias",
+        "Fuentes de financiación",
+        "Compara capital propio, préstamo, inversionista, crowdfunding y convocatorias según costo, riesgo, control y requisitos. Consulta fuentes oficiales de apoyo empresarial; justifica monto, uso y plazo.",
+        "Fuentes de financiación",
+        "Capital|Propio, deuda o inversión",
         "@fund"
       ],
       [
-        "Compara alternativas",
-        "En Sheets crea tabla monto, tasa, plazo, cuotas, costo total y riesgos. Ejemplo académico: préstamo 2 millones, 12 meses, tasa 1,5% mensual; cuota =-PMT(0,015;12;2000000) (PAGO, según configuración). Distingue interés y amortización. No mezcles flujo del proyecto y flujo del accionista.",
-        "Crédito",
-        "Principal|2.000.000",
-        "Tasa|1,5% mensual",
-        "Plazo|12 meses"
+        "Valoración y participación",
+        "Para una inversión de $20 millones por 20 %, valoración post-money = 20/0,20 = $100 millones; pre-money = 100−20 = $80 millones. No confundir valor con ingresos ni con capital contable. Compara métodos de activos, múltiplos y flujos; declara supuestos.",
+        "Valoración y participación",
+        "Post-money|100 millones",
+        "Pre-money|80 millones"
       ],
       [
-        "Decisión de viabilidad",
-        "Integra mercado, operación, capacidad, resultados, caja, VAN y TIR. Evalúa escenarios y supuestos críticos. Si faltan datos, declara qué probar. Una cifra positiva no garantiza negocio viable.",
-        "Viabilidad",
-        "Mercado|Demanda",
-        "Operación|Capacidad",
-        "Finanzas|Flujos",
-        "Riesgos|Control"
+        "Proyecciones y retorno",
+        "En Sheets proyecta ventas, costos y flujos mensuales usando datos del ERP como base. Construye escenarios; calcula recuperación simple cuando proceda. VAN descuenta flujos e inversión inicial, TIR es la tasa que hace VAN = 0. Utiliza el laboratorio y explica límites.",
+        "Proyecciones y retorno",
+        "Proyección|Flujo mensual",
+        "@van"
+      ],
+      [
+        "Escalabilidad",
+        "Estima qué recursos y costos aumentan al duplicar demanda; identifica capacidad, costos marginales, riesgos y medidas. Relaciona el capital solicitado con objetivos cuantificables. Prepara propuesta de inversión con participación, uso de fondos y escenario.",
+        "Escalabilidad",
+        "Capital|Uso y metas",
+        "Escala|Capacidad y costos"
       ]
     ],
-    "Comparación de financiación y decisión sustentada."
+    "Proyección, valoración razonada, oferta de participación y plan de crecimiento."
   ],
   [
-    "Marca, impacto y sustentación",
-    "Marca y triple impacto",
-    "https://www.canva.com/",
-    "Canva Free",
+    "Tercer corte",
+    "Pitch empresarial y negociación",
+    "https://docs.google.com/",
+    "Google Docs + Odoo",
     [
       [
-        "Marca comercial",
-        "Recupera identidad y Golden Circle de Creatividad I. Ajusta catálogo y mensajes según segmento. En Canva usa únicamente elementos gratuitos. Prepara ficha del producto, precio hipotético y condiciones de entrega. No inventes certificaciones.",
-        "Marca",
-        "Identidad|Lo que comunica",
-        "Imagen|Percepción",
-        "@canva"
+        "Estructura del pitch",
+        "Prepara un argumento de 5 minutos: necesidad demostrada, segmento, solución innovadora, ventaja, modelo de negocio, evidencia de mercado, operación digital, finanzas, monto solicitado y porcentaje ofrecido. Pitch es una presentación persuasiva respaldada por datos, no solo diapositivas.",
+        "Estructura del pitch",
+        "Pitch|Problema → solución → evidencia → solicitud"
       ],
       [
-        "Indicadores de impacto",
-        "Define económico (margen y empleo proyectado), social (usuarios beneficiados) y ambiental (material por unidad, residuos). Cada indicador requiere unidad, línea base, meta, fuente y frecuencia. Diferencia resultado medido y estimado.",
-        "Triple impacto",
-        "Económico|Viabilidad",
-        "Social|Beneficio",
-        "Ambiental|Materiales"
+        "Argumentación financiera",
+        "Construye una ficha de cifras: inversión, precio, costo, margen bruto/operativo/neto, contribución, equilibrio, liquidez, ROI, flujo de caja y valoración pre/post-money. Cada integrante explica al menos una cifra, su fórmula y fuente. Distingue proyecciones de transacciones simuladas.",
+        "Argumentación financiera",
+        "Cifra|Fórmula + interpretación + fuente"
       ],
       [
-        "Plan de mejora",
-        "Relaciona indicadores con objetivos y DOFA. Diseña una campaña de tres piezas y un plan de reducción de residuos. Usa datos trazables, sin publicidad engañosa.",
-        "Seguimiento",
-        "Meta|Medible",
-        "Responsable|Equipo",
-        "Evidencia|Registro"
+        "Negociación y demostración",
+        "Ensaya preguntas de inversionistas: ¿por qué el cliente pagaría?, ¿cuánto cuesta adquirirlo?, ¿cuándo recuperan inversión?, ¿qué riesgo existe? Practica una contraoferta y calcula la dilución. Demuestra el recorrido de un pedido en Odoo con datos de prueba; no inventes resultados.",
+        "Negociación y demostración",
+        "Negociación|Monto, porcentaje, condiciones",
+        "Demo|Catálogo → pedido → informe"
+      ],
+      [
+        "Preparación de entrega",
+        "Consolida enlaces y evidencias de los tres cortes; revisa coherencia entre Canvas, presupuesto, registros, tienda y propuesta de inversión. Distribuye intervenciones, practica lenguaje técnico y prepara respuestas con fuentes. La sustentación se realiza en el encuentro 16, no en este taller.",
+        "Preparación de entrega",
+        "Entrega|Portafolio empresarial",
+        "Sustentación|Encuentro 16"
       ]
     ],
-    "Catálogo y campaña; matriz de impacto."
-  ],
-  [
-    "Marca, impacto y sustentación",
-    "Shark Tank y empresa en funcionamiento",
-    "https://www.canva.com/",
-    "Canva Free",
-    [
-      [
-        "Prepara el pitch",
-        "Presenta problema, producto, segmento, diferenciación, negocio, operación, indicadores y solicitud hipotética de inversión. En Canva crea presentación de seis páginas. Usa datos del modelo financiero, no promesas sin evidencia.",
-        "Pitch",
-        "Problema|Usuario",
-        "Solución|Producto",
-        "Finanzas|Viabilidad",
-        "@canva"
-      ],
-      [
-        "Demuestra la operación",
-        "Docente actúa como cliente; equipo registra pedido, comprueba stock, confirma salida y cobro. Gerente muestra datos en Baserow y explica efecto en Sheets tras exportación. Prueba pedido pendiente y stock insuficiente. No uses pagos reales ni datos personales.",
-        "Demostración",
-        "Cliente|Pedido",
-        "Administrador|Movimientos",
-        "Gerente|Indicadores",
-        "@cases",
-        "@sim"
-      ],
-      [
-        "Entrega final",
-        "Comparte aplicación demostrativa y acceso privado autorizado a datos, DER, hojas financieras, análisis legal y de mercado, evidencias de simulación y pitch. Explica qué es manual, qué es calculado y qué queda pendiente. Se evalúa funcionamiento, decisiones, coherencia y dominio del equipo.",
-        "Producto final",
-        "Web App|Enlace",
-        "Datos|DER y registros",
-        "Finanzas|Modelo",
-        "Evidencias|Pruebas"
-      ]
-    ],
-    "Aplicación web empresarial, modelo financiero, plan de negocio y sustentación."
+    "Portafolio final, pitch, ficha financiera y propuesta de inversión listos para la sustentación."
   ]
 ];
