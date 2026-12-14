@@ -509,4 +509,5 @@ $('navT').onclick=()=>{if(mobile()){const o=document.body.classList.toggle('navo
 $('face').onclick=()=>assist(true);$('asX').onclick=()=>{stop();assist(false)};$('scrim').onclick=()=>{assist(false);closeNav()};$('speak').onclick=()=>speak($('bub').textContent);$('stop').onclick=stop;$('askBtn').onclick=ask;$('asst').querySelectorAll('[data-question]').forEach(b=>b.onclick=()=>{$('q').value=b.dataset.question;ask()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){assist(false);closeNav();stop();}});
 $('asst').inert=true;$('face').setAttribute('aria-expanded','false');if(mobile())$('navT').setAttribute('aria-expanded','false');render();
 
-</script></body></html>
+</script><script defer src="../recursos-aplicados.js?v=20261213"></script>
+</body></html>
