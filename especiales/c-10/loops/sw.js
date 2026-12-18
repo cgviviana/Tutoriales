@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='loops-pwa-v23', CORE=VERSION+'-core', IMAGES=VERSION+'-images', PREFIX='loops-pwa-';
+const VERSION='loops-pwa-v24', CORE=VERSION+'-core', IMAGES=VERSION+'-images', PREFIX='loops-pwa-';
 const ROOT=new URL('./',self.location.href), ENTRY=new URL('index.html',ROOT).href;
 const FILES=['index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'].map(x=>new URL(x,ROOT).href);
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(CORE);await c.addAll(FILES.map(u=>new Request(u,{cache:'reload'})));await self.skipWaiting()})())});
@@ -10,3 +10,5 @@ async function navigate(req){const c=await caches.open(CORE);try{const res=await
 async function core(req){const c=await caches.open(CORE);try{const res=await fetch(req);if(res.ok){await c.put(req,res.clone());return res}throw Error('network')}catch(_){return await c.match(req)||new Response('',{status:503})}}
 async function picture(req){const c=await caches.open(IMAGES),saved=await c.match(req);if(saved)return saved;try{const res=await fetch(req);if(res.ok||res.type==='opaque'){await c.put(req,res.clone());const keys=await c.keys();for(const key of keys.slice(0,Math.max(0,keys.length-100)))await c.delete(key)}return res}catch(_){return new Response('',{status:503})}}
 self.addEventListener('fetch',e=>{const req=e.request;if(req.method!=='GET')return;const u=new URL(req.url);if(req.mode==='navigate'&&inScope(u)){e.respondWith(navigate(req));return}if(req.destination==='image'&&imageAllowed(u)){e.respondWith(picture(req));return}if(inScope(u)&&FILES.includes(u.href))e.respondWith(core(req))});
+
+self.addEventListener('notificationclick',e=>{if(e.notification.data?.type!=='loops-eye-open')return;e.notification.close();e.waitUntil((async()=>{const list=await self.clients.matchAll({type:'window',includeUncontrolled:true});const client=list.find(c=>inScope(new URL(c.url)));if(client){await client.focus();client.postMessage({type:'loops-eye-open'});return}await self.clients.openWindow(ENTRY+'#ojos')})())});
