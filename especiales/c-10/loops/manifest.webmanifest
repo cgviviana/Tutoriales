@@ -2,14 +2,14 @@
   "id": "./",
   "name": "Loops",
   "short_name": "Loops",
-  "description": "Mapa muscular, ejercicios y sesiones de entrenamiento",
+  "description": "Entrenamiento físico, visual y mental",
   "lang": "es-CO",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f4f6f8",
-  "theme_color": "#234b59",
+  "background_color": "#f1f4fb",
+  "theme_color": "#3f3b9d",
   "icons": [
     {
       "src": "./icon-192.png",
