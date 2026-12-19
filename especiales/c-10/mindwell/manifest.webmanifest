@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "Mindwell",
+  "short_name": "Mindwell",
+  "description": "Pausas visuales, respiración y práctica mental",
+  "lang": "es-CO",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6f7fc",
+  "theme_color": "#f6f7fc",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
