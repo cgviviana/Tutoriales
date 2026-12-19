@@ -1,6 +1,6 @@
 {
-  "name": "Mi Energía",
-  "short_name": "Mi Energía",
+  "name": "Energy Control",
+  "short_name": "Energy Control",
   "start_url": "/Tutoriales/mi-energia/index.html",
   "scope": "/Tutoriales/mi-energia/",
   "display": "standalone",
