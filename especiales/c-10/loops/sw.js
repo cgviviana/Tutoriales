@@ -1,7 +1,7 @@
 'use strict';
-const VERSION='loops-pwa-v40', CORE=VERSION+'-core', IMAGES=VERSION+'-images', PREFIX='loops-pwa-';
+const VERSION='loops-pwa-v41', CORE=VERSION+'-core', IMAGES=VERSION+'-images', PREFIX='loops-pwa-';
 const ROOT=new URL('./',self.location.href), ENTRY=new URL('index.html',ROOT).href;
-const FILES=['index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png','home-areas-v40.webp'].map(x=>new URL(x,ROOT).href);
+const FILES=['index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png','atlas-face-v41.webp','atlas-body-v41.webp'].map(x=>new URL(x,ROOT).href);
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(CORE);await c.addAll(FILES.map(u=>new Request(u,{cache:'reload'})));await self.skipWaiting()})())});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(PREFIX)&&![CORE,IMAGES].includes(k))await caches.delete(k);await self.clients.claim()})())});
 const inScope=u=>u.origin===ROOT.origin&&u.pathname.startsWith(ROOT.pathname);
