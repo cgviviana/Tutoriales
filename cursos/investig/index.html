@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}@media(min-width:1700px){main{zoom:1.12}}@media(min-width:2200px){main{zoom:1.3}}
 .kase .ah .num,.kase.g .ah .num{background:none;padding:0;border-radius:50%;width:38px;height:38px;overflow:hidden}.kase .ah .num svg{width:100%;height:100%;display:block}
-</style><script src="./ecuaciones-widget.js?v=1"></script></head><body>
+</style><script src="./ecuaciones-widget.js?v=1"></script><script src="./rigor-datos.js?v=1"></script></head><body>
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Investigar desde cero</title>
@@ -1528,6 +1528,8 @@ addS('Cada prueba, paso a paso','Antes de cualquier prueba: los conceptos que se
 addS('Cada prueba, paso a paso','Correlación de Spearman',[{h:'Muchas pruebas a la vez: la corrección de Holm',b:`<p>Cada prueba con α = 0,05 tiene un 5 % de riesgo de dar un falso positivo. Si haces muchas, ese riesgo se acumula. La corrección de Holm lo controla y pierde menos potencia que la de Bonferroni (Bender y Lange, 2001).</p>`+route(['Ordena los m valores p de menor a mayor','Compara el primero con 0,05 ÷ m; el segundo, con 0,05 ÷ (m − 1); y así sucesivamente','Detente en el primer p que supere su límite: ese y los siguientes no son significativos'])+`<p>La matriz de correlaciones de Jamovi (Regression → Correlation Matrix) da los p sin ajustar: cópialos a Excel y aplica los tres pasos. En los post hoc del ANOVA, Jamovi sí trae la corrección.</p>`+eg('SICADI','Joe correlaciona las cuatro dimensiones de la AMCA con las cuatro del DWBQ: 16 correlaciones. Aplica Holm y lo declara en el método.')}]);
 addS('Análisis cuantitativo de principio a fin',null,[{h:'Que otro pueda repetir tu análisis',b:route(['Antes de recoger datos, escribe el plan de análisis: hipótesis, pruebas, criterios de exclusión y corrección por comparaciones múltiples. Regístralo en OSF: así separas lo que confirmas de lo que exploras (Nosek et al., 2018)','Guarda el archivo .omv de Jamovi: conserva los datos, las transformaciones y cada análisis','Activa el modo sintaxis (menú ⋮ arriba a la derecha → Syntax mode): Jamovi muestra el código R de cada análisis. Cópialo en un archivo y súbelo con la base anonimizada'])+eg('SICADI','George sube a Zenodo la base anonimizada, el libro de códigos y el código R del análisis.')}]);
 
+window.InvestigRigor?.addContent({addS,addQ,tb,eg});
+
 /* ---------- quiz feedback: why the right answer is right, and why each pair matches ---------- */
 const QF={
 '¿Qué es investigar?':[
@@ -1931,6 +1933,7 @@ const scene=(k='books',lv=0)=>{
 
 /* ---------- widgets ---------- */
 const W={};
+window.InvestigRigor?.addWidgets(W);
 const norm=(x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s))/(s*Math.sqrt(2*Math.PI));
 const f1=x=>x.toFixed(1).replace('.',',');const f2=x=>x.toFixed(2).replace('.',',');
 W.gauss=el=>{el.innerHTML=`<p>Ejemplo: el promedio académico de los estudiantes, de 0 a 5. Mueve la media y la desviación estándar y mira qué parte de los estudiantes queda en cada franja.</p>
@@ -3123,6 +3126,7 @@ W.jurado=el=>{
 }
 
 /* ---------- topics: split each subtopic into info, cases, examples and simulators ---------- */
+window.InvestigRigor?.addGlossary(GL);
 const T=M.map((m,ti)=>{const o={m,ti,info:[],casos:[],ej:[],sims:[],map:{}};
  m.s.forEach((s,k)=>{
   if(s.w){o.sims.push({k,h:s.h,w:s.w});o.map[k]=['sim',o.sims.length-1];return}
