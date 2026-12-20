@@ -125,3 +125,132 @@
     )
   };
 })();
+
+/* Procedimiento práctico de consistencia y fiabilidad. */
+(function(){
+  const R=window.InvestigRigor;
+  const originalContent=R.addContent,originalWidgets=R.addWidgets,originalGlossary=R.addGlossary;
+  const source=(url,title)=>'<p><small>Fuente: <a href="'+url+'" target="_blank" rel="noopener noreferrer">'+title+'</a>.</small></p>';
+  const refs={
+    jamovi:'https://jamovi.readthedocs.io/es/latest/jmv/jmv_reliability/',
+    alpha:'https://pmc.ncbi.nlm.nih.gov/articles/PMC4205511/',
+    uva:'https://library.virginia.edu/data/articles/using-and-interpreting-cronbachs-alpha',
+    dq:'https://www.who.int/publications/i/item/9789240047389'
+  };
+  const q=(sh,question,answer,other,why)=>({q:question,ops:[[answer,''],...other],ok:0,pista:'Revisa la definición y los pasos del análisis.',por:why,sh});
+  R.addContent=c=>{
+    originalContent(c);
+    const {addS,addQ,tb,eg}=c;
+    const s=(h,b)=>({h,b});
+    addS('Técnicas, instrumentos y ética','Confiabilidad con alfa de Cronbach',[
+      s('Alfa global, alfa por dimensión y consistencia interna',
+        '<p>El alfa de Cronbach estima la consistencia de las puntuaciones obtenidas al combinar varios ítems. No equivale a validez del instrumento, ni demuestra que todos los ítems midan una única dimensión. Puede ser negativo si predominan covarianzas negativas; en ese caso hay que investigar la codificación y la estructura de la escala.</p>'+
+        tb(['Nivel de evaluación','Qué debes calcular'],[['Escala completa','α de los ítems que integran un puntaje global, si tiene justificación teórica y evidencia de estructura compatible.'],['Dimensión o subescala','α y, cuando sea pertinente, ω de McDonald por cada dimensión.'],['Cada ítem','Correlación ítem-resto corregida, α de la escala sin ese ítem, distribución de respuestas, media, desviación y datos faltantes.']])+
+        '<p><b>Fórmula:</b> α = k/(k − 1) × (1 − Σ varianzas de los ítems / varianza del puntaje total), donde k es el número de ítems. Una escala con un solo ítem o con puntaje total constante no permite calcularlo mediante esta fórmula.</p>'+
+        '<p>Un α cercano o superior a 0,70 suele usarse como referencia inicial, no como regla universal. Depende del propósito de la medida, el número de ítems y la muestra. Examina la dimensionalidad; el alfa como estimador de fiabilidad exige supuestos (aproximadamente tau-equivalencia y errores no correlacionados). Considera omega con un modelo adecuado si las cargas son diferentes. Reporta el tamaño muestral y un intervalo de confianza cuando sea posible.</p>'+
+        source(refs.alpha,'Tavakol y Dennick (2011), Making sense of Cronbach’s alpha')+
+        source(refs.uva,'Universidad de Virginia: uso e interpretación del alfa'))
+    ]);
+    addQ('Técnicas, instrumentos y ética',[q('Alfa global, alfa por dimensión y consistencia interna','Una escala tiene dos dimensiones teóricamente distintas y un alfa global de 0,88. ¿Qué debes hacer?','Evaluar la estructura y calcular la fiabilidad de cada dimensión; interpretar el total solo si está justificado.',[['Concluir que es unidimensional','El alfa no demuestra unidimensionalidad.'],['Afirmar que todos los ítems son válidos','La consistencia interna no sustituye la evidencia de validez.'],['Excluir automáticamente la dimensión de menor alfa','Revisa contenido, estructura y finalidad.']],'El alfa global puede ocultar diferencias por dimensión.')]);
+    addS('Construir tu propio instrumento','Análisis de ítems: qué pregunta sirve y cuál no',[
+      s('Paso a paso: preparar la base y calcular el alfa en Jamovi',
+        '<ol><li><b>Construye la matriz:</b> una fila por participante y una columna por ítem (I1, I2…). Conserva el ID en columna aparte. Identifica las dimensiones en el libro de códigos.</li><li><b>Revisa los datos:</b> asigna el nivel de medición según corresponda, comprueba valores permitidos, faltantes, ítems sin variación y duplicados. Define el tratamiento de datos faltantes; no uses 0 para ausencia si 0 no pertenece a la escala.</li><li><b>Invierte los ítems redactados en sentido contrario</b> antes del cálculo. Por ejemplo, en Likert de 1 a 5: nuevo valor = 6 − valor original. Conserva la columna original. No inviertas un ítem solo porque su correlación sea negativa: primero comprueba su redacción y el protocolo.</li><li>Abre el CSV o XLSX en <a href="https://www.jamovi.org/" target="_blank" rel="noopener noreferrer">Jamovi</a> (gratuito). En <b>Analyses → Factor → Reliability Analysis</b> selecciona los ítems de la escala o de la dimensión, no el ID ni el puntaje total.</li><li>En <b>Scale Statistics</b>, marca Cronbach’s α, y McDonald’s ω si corresponde. En <b>Item Statistics</b>, marca <i>Item-rest correlation</i>, <i>Cronbach’s α (if item dropped)</i>, media y desviación estándar. Revisa el gráfico de correlaciones si está disponible.</li><li>Si no recodificaste previamente, usa la opción de ítems invertidos (Reverse Scaled Items) según el programa. <b>No recodifiques dos veces.</b></li><li>Repite el análisis para cada dimensión y conserva la tabla de resultados antes y después de cualquier decisión. Documenta n válido, ítems, datos faltantes, versión y criterio de revisión.</li></ol>'+
+        '<p>SPSS ofrece una ruta equivalente: Analizar → Escala → Análisis de fiabilidad → modelo Alfa → Estadísticos → elemento, escala y escala si se elimina el elemento.</p>'+
+        source(refs.jamovi,'Documentación de Jamovi: Reliability Analysis')),
+      s('Cómo interpretar la tabla de comportamiento de cada ítem',
+        '<p>Un ítem no tiene su propio alfa de Cronbach aislado. La columna habitual «alfa si se elimina el ítem» corresponde a <b>la escala restante</b>. El laboratorio siguiente calcula ambas métricas con la misma muestra para que sean comparables.</p>'+
+        tb(['Estadístico por ítem','Qué hacer con el resultado'],[['Correlación ítem-resto','Correlaciona el ítem con la suma de los demás, sin incluirse a sí mismo. Menor de 0,30 o negativo: señal orientativa para revisar redacción, recodificación, contenido y estructura.'],['Alfa sin el ítem','Compara con α original calculado en las mismas personas. Un aumento notable genera una pregunta, no una orden de eliminar.'],['Desviación estándar y distribución','Una dispersión muy baja o respuestas concentradas en una sola categoría pueden indicar poca discriminación; estudia también efectos techo/suelo.'],['Datos faltantes','Observa cuántos no contestaron y si se concentran en un grupo o ítem.'],['Correlaciones y factorial','Correlaciones muy altas entre ítems pueden sugerir redundancia; revisa cargas y posibles dimensiones.']])+
+        eg('Ejemplo de lectura','<p>Supón un alfa de 0,72 para una dimensión. Un ítem tiene correlación ítem-resto = −0,42 y al retirarlo el alfa sería 0,86. Primero confirma que fue recodificado correctamente y revisa su contenido. Si se cambió la pregunta, aplica otro piloto. Conserva la cobertura del constructo y no selecciones preguntas solo por maximizar α.</p>')+
+        '<p>La correlación ítem-resto y el índice de dificultad para respuestas correctas/incorrectas pertenecen al análisis clásico de ítems; no confundas dificultad de una prueba de conocimientos con satisfacción en una escala Likert.</p>'+
+        source(refs.alpha,'Tavakol y Dennick: interpretación del alfa')),
+      s('Cómo calcularlo en Excel o Google Sheets',
+        '<p>Para una dimensión de cuatro ítems en B:E y respuestas de las filas 2 a 25 (sin faltantes en este ejemplo):</p>'+
+        tb(['Paso','Fórmula / acción'],[['Invertir, si el ítem D es inverso','=6-D2 en una columna nueva; sustituye D por el ítem recodificado en el análisis.'],['Puntaje total (F2)','=SUMA(B2:E2). Copia hasta F25. Trabaja sobre los ítems ya codificados en la misma dirección.'],['Alfa global de estos 4 ítems','=4/3*(1-(VAR.S(B2:B25)+VAR.S(C2:C25)+VAR.S(D2:D25)+VAR.S(E2:E25))/VAR.S(F2:F25))'],['Total sin I1 (G2)','=F2-B2. Copia hasta G25.'],['Correlación ítem-resto de I1','=COEF.DE.CORREL(B2:B25;G2:G25)'],['Alfa sin I1','=3/2*(1-(VAR.S(C2:C25)+VAR.S(D2:D25)+VAR.S(E2:E25))/VAR.S(G2:G25))']])+
+        '<p>Repite las dos últimas operaciones para cada ítem. En inglés las funciones se llaman SUM, VAR.S y CORREL. El separador depende de la configuración regional. Asegúrate de usar los mismos casos completos para la escala y todos sus escenarios de eliminación. Para otras estrategias de faltantes, consulta el método de estimación.</p>'),
+      {h:'Laboratorio: alfa global y diagnóstico de ítems',w:'alphaRigor'},
+      s('Cómo reportar la revisión de fiabilidad',
+        '<p>En metodología informa la estructura de la escala, opciones de respuesta, recodificación, muestra (piloto y/o aplicación), software y criterios. En resultados presenta α por escala y por dimensión que tenga sentido interpretar, junto con n, número de ítems, omega si procede, intervalos cuando se estimen y una tabla de diagnóstico individual. No confundas las estadísticas con una prueba de validez ni omitas decisiones sobre ítems.</p>'+
+        eg('Modelo de redacción','<p>«Se estimó la consistencia interna de cada dimensión mediante α de Cronbach. Se revisaron las correlaciones ítem-resto y el cambio de α al retirar cada pregunta; las decisiones se contrastaron con la evidencia de contenido y estructura. Los ítems revisados se sometieron a una nueva prueba piloto». Agrega aquí tus resultados reales, n, versión de la escala y procedimiento ante faltantes.</p>'))
+    ]);
+    addQ('Construir tu propio instrumento',[
+      q('Cómo interpretar la tabla de comportamiento de cada ítem','Si la correlación ítem-resto es negativa y el alfa sube al excluir ese ítem, ¿cuál es el primer paso?','Revisar la codificación y el contenido del ítem antes de tomar una decisión.',[['Eliminarlo inmediatamente','El aumento de alfa no basta para decidir.'],['Invertirlo siempre','Solo se invierte si está definido en el sentido opuesto.'],['Calcular el alfa del ítem solo','Un alfa requiere varios ítems.']],'La estadística señala un problema potencial y exige revisión metodológica.'),
+      q('Cómo calcularlo en Excel o Google Sheets','¿Cómo obtienes la correlación ítem-resto corregida de I1?','Correlacionando I1 con la suma de todos los demás ítems de su escala.',[['Correlacionando I1 con el total que lo incluye','Esto infla artificialmente la relación.'],['Promediando las respuestas de I1','No calcula correlación.'],['Correlacionando I1 con su propio cuadrado','No evalúa el resto de la escala.']],'El total corregido excluye el propio ítem.'),
+      q('Paso a paso: preparar la base y calcular el alfa en Jamovi','En una escala de 1 a 5, ¿cómo recodificas un ítem inverso que tiene respuesta 2?','4, aplicando 6 − 2.',[['2, dejando el mismo valor','El sentido de la puntuación no cambiaría.'],['−2','La escala quedaría fuera de rango.'],['3','La fórmula es 6 menos la respuesta.']],'La transformación conserva el rango e invierte el sentido.')
+    ]);
+    addS('Análisis cuantitativo de principio a fin','Limpiar y preparar la base',[
+      s('Consistencia interna de los datos: reglas de validación',
+        '<p>La consistencia lógica comprueba que no existan contradicciones entre valores que deberían guardar una relación. Es diferente de la consistencia psicométrica de un conjunto de ítems. No se calcula con alfa de Cronbach.</p>'+
+        tb(['Regla','Ejemplo de verificación','Acción'],[['Dominio','El ítem debe tener un valor de 1 a 5.','Marcar valores fuera de rango; verificar fuente.'],['Integridad entre variables','Una fecha de cierre no puede preceder a la fecha de apertura.','Revisar ambas fechas; no corregir por intuición.'],['Coherencia de partes y totales','Aprobados + no aprobados = matriculados evaluados, si son categorías exhaustivas y excluyentes.','Conciliar las categorías y el denominador.'],['Identificadores','Un registro de estudiante no debe repetirse para el mismo evento si es único por diseño.','Verificar duplicados con clave compuesta.'],['Coherencia temporal','Dos períodos deben utilizar criterios y fechas equivalentes.','Comparar fichas técnicas, cortes y series.'],['Coherencia entre fuentes','El conteo agregado debe corresponder a los registros elegibles de origen.','Reproducir filtros y conciliación.']])+
+        '<p><b>Cómo hacerlo en Excel:</b> si B2 es apertura y C2 cierre, revisa con <code>=SI(O(B2="";C2="");"FALTANTE";SI(C2&lt;B2;"REVISAR";"OK"))</code>. Si D2 y E2 son categorías y F2 el total, usa <code>=SI(SUMA(D2:E2)=F2;"OK";"REVISAR")</code> después de verificar que no falten valores. Filtra las alertas y contrástalas con la fuente original.</p>'+
+        '<p>Crea una bitácora con ID, regla, valor original, evidencia, acción, responsable y fecha. Conserva la base original y una versión depurada. Las alertas no implican fraude o error automáticamente: documenta las excepciones reales.</p>'+
+        source(refs.dq,'OMS: metodología de revisión de la calidad de datos'))
+    ]);
+    addQ('Análisis cuantitativo de principio a fin',[q('Consistencia interna de los datos: reglas de validación','Una fila tiene fecha de cierre anterior a la apertura. ¿Qué debes hacer?','Marcar la inconsistencia y contrastarla con la fuente antes de modificarla.',[['Calcular el alfa de Cronbach para detectar el error','El alfa estudia consistencia psicométrica de puntuaciones.'],['Cambiar la fecha para que coincida','No debes inventar valores.'],['Eliminar todas las filas de ese mes','No es una decisión justificada.']],'Las reglas de validación detectan contradicciones; la revisión de fuente confirma el dato.')]);
+  };
+  const mean=a=>a.reduce((p,n)=>p+n,0)/a.length;
+  const vari=a=>a.length<2?NaN:a.reduce((p,n)=>p+(n-mean(a))**2,0)/(a.length-1);
+  const corr=(a,b)=>{const da=vari(a),db=vari(b);return da>0&&db>0?a.reduce((p,n,i)=>p+(n-mean(a))*(b[i]-mean(b)),0)/(a.length-1)/Math.sqrt(da*db):NaN};
+  const sum=a=>a.reduce((p,n)=>p+n,0);
+  const alpha=(rows,cols)=>{
+    if(rows.length<2||cols.length<2)return NaN;
+    const total=rows.map(r=>sum(cols.map(i=>r[i]))),v=vari(total);if(!(v>0))return NaN;
+    return cols.length/(cols.length-1)*(1-sum(cols.map(i=>vari(rows.map(r=>r[i]))))/v);
+  };
+  const fixed=x=>Number.isFinite(x)?x.toLocaleString('es-CO',{minimumFractionDigits:3,maximumFractionDigits:3}):'—';
+  const clamp=n=>Math.max(1,Math.min(5,n));
+  const example=Array.from({length:24},(_,i)=>{
+    const a=(i*7%5)+1,b=((i*11+Math.floor(i/4))%5)+1;
+    const noise=(n,j)=>clamp(n+((i*(j+3)+j)%5===0?1:(i*(j+1)+j)%7===0?-1:0));
+    return [noise(a,1),noise(a,2),6-noise(a,3),((i*13+Math.floor(i/3))%5)+1,noise(b,4),noise(b,5),noise(b,6),noise(b,7)];
+  });
+  const csv=()=>['I1;I2;I3;I4;I5;I6;I7;I8',...example.map(r=>r.join(';'))].join('\n');
+  R.addWidgets=W=>{
+    originalWidgets(W);
+    W.alphaRigor=el=>{
+      el.innerHTML='<p>Calcula el alfa y revisa cada pregunta con respuestas Likert de 1 a 5. Usa la base de práctica (24 participantes simulados) o pega tus datos sin identificadores.</p>'+
+        '<div class="field"><label>Base de datos (encabezados I1 a I8)</label><textarea rows="7" style="width:100%;font:inherit;font-family:monospace;box-sizing:border-box" data-csv aria-label="Matriz de respuestas"></textarea><p><small>Una fila por participante, separada por punto y coma, coma o tabulación. Las celdas vacías o NA se tratan como faltantes. No introduzcas nombres ni datos identificables.</small></p></div>'+
+        '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-reset>Usar ejemplo</button><button class="btn" data-download>Descargar ejemplo CSV</button></div>'+
+        '<div class="field"><label>Escala a evaluar</label><select data-scale style="max-width:100%;font:inherit"><option value="a">Dimensión A · I1–I4</option><option value="b">Dimensión B · I5–I8</option><option value="all">Escala completa · I1–I8</option></select></div>'+
+        '<p><label><input type="checkbox" data-invert> Recodificar I3 (ítem inverso, solo si corresponde)</label></p>'+
+        '<p><label><input type="checkbox" data-drop> Explorar la exclusión de I4</label></p>'+
+        '<button class="btn" data-calc>Calcular confiabilidad</button><div data-res aria-live="polite" style="margin-top:12px"></div>';
+      const get=x=>el.querySelector('[data-'+x+']'),area=get('csv');
+      const parse=()=>{
+        const lines=area.value.trim().split(/\r?\n/).filter(x=>x.trim());if(lines.length<3)throw Error('Se requieren encabezados y al menos dos filas de respuestas.');
+        const separator=lines[0].includes(';')?';':lines[0].includes('\t')?'\t':',';
+        const headers=lines.shift().split(separator).map(s=>s.trim().toUpperCase());
+        if(headers.length!==8||headers.some((h,i)=>h!=='I'+(i+1)))throw Error('Los encabezados deben ser I1 a I8, en ese orden. Usa el ejemplo como plantilla.');
+        return lines.map((line,j)=>{const x=line.split(separator);if(x.length!==8)throw Error('La fila '+(j+2)+' no tiene ocho campos.');return x.map((v,k)=>{const z=v.trim();if(z===''||z.toUpperCase()==='NA')return null;const n=Number(z);if(!Number.isInteger(n)||n<1||n>5)throw Error('Revisa la fila '+(j+2)+', I'+(k+1)+': se admiten enteros de 1 a 5 o faltantes.');return n;})});
+      };
+      const run=()=>{
+        try{
+          let data=parse();if(get('invert').checked)data=data.map(r=>r.map((n,i)=>i===2&&n!==null?6-n:n));
+          let cols=get('scale').value==='a'?[0,1,2,3]:get('scale').value==='b'?[4,5,6,7]:[0,1,2,3,4,5,6,7];
+          const complete=data.filter(r=>cols.every(i=>r[i]!==null)),original=alpha(complete,cols);if(get('drop').checked)cols=cols.filter(i=>i!==3);
+          // Keep the same complete cases when comparing removal, including every hypothetical removal.
+          if(complete.length<2)throw Error('No hay suficientes casos completos para los ítems seleccionados.');
+          const a=alpha(complete,cols);
+          const rows=cols.map(i=>{const others=cols.filter(j=>j!==i),item=complete.map(r=>r[i]),rest=complete.map(r=>sum(others.map(j=>r[j]))),r=corr(item,rest),del=alpha(complete,others),miss=data.filter(r=>r[i]===null).length,dist=[1,2,3,4,5].map(v=>item.filter(x=>x===v).length);
+            return '<tr><th scope="row">I'+(i+1)+'</th><td>'+fixed(mean(item))+'</td><td>'+fixed(Math.sqrt(vari(item)))+'</td><td>'+fixed(r)+'</td><td>'+fixed(del)+'</td><td>'+miss+'</td><td>'+dist.join(' / ')+'</td><td>'+(Number.isFinite(r)?r<0?'Revisar sentido/codificación':r<0.30?'Revisar relación con la escala':'Sin alerta por este criterio':'Sin variación o no calculable')+'</td></tr>';
+          }).join('');
+          get('res').innerHTML='<div class="read"><p><b>Alfa de Cronbach:</b> '+fixed(a)+' · <b>Casos completos:</b> '+complete.length+' de '+data.length+' · <b>Ítems:</b> '+cols.length+'</p>'+
+            (get('drop').checked?'<p>Alfa de referencia antes de explorar la exclusión: '+fixed(original)+'. Se conserva el mismo conjunto de participantes.</p>':'')+
+            '<p><small>Para la escala total, interpreta el alfa solo cuando exista justificación de un puntaje global. No hay un umbral universal.</small></p></div>'+
+            '<div style="overflow-x:auto"><table style="width:100%;font:inherit;border-collapse:collapse"><thead><tr><th>Ítem</th><th>Media</th><th>DE</th><th>r ítem-resto</th><th>α sin ítem</th><th>Faltantes</th><th>Frecuencia 1/2/3/4/5</th><th>Revisión orientativa</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+            '<p><small>Las métricas y frecuencias de respuesta usan los mismos casos completos; faltantes se cuentan en toda la matriz. DE y alfa usan varianza muestral. Un guion significa que el estimador no se puede calcular. La alerta de r menor que 0,30 es orientativa; revisa teoría, validez de contenido, dimensionalidad y datos antes de retirar un ítem. Esta práctica calcula alfa clásico; utiliza Jamovi u otro software estadístico para omega e intervalos.</small></p>'+
+            '<p><b>Ejercicio:</b> calcula A sin invertir I3, vuelve a calcular invirtiéndolo, y explora I4. Compara ambos resultados con B y explica qué cambia y por qué. No elijas la versión únicamente por el valor de alfa.</p>';
+        }catch(e){get('res').textContent=e.message;}
+      };
+      area.value=csv();get('reset').onclick=()=>{area.value=csv();get('scale').value='a';get('invert').checked=false;get('drop').checked=false;run()};
+      get('calc').onclick=run;['scale','invert','drop'].forEach(x=>get(x).onchange=run);
+      get('download').onclick=()=>{const url=URL.createObjectURL(new Blob(['\ufeff'+csv()],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='practica-alfa-cronbach.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+      run();
+    };
+  };
+  R.addGlossary=GL=>{originalGlossary(GL);GL.push(
+    [1,'Correlación ítem-resto corregida','Correlación de un ítem con el puntaje de su escala excluyendo el propio ítem.'],
+    [1,'Alfa si se elimina el ítem','Alfa estimado para los ítems restantes, con los casos comparables. No es un alfa individual.'],
+    [1,'Ítem inverso','Pregunta cuya puntuación original sigue una dirección opuesta a la del constructo; requiere recodificación según el diseño.'],
+    [1,'Consistencia lógica de datos','Coherencia entre valores relacionados según reglas de dominio, integridad, temporalidad o agregación.']
+  )};
+})();
