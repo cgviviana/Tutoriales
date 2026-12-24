@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#182554">
+<title>DataQuest · Aventuras con datos</title>
+<style>
+:root{--navy:#182554;--ink:#24304b;--muted:#63708c;--purple:#693ec7;--lavender:#eee8ff;--green:#177947;--mint:#e4f7ec;--red:#ad3d45;--rose:#fff0ee;--gold:#f2b536;--paper:#fffdf8;--line:#e2e6ef;--shadow:0 12px 36px #17255215}
+*{box-sizing:border-box}
+html{min-height:100%;background:#f3f5fc}
+body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);line-height:1.5;background:radial-gradient(ellipse at 2% 12%,#e8ddff 0,transparent 36%),radial-gradient(ellipse at 100% 45%,#dcefe8 0,transparent 32%),#f3f5fc;min-height:100dvh}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #ca9324;outline-offset:4px}
+button:disabled{cursor:default}
+header{background:var(--navy);color:white;padding:15px max(18px,calc((100% - 960px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap;font-weight:900;font-size:1.15rem;letter-spacing:-.025em}
+.logo{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#ad95ff;color:#182554;font-size:1.2rem}
+.score{display:flex;align-items:center;gap:7px;color:#fff0b7;font-size:.94rem;font-weight:800;white-space:nowrap}
+main{max-width:960px;margin:0 auto;padding:24px 18px 38px}
+.hero{background:var(--navy);border-radius:26px;padding:34px;position:relative;overflow:hidden;color:white;box-shadow:var(--shadow)}
+.hero .copy{position:relative;z-index:1;max-width:600px}
+.hero h1{font-size:clamp(2.15rem,6.5vw,3.9rem);line-height:1.05;letter-spacing:-.055em;margin:14px 0}
+.hero p{max-width:505px;color:#e7e7ff;font-size:1.08rem;margin:0 0 24px}
+.hero .eyebrow{font-weight:750;color:#ffd16a;font-size:.89rem}
+.hero-art{display:grid;place-items:center;position:absolute;right:25px;bottom:30px;width:180px;height:150px;background:#7a56d8;border-radius:36px;transform:rotate(9deg);font-size:77px;box-shadow:12px 15px 0 #344271}
+.primary,.secondary{border:0;border-radius:14px;font-weight:800;min-height:52px;padding:13px 22px;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.primary{background:var(--purple);color:white;box-shadow:0 4px 0 #4f2a99}
+.primary:hover:not(:disabled){background:#5933ad}
+.primary:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #4f2a99}
+.hero .primary{background:#ffd16a;color:#222247;box-shadow:0 4px 0 #bc8b28}
+.hero .primary:hover{background:#ffe49f}
+.secondary{background:white;color:var(--navy);border:1px solid var(--line)}
+.missions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.mission{background:white;border-radius:18px;border:1px solid var(--line);padding:18px;display:flex;align-items:center;gap:13px}
+.mission .emoji{font-size:27px;width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;background:var(--lavender)}
+.mission strong{display:block;font-size:1rem}
+.mission small{color:var(--muted)}
+.progress-card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:16px 20px;margin-bottom:16px}
+.progress-top{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.9rem;font-weight:650;margin-bottom:10px}
+.track{background:#e7e7f3;border-radius:50px;height:12px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,#7b54db,#a98cf5);border-radius:50px;width:0%;transition:width .3s}
+.stages{display:flex;gap:8px;margin-top:13px}
+.stage{flex:1;height:8px;border-radius:8px;background:#eeeef5}
+.stage.active{background:#a98cf5}
+.stage.done{background:#42a877}
+.quiz-card{background:white;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:clamp(19px,4vw,35px)}
+.level{display:flex;align-items:center;gap:8px;color:var(--purple);font-weight:800;font-size:.92rem;margin-bottom:10px}
+h2{font-size:clamp(1.35rem,3.7vw,2rem);letter-spacing:-.035em;line-height:1.25;margin:0 0 18px}
+.prompt{font-size:.92rem;color:var(--muted);margin:0 0 12px}
+.options{display:grid;gap:10px}
+.option{border:2px solid #e5e7f0;border-radius:15px;background:#fff;padding:14px 15px;display:flex;align-items:center;gap:12px;color:var(--ink);text-align:left;min-height:64px;font-weight:650;line-height:1.35}
+.option:hover:not(:disabled){border-color:#8d67e7;background:#faf8ff}
+.option .letter{width:35px;height:35px;flex:0 0 35px;border-radius:10px;background:#f0edf9;color:#6245a5;display:grid;place-items:center;font-weight:800}
+.option .answer-text{flex:1}
+.option.correct{border-color:#29915d;background:var(--mint);color:#175d3b}
+.option.correct .letter{background:#248650;color:white}
+.option.wrong{border-color:#d77d7d;background:var(--rose);color:#92333c}
+.option.wrong .letter{background:#b6484e;color:white}
+.option:not(.correct):not(.wrong):disabled{opacity:.74}
+.feedback{border-radius:16px;margin-top:20px;padding:18px;border:1px solid #c6e8d3;background:#effaf3}
+.feedback.incorrect{background:#fff7e5;border-color:#f4d99c}
+.feedback strong{display:block;font-size:1.08rem;margin-bottom:5px}
+.feedback p{margin:0}
+.actions{display:flex;justify-content:flex-end;margin-top:17px;gap:10px;flex-wrap:wrap}
+[hidden]{display:none!important}
+.result{background:white;border-radius:24px;border:1px solid var(--line);box-shadow:var(--shadow);padding:28px;text-align:center}
+.result h1{font-size:clamp(1.7rem,4.5vw,2.8rem);letter-spacing:-.045em;margin:10px 0}
+.trophy{font-size:64px}
+.bigscore{font-size:clamp(2rem,7vw,3.6rem);line-height:1.12;color:var(--purple);font-weight:900;margin-top:16px}
+.bigscore span{font-size:1.15rem;color:var(--muted);font-weight:650}
+.result p{margin:10px 0;color:var(--muted)}
+.breakdown{display:grid;gap:10px;text-align:left;max-width:560px;margin:22px auto}
+.breakdown-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 15px;background:#f5f3fc;border-radius:12px;font-weight:700}
+.breakdown-item .points{white-space:nowrap;color:var(--purple)}
+.result .actions{justify-content:center}
+.review-banner{margin:0 0 12px;padding:12px 16px;border-radius:12px;background:#fff1d0;color:#755326;font-weight:700}
+footer a{color:#693ec7;font-weight:750;display:inline-block;margin-bottom:8px}footer{text-align:center;color:#778097;font-size:.83rem;margin:8px 18px 22px}
+@media(max-width:700px){.hero{padding:25px}.hero-art{display:none}.missions{grid-template-columns:1fr 1fr}.mission{padding:13px;gap:8px;align-items:flex-start}.mission .emoji{width:32px;height:32px;flex:0 0 32px;font-size:21px}.mission strong{font-size:.88rem}.mission small{font-size:.76rem}}
+@media(max-width:390px){header{padding:12px 14px}main{padding:16px 11px 28px}.brand{font-size:1rem}.score{font-size:.82rem}.missions{grid-template-columns:1fr}.quiz-card{padding:17px}.option{padding:12px;gap:9px}.option .letter{width:29px;height:29px;flex-basis:29px}.actions .primary{width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo" aria-hidden="true">◆</span> DataQuest</div>
+  <div class="score" aria-live="polite"><span aria-hidden="true">⭐</span><span id="score">0 puntos</span></div>
+</header>
+<main>
+<section id="home">
+  <div class="hero">
+    <div class="copy">
+      <div class="eyebrow">4 misiones · 20 retos</div>
+      <h1>Aventuras<br>con datos</h1>
+      <p>Conviértete en detective de datos. Elige la respuesta correcta y descubre por qué funciona, con ejemplos fáciles de entender.</p>
+      <button id="start" class="primary">¡Comenzar aventura! <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="hero-art" aria-hidden="true">🔎</div>
+  </div>
+  <div id="mission-list" class="missions"></div>
+</section>
+<section id="game" hidden>
+  <div id="review-banner" class="review-banner" hidden>🔁 Misión de repaso: vuelve a intentar los retos que te costaron.</div>
+  <div class="progress-card">
+    <div class="progress-top"><span id="counter">Reto 1 de 20</span><span id="progressText">0 completados</span></div>
+    <div class="track" id="progress" role="progressbar" aria-label="Avance del juego" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><div class="fill" id="fill"></div></div>
+    <div class="stages" id="stages" aria-hidden="true"></div>
+  </div>
+  <article class="quiz-card">
+    <div class="level" id="level"></div>
+    <h2 id="question" tabindex="-1"></h2>
+    <p class="prompt" id="prompt"></p>
+    <div id="options" class="options"></div>
+    <div class="feedback" id="feedback" role="status" hidden><strong id="feedback-title"></strong><p id="feedback-text"></p></div>
+    <div class="actions" id="game-actions" hidden><button id="next" class="primary">Siguiente reto <span aria-hidden="true">→</span></button></div>
+  </article>
+</section>
+<section id="end" hidden>
+  <div class="result">
+    <div class="trophy" aria-hidden="true">🏆</div>
+    <h1 id="result-title">¡Misión cumplida!</h1>
+    <div class="bigscore" id="result-score"></div>
+    <p id="result-message"></p>
+    <div id="breakdown" class="breakdown"></div>
+    <div class="actions">
+      <button class="primary" id="review">Repasar mis errores</button>
+      <button class="secondary" id="restart">Jugar otra vez</button>
+    </div>
+  </div>
+</section>
+</main>
+<footer><a href="./index.html#examen">← Volver al curso Data Analyst</a><div>Aprendiendo con @LaProfeVivy</div></footer>
+<script>
+"use strict";
+const missions=[
+ {name:"Herramientas",icon:"⚙️",hint:"Orquestación o cómputo paralelo"},
+ {name:"Superpoderes del equipo",icon:"🧠",hint:"Habilidades blandas"},
+ {name:"Detectives de datos",icon:"🔍",hint:"Data Science, IA y decisiones"},
+ {name:"La fábrica de datos",icon:"🧩",hint:"Roles y funciones del pipeline"}
+];
+const cat=["Orquestación","Cómputo paralelo"];
+const soft=["Cuestionar solicitudes para identificar el impacto real.","Comunicar hallazgos de formas accionables para el negocio.","Mantenerse al día con nuevas herramientas y tecnologías.","Asumir responsabilidades y hacer que los análisis sucedan."];
+const roles=["Robustece modelos y los despliega a producción.","Entrena y valida los primeros modelos predictivos.","Extrae insights para decisiones de negocio.","Prepara y almacena datos en bases especializadas."];
+const q=(m,t,o,a,e)=>({m,t,o,a,e});
+const questions=[
+ q(0,"Gestiona múltiples contenedores en distintas máquinas.",cat,0,"La orquestación es como dirigir una orquesta: organiza dónde se ejecutan los contenedores y coordina su funcionamiento. El cómputo paralelo, en cambio, reparte un cálculo entre varios participantes. Kubernetes es un ejemplo de orquestación."),
+ q(0,"Distribuye el procesamiento de terabytes entre nodos.",cat,1,"Si varios computadores se reparten una enorme cantidad de datos y trabajan al mismo tiempo, terminan más rápido. Eso es cómputo paralelo y, cuando participan distintos nodos, también es distribuido."),
+ q(0,"Procesa grandes volúmenes con particionado en memoria.",cat,1,"Es como dividir una caja enorme de fichas entre varios compañeros para contarlas al mismo tiempo. Se separan los datos en partes y se aprovecha la memoria para procesarlos. Es una técnica que se usa en motores como Spark."),
+ q(0,"Programa tareas repetitivas con intervalos de tiempo.",cat,0,"Un orquestador funciona como una agenda que indica cuándo hacer las tareas. Por ejemplo, puede iniciar un proceso todos los lunes a las ocho de la mañana, sin que alguien tenga que activarlo manualmente."),
+ q(0,"Agenda y automatiza la ejecución de workflows ETL.",cat,0,"ETL significa extraer, transformar y cargar datos. La orquestación coordina esos pasos y sus horarios, como una receta que indica qué hacer primero, después y al final."),
+ q(1,"¿Cuál es el propósito principal de la curiosidad?",soft,2,"Una persona curiosa pregunta, explora y aprende cosas nuevas. Así puede descubrir herramientas y tecnologías que le ayudan a trabajar mejor."),
+ q(1,"¿Cuál es el propósito principal del pensamiento crítico?",soft,0,"Antes de hacer un análisis, un buen detective pregunta: ¿por qué lo necesitamos?, ¿qué queremos averiguar? El pensamiento crítico permite comprobar si el trabajo tendrá un impacto real."),
+ q(1,"¿Cuál es el propósito principal del storytelling?",soft,1,"No basta con descubrir algo en una tabla. El storytelling convierte los hallazgos en una historia clara, para que las personas entiendan qué sucedió y qué pueden hacer."),
+ q(1,"¿Cuál es el propósito principal del accountability?",soft,3,"Accountability significa hacerse responsable de los resultados. Es cumplir lo acordado, dar seguimiento y responder por el trabajo que se debe realizar."),
+ q(2,"Una empresa quiere aprovechar sus datos para decidir hacia dónde dirigir sus recursos el próximo año. ¿Qué objetivo de Data Science describe esto?",[
+ "Obtener datos desde diversas fuentes, como internet o encuestas.","Tomar decisiones y crear estrategias de negocio a partir de los datos.","Escalar productos de software basados en inteligencia artificial.","Crear modelos de machine learning para automatizar tareas operativas."],1,"Los datos pueden orientar el futuro. Por ejemplo, si una tienda descubre que sus clientes compran más mochilas, puede invertir más recursos en ese producto. Eso es tomar decisiones basadas en evidencia."),
+ q(2,"El equipo directivo necesita insights sobre segmentación de clientes para definir estrategias. ¿Qué rol debe atender esta necesidad?",[
+ "Data Engineer, porque gestiona las bases de datos de los clientes.","Research Scientist, porque estudia nuevos algoritmos de segmentación.","ML Engineer, porque puede predecir el comportamiento de los clientes.","Data Analyst, porque analiza datos para generar insights accionables para el negocio."],3,"El Data Analyst busca patrones, interpreta los datos y explica cómo usarlos. Por ejemplo, puede descubrir grupos de clientes con gustos diferentes para que la empresa atienda mejor a cada grupo. Un insight es un hallazgo útil para decidir."),
+ q(2,"¿Un Data Analyst debe saber programar?",[
+ "Sí, para poder utilizar las librerías correctamente.","No necesariamente, pero le dará una ventaja competitiva.","No, ya que eso no lo aplicará en su trabajo."],1,"Se pueden analizar datos con herramientas como hojas de cálculo y plataformas visuales. Saber programar, por ejemplo con Python, permite automatizar y realizar análisis más complejos. Por eso es una ventaja, aunque no todos los cargos lo exigen."),
+ q(2,"Un equipo necesita construir un sistema que prediga el comportamiento de clientes. ¿Qué componente emula capacidades de la cognición humana para hacer estas predicciones?",[
+ "Data Engineer, porque construye los productos de software necesarios.","Big Data, porque gestiona grandes volúmenes de datos del cliente.","Inteligencia artificial, porque usa algoritmos que emulan capacidades de la cognición humana.","Data Science, porque transforma datos en información de valor."],2,"La IA puede aprender patrones de ejemplos y utilizarlos para hacer predicciones. Por ejemplo, a partir de compras anteriores, un modelo puede estimar qué producto le interesaría a un cliente. No necesita pensar como una persona para hacerlo."),
+ q(2,"Un equipo analiza datos históricos para tomar decisiones de negocio. ¿Qué rol cumple la inteligencia artificial en este proceso?",[
+ "Es una herramienta dentro del proceso de ciencia de datos para generar predicciones.","Es el proceso completo para analizar datos y generar predicciones de negocio.","Es el método para validar que los datos de entrada sean correctos antes del análisis.","Es equivalente a ciencia de datos; ambas disciplinas tienen el mismo propósito."],0,"La ciencia de datos es una caja de herramientas: reúne recolección, limpieza, análisis y comunicación. La IA es una de sus posibles herramientas para descubrir patrones o hacer predicciones."),
+ q(2,"Un Data Scientist recolecta y limpia datos manualmente cada semana. ¿Cuál es la mejor acción?",[
+ "Delegar esta tarea al equipo de ingeniería para que la haga manualmente.","Reducir la frecuencia de recolección de datos para ahorrar tiempo.","Crear reportes semanales que documenten el proceso de limpieza.","Automatizar estos procesos para enfocarse en tareas de mayor valor analítico."],3,"Si una tarea se repite muchas veces, una rutina automática puede realizarla de forma consistente. Así el Data Scientist dedica más tiempo a descubrir información útil, revisando que la automatización funcione correctamente."),
+ q(2,"Un Data Engineer necesita extraer datos del sistema OLTP de la empresa. ¿Cuándo es aceptable hacerlo?",[
+ "Únicamente si los datos ya han sido transformados dentro del sistema OLTP.","Nunca, porque las bases OLTP no deben consultarse en procesos de datos.","Solo si se reemplaza la base OLTP por una OLAP antes de la extracción.","Cuando las consultas no serán frecuentes, ya que es una fuente clave de los datos organizacionales."],3,"Una base OLTP atiende operaciones del día a día, como registrar compras. Se pueden extraer datos con consultas controladas que tengan poco impacto, cuidando que no se vuelva lenta. Para análisis frecuentes o pesados se prefieren réplicas, sistemas analíticos u otros mecanismos de extracción."),
+ q(3,"Relaciona el rol: Data Engineer.",roles,3,"Es quien prepara las tuberías de datos. Recoge, transforma y organiza la información para que los demás miembros del equipo puedan encontrarla y utilizarla."),
+ q(3,"Relaciona el rol: ML Engineer.",roles,0,"Se encarga de que los modelos de machine learning funcionen de forma confiable en el mundo real. Es como llevar un invento del laboratorio a una aplicación que las personas puedan usar."),
+ q(3,"Relaciona el rol: Data Scientist.",roles,1,"Construye, entrena y evalúa modelos para responder preguntas o hacer predicciones. Prueba sus resultados antes de confiar en ellos."),
+ q(3,"Relaciona el rol: Data Analyst.",roles,2,"Examina datos, encuentra patrones y los comunica para que otras personas tomen decisiones. Es el detective que convierte sus pistas en conclusiones útiles.")
+].map((item,id)=>({...item,id}));
+const $=id=>document.getElementById(id);
+const el=(name,cls,txt)=>{const n=document.createElement(name);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
+let list=[],index=0,points=0,answers=[],reviewing=false,wrongIds=[],answered=false;
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function switchScreen(name){for(const s of ["home","game","end"])$(s).hidden=s!==name;}
+function updateScore(){$("score").textContent=points+" "+(points===1?"punto":"puntos");}
+function init(){
+ for(const mission of missions){const row=el("div","mission");const icon=el("span","emoji",mission.icon);icon.setAttribute("aria-hidden","true");const copy=el("div");copy.append(el("strong","",mission.name),el("small","",mission.hint));row.append(icon,copy);$("mission-list").append(row);}
+}
+function start(review=false){
+ reviewing=review;list=review?questions.filter(x=>wrongIds.includes(x.id)):questions;index=0;points=0;answers=[];answered=false;
+ if(!list.length) return;
+ $("review-banner").hidden=!review;updateScore();switchScreen("game");render();
+}
+function status(){
+ const completed=index+(answered?1:0);
+ $("counter").textContent="Reto "+(index+1)+" de "+list.length;
+ $("progressText").textContent=completed+" completado"+(completed===1?"":"s");
+ $("fill").style.width=(100*completed/list.length)+"%";
+ $("progress").setAttribute("aria-valuemax",list.length);$("progress").setAttribute("aria-valuenow",completed);
+}
+function render(){
+ answered=false;
+ const item=list[index],mission=missions[item.m];
+ $("level").textContent=mission.icon+" "+mission.name;
+ $("question").textContent=item.t;
+ $("prompt").textContent=item.m===0?"Clasifica según su propósito principal.":item.m===1||item.m===3?"Selecciona la función que le corresponde.":"Elige la mejor respuesta.";
+ $("options").replaceChildren();
+ $("feedback").hidden=true;$("game-actions").hidden=true;
+ $("stages").replaceChildren();
+ for(let i=0;i<missions.length;i++){const relevant=list.some(x=>x.m===i);if(relevant)$("stages").append(el("span","stage"+(i===item.m?" active":i<item.m?" done":"")));}
+ const choices=shuffle(item.o.map((name,n)=>({name,n})));
+ choices.forEach((choice,i)=>{
+   const btn=el("button","option");btn.type="button";btn.dataset.choice=choice.n;
+   btn.append(el("span","letter",String.fromCharCode(65+i)),el("span","answer-text",choice.name));
+   btn.addEventListener("click",()=>answer(choice.n));$("options").append(btn);
+ });
+ status();$("question").focus({preventScroll:true});window.scrollTo(0,0);
+}
+function answer(selected){
+ if(answered)return;
+ answered=true;
+ const item=list[index];const correct=selected===item.a;
+ if(correct)points+=10;
+ answers.push({id:item.id,m:item.m,correct});
+ updateScore();status();
+ for(const btn of $("options").children){
+  const id=Number(btn.dataset.choice);btn.disabled=true;
+  if(id===item.a){btn.classList.add("correct");btn.append(el("span","symbol","✓"));btn.setAttribute("aria-label",item.o[id]+", respuesta correcta");}
+  else if(id===selected){btn.classList.add("wrong");btn.append(el("span","symbol","✕"));btn.setAttribute("aria-label",item.o[id]+", respuesta incorrecta");}
+ }
+ $("feedback").className="feedback"+(correct?"":" incorrect");
+ $("feedback-title").textContent=correct?"¡Correcto! +10 puntos":"¡Sigue explorando! Esta es la respuesta correcta:";
+ $("feedback-text").textContent=(correct?"":item.o[item.a]+" — ")+item.e;
+ $("feedback").hidden=false;$("game-actions").hidden=false;
+ $("next").textContent=index===list.length-1?"Ver resultados →":"Siguiente reto →";
+ $("feedback").scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
+function finish(){
+ wrongIds=answers.filter(a=>!a.correct).map(a=>a.id);
+ const n=answers.length,correct=n-wrongIds.length;
+ $("result-title").textContent=correct===n?"¡Excelente, detective de datos!":"¡Misión cumplida!";
+ $("result-score").replaceChildren(document.createTextNode(correct+" / "+n),el("span",""," aciertos"));
+ $("result-message").textContent="Ganaste "+points+" puntos. "+(correct===n?"¡Dominaste todos los retos de esta partida!":"Repasa las respuestas que te costaron y vuelve a practicar.");
+ $("breakdown").replaceChildren();
+ missions.forEach((mission,i)=>{const group=answers.filter(a=>a.m===i);if(!group.length)return;const card=el("div","breakdown-item");card.append(el("span","",mission.icon+" "+mission.name),el("span","points",group.filter(a=>a.correct).length+" / "+group.length));$("breakdown").append(card);});
+ $("review").hidden=!wrongIds.length;switchScreen("end");window.scrollTo(0,0);
+}
+$("start").addEventListener("click",()=>start());
+$("next").addEventListener("click",()=>{if(!answered)return;if(index+1===list.length)finish();else{index++;render();}});
+$("review").addEventListener("click",()=>start(true));
+$("restart").addEventListener("click",()=>start());
+init();
+</script>
+</body>
+</html>
