@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#8554bd">
+<title>Data Analyst · Mi Campus</title>
+<style>
+:root{--ink:#40304f;--muted:#665a76;--bg:#f9f5fd;--accent:#8554bd;--line:#e9def3;--white:#fff;--soft:#f3eafb}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fff8fc,#f8f3ff 55%,#f0fbff);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);display:flex;flex-direction:column}a{color:var(--accent);text-decoration:none}a:focus-visible,summary:focus-visible{outline:3px solid #a77acf;outline-offset:3px}header{background:white;border-bottom:1px solid var(--line)}.bar{max-width:960px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;font-weight:700}.back{border:1px solid var(--line);border-radius:20px;padding:8px 14px;white-space:nowrap}.wrap{width:100%;max-width:960px;margin:0 auto;padding:24px 20px 35px;flex:1}.course-head{display:flex;align-items:center;gap:20px;background:white;border:1px solid var(--line);border-radius:24px;padding:28px;margin-bottom:18px;box-shadow:0 7px 28px #a989c51a}.symbol{background:#ebe1fb;color:var(--accent);width:92px;height:92px;flex:0 0 92px;display:grid;place-items:center;font-size:40px;border-radius:22px}.course-head h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:3px 0 8px;letter-spacing:-1.2px}.course-head p{margin:0;color:var(--muted);font-size:15px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}.tabs a{min-height:47px;border:1px solid #dfccee;background:white;border-radius:12px;padding:11px;text-align:center;font-weight:750}.tabs a[aria-current="page"]{background:var(--accent);color:white;border-color:var(--accent)}.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:clamp(17px,3.5vw,28px)}.panel h2{font-size:25px;margin:0 0 8px;letter-spacing:-.5px}.muted{color:var(--muted);font-size:14px;margin:0 0 18px}.progress{margin:14px 0 19px}.progress-track{height:8px;border-radius:16px;background:#eee7f5;overflow:hidden;margin-top:6px}.progress-fill{background:var(--accent);height:100%;width:0%;border-radius:16px}.lesson-list{display:grid;gap:9px}details{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}summary{display:flex;align-items:center;gap:11px;cursor:pointer;list-style:none;padding:12px 14px;min-height:55px;font-weight:650}summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-left:auto;font-size:20px;font-weight:500;color:#8554bd}details[open] summary::after{content:"−"}.num{font-size:13px;background:#f2e9fa;color:#7546a9;padding:5px 7px;border-radius:7px;flex:none;min-width:32px;text-align:center}.state{font-size:12px;color:#8b6c30;margin-left:auto;white-space:nowrap}.state.completed{color:#24724b}.detail{padding:0 14px 14px 58px;color:var(--muted);font-size:14px}.detail p{margin:0 0 8px}.exam-card{border:1px solid var(--line);border-radius:18px;display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:18px;background:#f9f5ff}.exam-icon{font-size:34px;flex:0 0 53px;text-align:center}.exam-info{flex:1 1 200px;min-width:0}.exam-info h3{margin:0 0 4px;font-size:18px}.exam-info p{margin:0;color:var(--muted);font-size:14px}.btn{background:var(--accent);color:white;border-radius:20px;padding:12px 18px;font-weight:700;text-align:center;min-height:44px;display:inline-flex;justify-content:center;align-items:center}.btn:hover{background:#70439c}footer{text-align:center;font-size:13px;color:var(--muted);padding:20px}[hidden]{display:none!important}@media(max-width:560px){.bar{padding:10px 12px;font-size:12px}.wrap{padding:14px 12px 24px}.course-head{padding:18px;gap:12px}.symbol{width:64px;height:64px;flex-basis:64px;font-size:30px}.course-head p{font-size:13px}.panel{padding:16px}.exam-card .btn{width:100%}.detail{padding-left:14px}summary{padding:11px 10px;gap:7px}.state{font-size:11px}.course-head h1{font-size:29px}}
+</style>
+</head>
+<body>
+<header><div class="bar"><span>LearningHub V · Mi Campus</span><a class="back" href="../../index.html#tutoriales-2">← Datos y analítica</a></div></header>
+<main class="wrap">
+<section class="course-head"><div class="symbol" aria-hidden="true">📊</div><div><h1>Data Analyst</h1><p>Guía de estudio y examen interactivo.</p></div></section>
+<nav class="tabs" aria-label="Secciones del curso"><a href="#guia" id="nav-guia">Guía</a><a href="#examen" id="nav-examen">Examen</a></nav>
+<section class="panel" id="guia"><h2>Guía</h2><p class="muted">18 lecciones. Los títulos y resúmenes se incorporarán a partir de los videos del curso.</p><div class="progress"><div class="muted" id="progressText" style="margin:0">0 de 18 resúmenes disponibles</div><div class="progress-track" role="progressbar" aria-label="Resúmenes disponibles" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0" id="progress"><div class="progress-fill" id="fill"></div></div></div><div class="lesson-list" id="lessons"></div></section>
+<section class="panel" id="examen" hidden><h2>Examen</h2><div class="exam-card"><div class="exam-icon" aria-hidden="true">🎮</div><div class="exam-info"><h3>DataQuest: Aventuras con datos</h3><p>20 retos · 4 misiones · explicaciones sencillas, puntuación y repaso de errores.</p></div><a class="btn" href="./examen.html">Iniciar examen →</a></div></section>
+</main><footer>Aprendiendo con @LaProfeVivy</footer>
+<noscript>Activa JavaScript para ver la guía de 18 lecciones. <a href="./examen.html">Abrir examen</a></noscript>
+<script>
+/* Cada entrada se completa únicamente cuando se dispone del video correspondiente. */
+const lessons=Array.from({length:18},(_,i)=>({title:"Lección "+String(i+1).padStart(2,"0"),summary:"",video:""}));
+const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
+const list=document.getElementById("lessons");
+for(const [i,lesson] of lessons.entries()){
+ const item=node("details"),header=node("summary"),available=Boolean(lesson.summary);
+ header.append(node("span",String(i+1).padStart(2,"0"),"num"),node("span",lesson.title),node("span",available?"Disponible":"Pendiente","state"+(available?" completed":"")));
+ const body=node("div",null,"detail");body.append(node("p",available?lesson.summary:"Resumen pendiente de recibir el video."));
+ if(lesson.video){const link=node("a","Ver video");link.href=lesson.video;link.target="_blank";link.rel="noopener noreferrer";body.append(link)}
+ item.append(header,body);list.append(item);
+}
+const ready=lessons.filter(x=>x.summary).length;
+document.getElementById("progressText").textContent=ready+" de "+lessons.length+" resúmenes disponibles";
+document.getElementById("progress").setAttribute("aria-valuemax",lessons.length);
+document.getElementById("progress").setAttribute("aria-valuenow",ready);
+document.getElementById("fill").style.width=100*ready/lessons.length+"%";
+function route(){const tab=location.hash==="#examen"?"examen":"guia";for(const id of ["guia","examen"]){document.getElementById(id).hidden=id!==tab;const a=document.getElementById("nav-"+id);if(id===tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}}
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
