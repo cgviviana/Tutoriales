@@ -511,6 +511,6 @@ document.addEventListener('input',e=>{if(e.target.id==='draft')drafts[pos]=e.tar
 document.addEventListener('change',e=>{if(e.target.id==='case')decide();});
 $('navT').onclick=()=>{if(mobile()){const o=document.body.classList.toggle('navo');$('scrim').classList.toggle('on',o);$('navT').setAttribute('aria-expanded',String(o));}else{const o=document.body.classList.toggle('navx');$('navT').setAttribute('aria-expanded',String(!o));}};
 $('face').onclick=()=>assist(true);$('asX').onclick=()=>{stop();assist(false)};$('scrim').onclick=()=>{assist(false);closeNav()};$('speak').onclick=()=>speak($('bub').textContent);$('stop').onclick=stop;$('askBtn').onclick=ask;$('asst').querySelectorAll('[data-question]').forEach(b=>b.onclick=()=>{$('q').value=b.dataset.question;ask()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){assist(false);closeNav();stop();}});
-$('asst').inert=true;$('face').setAttribute('aria-expanded','false');if(mobile())$('navT').setAttribute('aria-expanded','false');render();
+$('asst').inert=true;$('face').setAttribute('aria-expanded','false');if(mobile())$('navT').setAttribute('aria-expanded','false');if(location.hash==='#prompts'){show(lessons.findIndex(x=>x.u===2&&x.j===1));}else if(location.hash==='#cursor'){show(lessons.findIndex(x=>x.u===2&&x.j===0));}else render();
 
 </script></body></html>
