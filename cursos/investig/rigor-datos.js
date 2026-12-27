@@ -324,3 +324,101 @@ function render(el,initial){
 R.addWidgets=W=>{prevWidgets(W);W.matricesRuta=el=>render(el,'ruta');W.matricesAuditoria=el=>render(el,'auditoria');};
 R.addGlossary=GL=>{prevGlossary(GL);GL.push([1,'Trazabilidad de ítems','Posibilidad de seguir cada pregunta desde el dato esperado hasta su indicador, dimensión, variable y sustento teórico.'],[0,'Coherencia horizontal','Correspondencia lógica entre los elementos de una misma fila de la matriz de consistencia.']);};
 })();
+
+
+/* Laboratorio de validez de contenido: matriz de jueces. */
+(function extend(window){
+  'use strict';
+  const R=window.InvestigRigor, oldContent=R.addContent, oldWidgets=R.addWidgets, oldGlossary=R.addGlossary;
+  const refs='<p><small>Lecturas: <a href="https://doi.org/10.1177/0013164485451012" target="_blank" rel="noopener noreferrer">Aiken (1985)</a> · <a href="https://doi.org/10.1207/s15327841mpee0804_3" target="_blank" rel="noopener noreferrer">Penfield y Giacobbi (2004)</a> · <a href="https://revistas.um.es/analesps/article/view/71631" target="_blank" rel="noopener noreferrer">Merino Soto y Livia Segovia (2009), en español</a>.</small></p>';
+  const topic='Validar, adaptar y traducir instrumentos';
+  const q=(sh,q,yes,other,por)=>({sh,q,ops:[[yes,''],...other],ok:0,pista:'Revisa el procedimiento y el significado del intervalo.',por});
+  R.addContent=c=>{
+    oldContent(c);
+    const {addS,addQ,tb,eg}=c;
+    const h1='Diseñar una rúbrica para el juicio de expertos',h2='Interpretar la V de Aiken por ítem y criterio',h3='Del dictamen al informe de validez';
+    addS(topic,'Calcula la V de Aiken paso a paso',[
+      {h:h1,b:'<p>La evaluación experta aporta evidencia basada en el contenido: comprueba la correspondencia entre los ítems y el constructo, la población y las condiciones de aplicación. <b>La V de Aiken resume lo favorables que son las valoraciones ordinales; no mide por sí sola la fiabilidad entre jueces ni demuestra la validez total.</b></p>'+
+      '<ol><li>Define el constructo, dimensiones, indicadores y población; elabora la tabla de especificaciones y asigna un código estable a cada ítem.</li><li>Selecciona jueces con experiencia temática, metodológica y en el contexto; justifica el número y los criterios de selección, invita a evaluar de forma independiente y registra conflictos de interés.</li><li>Entrega el objetivo, la matriz, las instrucciones del instrumento y una rúbrica con anclajes explícitos. Solicita observaciones y sugerencias de redacción.</li><li>Tabula calificaciones por ítem y criterio, sin promediar criterios distintos antes de analizarlos. Evalúa también la suficiencia de cada dimensión.</li></ol>'+
+      tb(['Criterio','Pregunta para el juez'],[['Claridad','¿Se comprende el ítem sin ambigüedad y contiene una sola idea?'],['Coherencia','¿Se relaciona con el indicador o la dimensión asignada?'],['Pertinencia','¿Es apropiado para el objetivo, la población y el contexto?'],['Relevancia','¿Su contenido es importante para representar el constructo?'],['Suficiencia (dimensión)','¿El conjunto de ítems cubre adecuadamente la dimensión?']])+
+      '<p><b>Ejemplo de anclajes:</b> 1 = no cumple; 2 = requiere cambios mayores; 3 = cumple parcialmente; 4 = cumple bien con ajustes menores; 5 = cumple plenamente. Adapta las definiciones a cada criterio y deja una columna para observaciones. Los anclajes deben ser iguales para todos los jueces en un mismo criterio.</p>'+
+      eg('Ítem de una escala de competencia digital','<p>«Utilizo herramientas digitales y verifico si las fuentes son confiables». Puede ser pertinente, pero combina dos conductas. Separa las preguntas y vuelve a evaluar la claridad y coherencia de cada una.</p>')},
+      {h:h2,b:'<p><b>V = Σ(r − l) / [n(c − 1)]</b>, donde r es la calificación del juez, l es el mínimo de una escala de categorías consecutivas, c es el número de categorías y n es el número de calificaciones válidas. Un valor de 1 corresponde a todas las valoraciones máximas y 0 a todas las mínimas.</p>'+
+      tb(['Juez','r (1–5)','s = r − 1'],[['E1','5','4'],['E2','4','3'],['E3','5','4'],['Suma','','11']])+
+      '<p>V = 11 / [3(5 − 1)] = 11/12 = <b>0,917</b>. El intervalo Score del 95 % es aproximadamente <b>0,646 a 0,985</b>. Con un mínimo metodológico de 0,70, la estimación puntual lo supera, pero el límite inferior no: falta precisión para respaldar el mínimo con ese intervalo. No es una prueba de invalidez ni obliga a eliminar el ítem.</p>'+
+      '<p>El intervalo Score de Penfield y Giacobbi usa N = n(c − 1) y z = 1,96 para el 95 %. Sus límites son [2NV + z² ± z√(4NV(1−V)+z²)] / [2(N+z²)]. Es un procedimiento de intervalo aproximado; reporta el método. Un panel pequeño puede producir intervalos amplios, incluso cuando las puntuaciones son altas.</p>'+
+      tb(['Situación (regla didáctica)','Acción razonable'],[['Límite inferior ≥ mínimo definido','Evidencia cuantitativa favorable; revisar también observaciones y cobertura.'],['V ≥ mínimo, pero límite inferior menor','Evidencia imprecisa: examinar observaciones, mejorar ítem o ampliar el juicio si procede.'],['V menor que el mínimo','Revisar contenido, redacción y calificaciones; justificar si se modifica o excluye.']])+
+      '<p>El mínimo debe establecerse y justificarse antes de evaluar los datos, según el uso del instrumento; 0,70 y 0,80 son ejemplos, no estándares universales. No ocultes un criterio débil mediante un promedio total alto.</p>'+refs},
+      {h:'Laboratorio · Matriz de jueces y V de Aiken por criterio',w:'aikenMatrix'},
+      {h:h3,b:'<p>Conserva la versión evaluada, la ficha y criterios de elección de los expertos, las valoraciones, las observaciones, la matriz de resultados y un registro de cambios. Una tabla por ítem y criterio debe incluir n válido, escala, V, intervalo y decisión justificada.</p>'+
+      tb(['Ítem','Criterio','V / IC 95 % (ejemplo)','Decisión documentada'],[['I1','Claridad','0,917 / 0,646–0,985','Revisar precisión y observaciones.'],['I1','Relevancia','Según evaluación real','No trasladar automáticamente el dictamen de claridad.']])+
+      '<p><b>Modelo de informe:</b> «Se realizó una revisión independiente por [n] jueces seleccionados por [criterios]. Valoraron [criterios] mediante una escala de [mínimo] a [máximo]. Se estimó la V de Aiken y el IC del 95 % por ítem y criterio mediante el método Score; se predefinió [mínimo] por [justificación]. Los ítems [códigos] se revisaron debido a [resultados y observaciones]. La versión revisada se sometió a [nueva revisión/pretest]». Sustituye cada marcador por tus datos reales.</p>'+
+      '<p>Después, realiza pretest o entrevistas cognitivas y un piloto pertinente. Para una escala de varios ítems, examina su estructura, alfa u omega por dimensión y correlaciones ítem-resto. El juicio de expertos no sustituye estas evidencias; el alfa no sustituye el juicio de expertos. Consulta los laboratorios de «Construir tu propio instrumento» y «Técnicas, instrumentos y ética».</p>'+refs}
+    ]);
+    addQ(topic,[
+      q(h1,'¿Qué material deben recibir los jueces para evaluar la coherencia de un ítem?','La definición del constructo y la relación ítem–indicador–dimensión, además de la rúbrica.',[['Solo las respuestas de los participantes','Corresponden a una evaluación posterior.'],['Solo la escala de respuesta','No permite establecer la correspondencia teórica.'],['El alfa de Cronbach','No determina el contenido del ítem.']],'La coherencia exige contrastar la pregunta con el indicador y el constructo.'),
+      q(h2,'Tres expertos califican 5, 4 y 5 en una escala de 1 a 5. V = 0,917 e IC 95 % = 0,646–0,985. Si el mínimo es 0,70, ¿qué concluyes?','La valoración puntual es alta, pero la precisión no respalda el mínimo según esa regla; reviso evidencia y observaciones.',[['El ítem es definitivamente válido','La V no demuestra validez total y el intervalo cruza el mínimo.'],['Hay que eliminarlo sin revisión','El intervalo impreciso no obliga a excluir.'],['Los jueces coinciden exactamente','No todos asignaron la misma puntuación.']],'La estimación puntual y su incertidumbre deben interpretarse conjuntamente.'),
+      q(h3,'Un ítem obtiene V alta en relevancia y baja en claridad. ¿Qué haces?','Reviso su redacción, documento el cambio y vuelvo a evaluarlo si procede.',[['Promedio y lo apruebo automáticamente','El promedio oculta una debilidad importante.'],['Calculo alfa con las puntuaciones de jueces','No corresponde a la fiabilidad de las respuestas de participantes.'],['Lo retiro sin revisar su función','Podrías reducir la cobertura del constructo.']],'Cada criterio aporta información diferente; la decisión debe preservar el contenido y la claridad.')
+    ]);
+  };
+  function score(values,min,max){
+    const n=values.length,N=n*(max-min),S=values.reduce((a,r)=>a+r-min,0),V=S/N,z=1.959963984540054;
+    const rt=Math.sqrt(4*N*V*(1-V)+z*z),den=2*(N+z*z);
+    return {n,S,V,L:Math.max(0,(2*N*V+z*z-z*rt)/den),U:Math.min(1,(2*N*V+z*z+z*rt)/den)};
+  }
+  const sample=['Item;Criterio;E1;E2;E3;E4;E5','I1;Claridad;5;4;5;4;5','I1;Coherencia;5;5;5;5;5','I1;Pertinencia;5;5;4;5;5','I1;Relevancia;5;5;5;5;5','I2;Claridad;2;3;2;4;3','I2;Coherencia;4;5;4;5;4','I2;Pertinencia;5;4;5;4;5','I2;Relevancia;5;5;5;4;5','D1;Suficiencia;4;4;5;4;5'].join('\n');
+  const imageExample='Item;Criterio;E1;E2;E3\nI1;Claridad;5;4;5';
+  const escape=s=>String(s).replace(/[&<>"']/g,a=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[a]));
+  const fmt=x=>x.toFixed(3).replace('.',',');
+  function parse(text,min,max,threshold){
+    if(!Number.isInteger(min)||!Number.isInteger(max)||min>=max)throw Error('Escala inválida: usa extremos enteros con máximo mayor que mínimo; las categorías deben ser consecutivas.');
+    if(!Number.isFinite(threshold)||threshold<0||threshold>1)throw Error('El mínimo de aceptación debe estar entre 0 y 1.');
+    const lines=text.trim().split(/\r?\n/).filter(s=>s.trim());if(lines.length<2)throw Error('Pega el encabezado y al menos una fila.');
+    const sep=lines[0].includes(';')?';':lines[0].includes('\t')?'\t':',',head=lines.shift().split(sep).map(s=>s.trim());
+    if(head.length<5||head[0].toLowerCase().replace('í','i')!=='item'||head[1].toLowerCase()!=='criterio')throw Error('Encabezado requerido: Item;Criterio;E1;E2;E3 (añade más columnas si hace falta).');
+    if(new Set(head.slice(2).map(s=>s.toUpperCase())).size!==head.length-2||head.slice(2).some(s=>!s))throw Error('Los encabezados de jueces deben ser distintos y no vacíos.');
+    const seen=new Set();
+    return lines.map((line,i)=>{
+      const arr=line.split(sep).map(s=>s.trim());if(arr.length!==head.length||!arr[0]||!arr[1])throw Error('Fila '+(i+2)+': completa el código, el criterio y todas las columnas del encabezado.');
+      const [item,criterion]=arr,key=item.toLowerCase()+'\u0000'+criterion.toLowerCase();if(seen.has(key))throw Error('Fila '+(i+2)+': combinación ítem y criterio duplicada.');seen.add(key);
+      const values=arr.slice(2).filter(s=>s!==''&&s.toUpperCase()!=='NA').map((s)=>{const x=Number(s);if(!Number.isInteger(x)||x<min||x>max)throw Error('Fila '+(i+2)+': calificación fuera de la escala o no entera.');return x;});
+      const result=values.length>=3?score(values,min,max):null;
+      const action=!result?'Menos de 3 valoraciones válidas; completar o justificar':result.L>=threshold?'Favorable según regla; revisar comentarios':result.V>=threshold?'Imprecisa: revisar el dictamen':'Por debajo del mínimo: revisar';
+      return {item,criterion,total:head.length-2,values,...result,action};
+    });
+  }
+  R.addWidgets=W=>{
+    oldWidgets(W);
+    W.aikenMatrix=el=>{
+      el.innerHTML='<p>Edita las calificaciones de práctica, o pega tu matriz desde Excel (tabulaciones o punto y coma). Cada fila es un ítem y criterio; cada columna E corresponde al mismo juez. Usa códigos, no nombres ni datos personales.</p>'+
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px"><div class="field"><label>Valor mínimo de escala<input data-min type="number" step="1" value="1"></label></div><div class="field"><label>Valor máximo de escala<input data-max type="number" step="1" value="5"></label></div><div class="field"><label>Mínimo metodológico<select data-th><option value="0.7">0,70 (ejemplo)</option><option value="0.8">0,80 (ejemplo)</option><option value="0.9">0,90 (ejemplo)</option></select></label></div></div>'+
+        '<div class="field"><label>Matriz de valoraciones<textarea data-matrix rows="10" spellcheck="false" style="width:100%;box-sizing:border-box;font:inherit;font-family:monospace"></textarea></label><p><small>Usa categorías enteras consecutivas; deja vacío o escribe NA si falta una valoración. Para esta práctica se exige n válido ≥ 3 por fila; no es un mínimo universal. La suficiencia se identifica con el código de dimensión, como D1.</small></p></div>'+
+        '<div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="btn" data-example>Ejemplo de varios ítems</button><button type="button" class="btn" data-three>Ejemplo de tres jueces</button><button type="button" class="btn" data-run>Calcular matriz</button><button type="button" class="btn" data-export>Exportar resultados CSV</button></div>'+
+        '<div data-result aria-live="polite" style="margin-top:12px"></div><p><b>Reto:</b> carga el ejemplo de tres jueces, verifica V = 0,917, cambia una valoración y observa qué ocurre. Luego carga el ejemplo de varios ítems. ¿Qué criterio de I2 revisarías primero? ¿Qué evidencia apoya esa decisión?</p>';
+      const get=k=>el.querySelector('[data-'+k+']'),area=get('matrix'),result=get('result');
+      let latest=null;
+      function run(){
+        latest=null;
+        try{
+          const min=Number(get('min').value),max=Number(get('max').value),th=Number(get('th').value);
+          if(!get('min').value.trim()||!get('max').value.trim())throw Error('Completa los dos extremos de la escala.');
+          const rows=parse(area.value,min,max,th);latest={rows,min,max,th};
+          const count=rows.filter(r=>r.n&&r.L>=th).length;
+          result.innerHTML='<div class="read"><p><b>'+rows.length+' evaluaciones · '+count+' favorables según el criterio del límite inferior</b></p><p>IC Score del 95 %; mínimo metodológico '+fmt(th)+'. El dictamen final requiere revisión cualitativa.</p></div><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font:inherit"><thead><tr><th>Ítem</th><th>Criterio</th><th>n válido / total</th><th>Σs</th><th>V</th><th>IC 95 %</th><th>Lectura orientativa</th></tr></thead><tbody>'+rows.map(r=>'<tr><th scope="row">'+escape(r.item)+'</th><td>'+escape(r.criterion)+'</td><td>'+r.values.length+' / '+r.total+'</td><td>'+(r.n?r.S:'—')+'</td><td>'+(r.n?fmt(r.V):'—')+'</td><td>'+(r.n?fmt(r.L)+' – '+fmt(r.U):'—')+'</td><td style="font-weight:600;color:'+(!r.n?'#755618':r.L>=th?'#186240':r.V>=th?'#87550d':'#9c2446')+'">'+escape(r.action)+'</td></tr>').join('')+'</tbody></table></div>'+
+            '<p><small>Se excluyen faltantes por fila, no se consideran cero. El cálculo conserva toda la precisión y redondea solo para mostrar. No combina los criterios en un único promedio ni automatiza la eliminación de preguntas.</small></p>';
+        }catch(e){result.textContent=e.message;}
+      }
+      function reset(data){area.value=data;get('min').value='1';get('max').value='5';get('th').value='0.7';run();}
+      get('example').onclick=()=>reset(sample);get('three').onclick=()=>reset(imageExample);get('run').onclick=run;
+      ['min','max','th','matrix'].forEach(k=>get(k).oninput=()=>{latest=null;result.textContent='Datos modificados. Pulsa Calcular matriz para actualizar.';});
+      get('export').onclick=()=>{
+        run();if(!latest)return;const {rows,min,max,th}=latest;
+        const cell=v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';
+        const data=[['Item','Criterio','n valido','Jueces previstos','Min escala','Max escala','Minimo metodologico','Suma s','V','IC 95 inferior','IC 95 superior','Lectura'],...rows.map(r=>[r.item,r.criterion,r.values.length,r.total,min,max,fmt(th),r.S??'',r.n?fmt(r.V):'',r.n?fmt(r.L):'',r.n?fmt(r.U):'',r.action])].map(row=>row.map(cell).join(';')).join('\n');
+        const url=URL.createObjectURL(new Blob(['\ufeff'+data],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='matriz-v-aiken.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      };
+      reset(sample);
+    };
+  };
+  R.addGlossary=GL=>{oldGlossary(GL);GL.push([1,'Intervalo Score de la V de Aiken','Intervalo de confianza aproximado para la valoración de jueces, propuesto por Penfield y Giacobbi (2004).'],[1,'Suficiencia del contenido','Grado en que el conjunto de ítems representa adecuadamente una dimensión; se evalúa a nivel del conjunto.']);};
+})(window);
