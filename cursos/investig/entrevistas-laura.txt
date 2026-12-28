@@ -1,0 +1,14 @@
+DATOS INVENTADOS PARA APRENDER, no entrevistas reales.
+
+E01 — Apago las notificaciones y logro estudiar.
+
+E02 — El viaje me deja poco tiempo para repasar.
+
+E03 — Hago un horario, pero el celular me distrae.
+
+E04 — El calendario me ayuda a terminar a tiempo.
+
+E05 — Me concentro mejor cuando dejo el teléfono lejos.
+
+E06 — Aunque tengo horario, el transporte me retrasa.
+

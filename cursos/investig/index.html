@@ -3,7 +3,7 @@
 </style><style>
 .part-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;background:none;color:inherit;border:0;border-radius:8px;padding:8px 10px;font-weight:650}.part-toggle:hover,.part-toggle[aria-expanded=true]{background:var(--lavbg)}.part-toggle[aria-expanded=true] .tg{transform:rotate(90deg)}.part-items{padding-left:10px}.part-items .tb{padding:6px 8px}.part-chooser{display:grid;gap:8px}.part-choice{text-align:left;justify-content:flex-start;white-space:normal}.point-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}.point-nav span{font-weight:600}.point-nav .btn{padding:6px 10px;min-height:34px}.point-summary{font-size:1.06em;line-height:1.5}.point-detail{max-width:min(720px,92vw);max-height:82dvh;overflow:auto;border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--ink);background:var(--card,#fff)}.point-detail::backdrop{background:#19203280}.point-detail-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.point-detail .scroll{max-width:100%}.acc .ah:disabled{opacity:1;cursor:default}.acc .ah:disabled .tg{display:none}.match .opt{display:block!important;white-space:normal;overflow-wrap:normal;word-break:normal;min-width:0;width:100%}.match .col{min-width:0}.match{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:600px){.match{grid-template-columns:minmax(0,1fr)}.tp{padding:12px!important}.point-nav{gap:5px}.point-detail{padding:12px}}
  .compact-course .th{padding:10px 14px 8px;gap:6px}.compact-course .th h2{font-size:clamp(19px,2.5vw,28px);line-height:1.15;margin:0}.compact-course .th .lv{font-size:11px}.compact-course .tp{padding:14px 16px}.compact-course .tf{padding:8px 14px}.compact-course .qcard{margin:0 0 10px;padding:12px}.compact-course .match .opt{display:block!important;padding:7px 9px;min-height:42px;line-height:1.32}.compact-course .match .col{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}.compact-course .match{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.compact-course .qcard .qq{font-size:1rem}.compact-course .acc .ab{padding:5px 12px 10px}.compact-course .acc .ah{padding:9px 10px}.compact-course .point-detail .ab{padding:0}@media(max-width:600px){.compact-course .match{grid-template-columns:repeat(2,minmax(0,1fr))}.compact-course .match .opt{font-size:.86rem}.compact-course .th .acts{margin-left:auto}.compact-course .th h2{flex-basis:100%}.compact-course .tf .btn{font-size:.8rem}.compact-course .point-detail{max-width:94vw}.compact-course .tab{font-size:.84rem}}
-</style><script src="./ecuaciones-widget.js?v=1"></script><script src="./rigor-datos.js?v=2"></script><script src="./jamovi-practicas.js?v=1"></script></head><body>
+</style><script src="./ecuaciones-widget.js?v=1"></script><script src="./rigor-datos.js?v=2"></script><script src="./jamovi-practicas.js?v=1"></script><script src="./practicas-integradas.js?v=20261227"></script></head><body>
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Investigar desde cero</title>
@@ -3219,7 +3219,7 @@ W.jurado=el=>{
 
 /* ---------- topics: split each subtopic into info, cases, examples and simulators ---------- */
 window.InvestigRigor?.addGlossary(GL);
-window.InvestigJamovi?.add(M);const jmIntro=M.find(m=>m.t===window.InvestigJamovi?.title);if(jmIntro)jmIntro.lv=2;
+window.InvestigJamovi?.add(M);const jmIntro=M.find(m=>m.t===window.InvestigJamovi?.title);if(jmIntro)jmIntro.lv=2;window.InvestigPracticas?.add(M,W,text=>speak(text));
 const T=M.map((m,ti)=>{const o={m,ti,info:[],casos:[],ej:[],sims:[],map:{}};
  m.s.forEach((s,k)=>{
   if(s.w){o.sims.push({k,h:s.h,w:s.w});o.map[k]=['sim',o.sims.length-1];return}
@@ -3289,8 +3289,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('.term');if(!b)re
 let popEl=null;
 const closePop=()=>{if(popEl){popEl.remove();popEl=null}};
 const showPop=(a,title,html,sp)=>{closePop();popEl=document.createElement('div');popEl.id='pop';popEl.setAttribute('role','dialog');
- popEl.innerHTML=`<h4></h4><button class="btn ib x" aria-label="Cerrar">${ic('x')}</button>${html}<div class="pb"><button class="btn" data-s>${ic('spk')}Escuchar</button></div>`;popEl.querySelector('h4').textContent=title;document.body.append(popEl);
- const r=a.getBoundingClientRect(),pw=popEl.offsetWidth,vw=document.documentElement.clientWidth;let x=r.left+scrollX;x=Math.max(scrollX+12,Math.min(x,scrollX+vw-pw-12));popEl.style.left=x+'px';popEl.style.top=(r.bottom+scrollY+8)+'px';
+ popEl.innerHTML=`<h4></h4><button class="btn ib x" aria-label="Cerrar">${ic('x')}</button>${html}<div class="pb"><button class="btn" data-s>${ic('spk')}Escuchar</button></div>`;popEl.querySelector('h4').textContent=title;const activeDialog=a.closest('dialog[open]');if(activeDialog){activeDialog.prepend(popEl);popEl.style.position='relative';popEl.style.left='0';popEl.style.top='0';popEl.style.maxWidth='100%'}else document.body.append(popEl);
+ const r=a.getBoundingClientRect(),pw=popEl.offsetWidth,vw=document.documentElement.clientWidth;let x=r.left+scrollX;x=Math.max(scrollX+12,Math.min(x,scrollX+vw-pw-12));if(!activeDialog){popEl.style.left=x+'px';popEl.style.top=(r.bottom+scrollY+8)+'px'}
  popEl.querySelector('.x').onclick=closePop;popEl.querySelector('[data-s]').onclick=()=>speak(title+'. '+sp);popEl.onclick=e=>e.stopPropagation();linkCites(popEl);popEl.querySelector('.x').focus()};
 document.addEventListener('click',e=>{if(!e.target.closest('.cite,.term'))closePop()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePop();closeAsst();closeNav()}});
