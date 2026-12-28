@@ -326,3 +326,34 @@ api.add=function(M,W,speak){
  if(existing)existing.b+='<p><a href="#t'+index+'/pres">Abrir el módulo de herramientas gratuitas: minitutoriales, ejercicios y enlaces oficiales.</a></p>';
 };
 })();
+
+
+/* Alfabetización en prompts: adaptación didáctica, no taxonomía validada. */
+(function(){
+'use strict';
+const api=window.InvestigPracticas, previous=api.add, heading='Niveles de complejidad del prompt y pensamiento crítico';
+api.add=function(M,W,speak){
+ previous.call(this,M,W,speak);
+ const m=M.find(x=>x.t==='La IA como tutora, no como autora'&&(x.mode||'x')==='x');
+ if(!m||m.s.some(s=>s.h===heading))return;
+ const i=m.s.length;
+ m.s.push({h:heading,b:`<p>Aprende a formular peticiones progresivamente más precisas y a evaluar la respuesta. Estos cinco niveles son una <b>adaptación didáctica</b> para el curso, no una clasificación científica estandarizada o validada. No es obligatorio utilizar siempre el nivel más complejo: elige según la tarea.</p>
+ <div style="overflow-x:auto"><table><thead><tr><th>Nivel</th><th>Qué añade</th><th>Ejemplo con un artículo de investigación educativa</th></tr></thead><tbody>
+ <tr><td>1. Funcionalista</td><td>Una tarea definida.</td><td>Resume este artículo.</td></tr>
+ <tr><td>2. Descriptivo-operacional</td><td>Acciones o formato de salida.</td><td>Resume el artículo e identifica los cinco conceptos centrales en una lista.</td></tr>
+ <tr><td>3. Situado</td><td>Propósito y contexto pertinente.</td><td>Resume el artículo para mi revisión sobre innovación educativa universitaria. Diferencia los hallazgos relevantes para docentes de los que se refieren a estudiantes.</td></tr>
+ <tr><td>4. Analítico</td><td>Criterios de análisis y juicio crítico.</td><td>Examina el diseño, la muestra y los instrumentos del estudio. Identifica posibles sesgos y limitaciones; indica qué datos del texto sustentan cada observación.</td></tr>
+ <tr><td>5. Experto</td><td>Criterios disciplinares, fuentes, restricciones y trazabilidad.</td><td>Revisa el reporte de esta revisión sistemática con los ítems pertinentes de PRISMA 2020. Distingue transparencia del reporte de riesgo de sesgo metodológico. Presenta ítem, evidencia textual, página y aspecto no reportado. No inventes información ni emitas un juicio definitivo sin evidencia.</td></tr>
+ </tbody></table></div>
+ <p><b>En todos los niveles:</b> contrasta la respuesta con fuentes originales, verifica citas y resultados, protege datos personales y corrige los errores. La extensión por sí misma no determina la calidad del prompt.</p>
+ <details><summary>Fuentes académicas y alcance</summary><ul><li>UNESCO (2023). <a href="https://unesdoc.unesco.org/ark:/48223/pf0000386693" target="_blank" rel="noopener">Guidance for generative AI in education and research</a>, especialmente la sección 1.3 sobre formulación de prompts.</li><li><a href="https://doi.org/10.3389/feduc.2024.1366434" target="_blank" rel="noopener">Prompt engineering as a new 21st century skill</a> (2024). Fundamenta el contexto, las restricciones y la evaluación de resultados.</li><li><a href="https://arxiv.org/abs/2406.06608" target="_blank" rel="noopener">The Prompt Report: A Systematic Survey of Prompting Techniques</a> (2024). Clasifica técnicas de prompting, no los cinco niveles de esta actividad.</li></ul><p>Estas fuentes sustentan principios de ingeniería de prompts y alfabetización en IA; no validan la escala propuesta.</p></details>`},
+ {h:'Taller · Transforma un prompt básico en uno crítico',b:`<p><b>Caso ficticio:</b> Un equipo encuestó a 48 estudiantes voluntarios de una sola universidad. El 75 % declaró que usaba IA semanalmente. No se aplicó pretest ni se midió el aprendizaje. El informe afirma que la IA mejora el rendimiento académico.</p>
+ <ol><li>Escribe tres versiones de un prompt sobre el caso: funcionalista, situado y analítico.</li><li>Identifica qué información necesita la IA para responder sin inventar.</li><li>Compara las respuestas posibles y verifica cada conclusión usando el caso. ¿Se puede afirmar causalidad o generalizar?</li></ol>
+ <details><summary>Solución orientativa y criterios de verificación</summary><p><b>Funcionalista:</b> Resume el caso.</p><p><b>Situado:</b> Resume el caso para una investigación universitaria sobre adopción de IA, señalando población observada, método de selección y resultado reportado.</p><p><b>Analítico:</b> Evalúa si la afirmación sobre rendimiento está sustentada. Separa evidencia, limitaciones y conclusiones. No inventes datos y señala cómo mejorarías el diseño.</p><p><b>Verificación humana:</b> El 75 % expresa una frecuencia de uso declarada, no una mejora de aprendizaje. La muestra voluntaria de una universidad no garantiza representatividad. Sin mediciones del rendimiento ni un diseño causal adecuado, no se puede atribuir una mejora a la IA.</p><p><b>Autoevaluación:</b> ¿La tarea es clara? ¿Incluye contexto pertinente? ¿Define criterios y formato? ¿Exige evidencia verificable? ¿Reconoce datos faltantes y límites?</p></details>
+ <p>Repite el ejercicio con un artículo propio de acceso autorizado. No subas información identificable de los participantes.</p>`});
+ m.quiz.push(
+ {q:'¿Qué diferencia un prompt situado de uno analítico en esta adaptación?',ops:[['El situado aporta contexto; el analítico añade criterios de juicio y evidencia',''],['El analítico siempre tiene más palabras','La complejidad no depende solo de la extensión.'],['Ambos garantizan que la respuesta es correcta','Los resultados se deben verificar en todos los niveles.']],ok:0,pista:'Distingue contextualizar de evaluar.',por:'El contexto orienta la respuesta; los criterios permiten cuestionar y valorar la evidencia.',s:i},
+ {q:'En el caso de los 48 estudiantes, la IA afirma que el uso semanal aumenta las notas. ¿Cómo actúas?',ops:[['Acepto el resultado porque la IA analizó los datos','No se midieron las notas ni el aprendizaje.'],['Verifico el texto y rechazo la inferencia causal no sustentada',''],['Pido una respuesta más extensa para que sea cierta','La extensión no produce evidencia faltante.']],ok:1,pista:'¿Qué observaron realmente?',por:'El dato reportado es uso semanal autodeclarado, no un efecto sobre el rendimiento.',s:i+1},
+ {q:'¿Cómo se debe presentar la escala de cinco niveles en un trabajo académico?',ops:[['Como una taxonomía científicamente validada','No se ha comprobado esa validación.'],['Como una clasificación obligatoria de UNESCO','UNESCO no establece estos cinco niveles.'],['Como adaptación didáctica con fuentes que sustentan sus principios','']],ok:2,pista:'Diferencia fundamento conceptual y validación empírica.',por:'Las fuentes respaldan la alfabetización en prompts, no la validez de esta escala específica.',s:i});
+};
+})();
